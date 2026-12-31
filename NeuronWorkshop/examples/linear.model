@@ -1,0 +1,6 @@
+{
+  "format": "linear-demo-v1",
+  "labels": ["inside", "outside"],
+  "kernel": [[1, 0], [0, 0.5]],
+  "offset": [0, 0]
+}

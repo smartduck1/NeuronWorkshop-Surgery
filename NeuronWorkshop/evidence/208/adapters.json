@@ -1,0 +1,243 @@
+{
+  "cases": [
+    {
+      "batches": [
+        1,
+        3,
+        6
+      ],
+      "case": "bias",
+      "effect": 0.7868390679359436,
+      "exact_undo": true,
+      "identities": 0,
+      "max_absolute_error": 1.1920928955078125e-07,
+      "weights": 4
+    },
+    {
+      "batches": [
+        1,
+        3,
+        6
+      ],
+      "case": "conv_lora",
+      "effect": 3.175739288330078,
+      "exact_undo": true,
+      "identities": 0,
+      "max_absolute_error": 1.430511474609375e-06,
+      "weights": 3
+    },
+    {
+      "batches": [
+        1,
+        3,
+        6
+      ],
+      "case": "extra_bias",
+      "effect": 0.8396721482276917,
+      "exact_undo": true,
+      "identities": 0,
+      "max_absolute_error": 5.960464477539063e-08,
+      "weights": 6
+    },
+    {
+      "batches": [
+        1,
+        3,
+        6
+      ],
+      "case": "ia3",
+      "effect": 1.2267638444900513,
+      "exact_undo": true,
+      "identities": 0,
+      "max_absolute_error": 5.960464477539062e-07,
+      "weights": 5
+    },
+    {
+      "batches": [
+        1,
+        3,
+        6
+      ],
+      "case": "ia3_conv",
+      "effect": 0.8111343383789062,
+      "exact_undo": true,
+      "identities": 0,
+      "max_absolute_error": 4.76837158203125e-07,
+      "weights": 3
+    },
+    {
+      "batches": [
+        1,
+        3,
+        6
+      ],
+      "case": "image_dora",
+      "effect": 4.100856781005859,
+      "exact_undo": true,
+      "identities": 0,
+      "max_absolute_error": 1.1920928955078125e-06,
+      "weights": 1
+    },
+    {
+      "batches": [
+        1,
+        3,
+        6
+      ],
+      "case": "loha_image",
+      "effect": 0.05298876762390137,
+      "exact_undo": true,
+      "identities": 0,
+      "max_absolute_error": 5.960464477539062e-07,
+      "weights": 2
+    },
+    {
+      "batches": [
+        1,
+        3,
+        6
+      ],
+      "case": "loha_matrix",
+      "effect": 0.40235549211502075,
+      "exact_undo": true,
+      "identities": 0,
+      "max_absolute_error": 4.76837158203125e-07,
+      "weights": 2
+    },
+    {
+      "batches": [
+        1,
+        3,
+        6
+      ],
+      "case": "lokr_decomposed",
+      "effect": 0.057598620653152466,
+      "exact_undo": true,
+      "identities": 0,
+      "max_absolute_error": 1.1920928955078125e-07,
+      "weights": 2
+    },
+    {
+      "batches": [
+        1,
+        3,
+        6
+      ],
+      "case": "lokr_image",
+      "effect": 0.15978753566741943,
+      "exact_undo": true,
+      "identities": 0,
+      "max_absolute_error": 4.76837158203125e-07,
+      "weights": 2
+    },
+    {
+      "batches": [
+        1,
+        3,
+        6
+      ],
+      "case": "lokr_matrix",
+      "effect": 0.20824861526489258,
+      "exact_undo": true,
+      "identities": 0,
+      "max_absolute_error": 3.5762786865234375e-07,
+      "weights": 2
+    },
+    {
+      "batches": [
+        1,
+        3,
+        6
+      ],
+      "case": "lora_bias",
+      "effect": 1.2151460647583008,
+      "exact_undo": true,
+      "identities": 0,
+      "max_absolute_error": 1.1920928955078125e-07,
+      "weights": 4
+    },
+    {
+      "batches": [
+        1,
+        3,
+        6
+      ],
+      "case": "matrix_dora",
+      "effect": 2.075284242630005,
+      "exact_undo": true,
+      "identities": 0,
+      "max_absolute_error": 2.384185791015625e-07,
+      "weights": 2
+    },
+    {
+      "batches": [
+        1,
+        3,
+        6
+      ],
+      "case": "rank_pattern",
+      "effect": 3.2584848403930664,
+      "exact_undo": true,
+      "identities": 0,
+      "max_absolute_error": 3.5762786865234375e-07,
+      "weights": 2
+    },
+    {
+      "batches": [
+        1,
+        3,
+        6
+      ],
+      "case": "token_dora",
+      "effect": 1.1325851678848267,
+      "exact_undo": true,
+      "identities": 0,
+      "max_absolute_error": 7.450580596923828e-08,
+      "weights": 1
+    },
+    {
+      "batches": [
+        1,
+        3,
+        6
+      ],
+      "case": "token_lora",
+      "effect": 1.0430457592010498,
+      "exact_undo": true,
+      "identities": 0,
+      "max_absolute_error": 1.1920928955078125e-07,
+      "weights": 2
+    },
+    {
+      "batches": [
+        1,
+        3,
+        6
+      ],
+      "case": "volume_dora",
+      "effect": 4.590877532958984,
+      "exact_undo": true,
+      "identities": 0,
+      "max_absolute_error": 1.1920928955078125e-06,
+      "weights": 2
+    },
+    {
+      "batches": [
+        1,
+        3,
+        6
+      ],
+      "case": "whole_head",
+      "effect": 2.51230788230896,
+      "exact_undo": true,
+      "identities": 0,
+      "max_absolute_error": 1.1920928955078125e-07,
+      "weights": 3
+    }
+  ],
+  "editor": "3.10.22",
+  "frameworks_loaded": false,
+  "numpy": "1.26.4",
+  "peft": "0.22.0",
+  "torch": "2.15.0+cpu"
+}

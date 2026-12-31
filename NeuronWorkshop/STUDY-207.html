@@ -1,0 +1,255 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>When an edit wins and still breaks an answer · Neuron Workshop</title><style>:root{--ink:#122f36;--paper:#f6f5ee;--muted:#46616a;--line:#d9dfd8;--teal:#006c5c;--dark:#103039;--mint:#c4efda}
+*{box-sizing:border-box}body{background:var(--paper);font:16px/1.58 system-ui,-apple-system,Arial,sans-serif;color:var(--ink);margin:0}
+header{background:var(--dark);color:white}.wrap,main{width:min(1140px,92%);margin:auto}header .wrap,.brand,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.wrap{justify-content:space-between;padding:14px 0}.brand{font-weight:700;font-size:20px;letter-spacing:-.045em;text-decoration:none}
+.brand svg{width:28px}.brand span{font:600 11px ui-monospace,Consolas,monospace;color:#caf2e3;padding:3px 6px;border:1px solid #658e8f;border-radius:6px;letter-spacing:0}
+nav{gap:10px 20px;font-size:14px}a{color:var(--teal);text-underline-offset:3px}nav a,.brand{text-decoration:none;color:white}nav a:hover,.brand:hover{text-decoration:underline}
+.kicker{font:600 12px/1.52 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+:focus-visible{outline:3px solid #de8c22;outline-offset:3px}h1,h2,h3{line-height:1.14;margin:0;letter-spacing:-.04em}h1{font-size:clamp(2.35rem,4.4vw,3.6rem);letter-spacing:-.051em}h2{font-size:clamp(1.43rem,2.4vw,1.8rem)}
+footer{color:var(--muted);font-size:.85rem;padding:18px 0 30px;border-top:1px solid var(--line)}
+@media(max-width:520px){.wrap{padding:10px 0}header .wrap{gap:6px}nav{gap:6px 15px;font-size:.84rem}.brand{font-size:18px}.brand svg{width:23px}}
+
+    main{display:grid;grid-template-columns:minmax(180px,242px) minmax(0,1fr);gap:4%;margin-top:30px;margin-bottom:32px}
+    aside{align-self:start;position:sticky;top:16px;max-height:94vh;overflow:auto}aside a{display:block;line-height:1.3;padding:7px 5px 7px 0;text-decoration:none;font-size:.92rem}
+    aside a:hover{text-decoration:underline}.kicker{margin-bottom:7px}
+    article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(2rem,4vw,3rem)}h2{margin-top:1.4em;border-top:1px solid var(--line);padding-top:1em}
+    h3{margin-top:1.4em}li{margin:.4em 0}li::marker{color:var(--teal);font-weight:bold}
+    table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums;background:white;overflow-wrap:normal}
+    th,td{border:1px solid #cfd9d4;padding:.5em .8em;vertical-align:top;text-align:left}th{background:#e3efe7}
+    tr:nth-child(even){background:#fcfdfa}.wide{overflow:auto;max-width:100%;margin:1em 0}code{font:.92em/1.55 ui-monospace,Consolas,monospace}
+    :not(pre)>code{background:#e2ede6;padding:.12em .22em;border-radius:4px;color:#114b3e}
+    pre{overflow:auto;padding:17px 19px;border-radius:11px;background:var(--dark);color:#c3f7de;font-size:.98rem}
+    blockquote{margin:1em 0;border-left:4px solid #b16038;padding:.3em 1em;background:#fff0d5}
+    footer{margin-top:32px}
+    @media(max-width:800px){main{display:block;margin-top:19px}aside{position:static;max-height:none;padding-bottom:17px}aside a{display:inline-block;padding:5px 14px 5px 0;font-size:.83rem}td,th{font-size:.88rem}}
+    </style></head><body><header><div class="wrap"><a class="brand" href="START HERE.html"><svg aria-hidden="true" viewBox="0 0 32 30" fill="none" stroke="#a9e8cd" stroke-width="2"><path d="M5 6l11 9L5 24M16 15L27 6M16 15l11 9"/><g fill="#132d34"><circle r="3.4" cx="5" cy="6"/><circle r="3.4" cx="5" cy="24"/><circle r="3.4" cx="16" cy="15" fill="#a9e8cd"/><circle r="3.4" cx="27" cy="6"/><circle r="3.4" cx="27" cy="24"/></g></svg>Neuron Workshop <span>207</span></a><nav aria-label="Main"><a href="TOOLBOX.html">Tool library</a><a href="FIELDGUIDE.html">Field guide</a><a href="STUDY-207.html">Study</a></nav></div></header><main><aside><div class="kicker">On this page</div><a href="#part1">What changed inside Dory</a><a href="#part2">A conflict that strength alone could not fix</a><a href="#part3">Transfer to other photos and recordings</a><a href="#part4">Grade the answer, then trace it</a><a href="#part5">What the visual and temporal tests establish</a><a href="#part6">Where the speedups apply</a><a href="#part7">Check the record</a></aside><article><h1>When an edit wins and still breaks an answer</h1>
+<p><strong>Neuron Workshop 207 · 16 December 2026</strong><br />
+<a href="START%20HERE.html">Start here</a> · <a href="FIELDGUIDE.html">Field guide</a> · <a href="TOOLBOX.html">Find a tool</a> · <a href="CONFLICT.html">Inspect the conflicting cases</a></p>
+<p>The main edit retained all 5,112 protected decisions and solved the other 816 familiar cases in five replay layouts. On 8,000 separate sensory decisions it gained 1,733 and lost 224. A later repair recovered 467 of 477 reading losses while retaining the first edit’s sensory choices. It still missed 16 previously correct reading positions. <strong>The toolkit is ready for experiments. The model stays in research.</strong></p>
+<h2 id="part1">What changed inside Dory</h2>
+<p>These runs used a local Dory research host with recurrent decoder blocks. The combined experiment widened attention and feedforward projections, changed existing weight coordinates and introduced learned and engineered paths. New signals can affect the shared residual stream before the final readout. The harness still installs connections, prepares inputs, carries state and reads measurements. The arithmetic circuit implements a bounded algorithm with neural operations. The spatial memories and motion path also have explicit designs. These tests do not establish an autonomous, generally multimodal model.</p>
+<p>The photo and sound tasks start from saved sensory states computed from pixels and recordings using a vision prefix and three Whisper encoder blocks. Instructions distinguish four tasks. One asks for a direction, two ask for the object on the indicated side or opposite side, and one provides an object identity and asks where to find it without speech. They are restricted choices. This does not test conversation, original image generation or listening while speaking.</p>
+<h3>Did the new neurons have zero weights?</h3>
+<p>An early width-preserving prototype temporarily replaced 32 extra channels with 12 sensory channels and 20 empty positions. That run cannot establish coexistence. It did not overwrite the source checkpoint. The corrected path at block 34 stacks 7,168 host channels, 32 inherited channels and 12 additional sensory channels before the shared down projection. The 32 inherited channels retained their stored values. The separate arithmetic addition also had 12 connected channels.</p>
+<ul>
+<li>The storage check found input and output connections on all 264,212 channels in 36 selected host sites and on all 1,754 channels in four inherited additions. Every checked entry of the two new 12-channel banks was nonzero.</li>
+<li>Connectivity, firing on a particular panel and influence on an answer are different tests. Ten of the 12 sensory channels fired in the measured activity check. A zero activation can arise from a closed gate or rounding. Some attention query and key weights were deliberately zero for uniform attention. The count above concerns the checked feedforward paths.</li>
+<li>A separate rounding test found differences even when a synthetic extension contributed nothing. The distribution computes the inherited activation at its original width. The original 400-case diagnostic found 43 mismatches. The corrected implementation passed 1,400 checks. This is a library fix after the model study. The frozen results were not regenerated under that fix.</li>
+</ul>
+<h2 id="part2">A conflict that strength alone could not fix</h2>
+<p>Two requirements from a 5,928-case panel had disjoint sets of acceptable strengths on the sampled grid. The <a href="CONFLICT.html">conflict viewer</a> lets you test each of the 12 strengths. A search over coupled choices still missed one protection threshold. The weakest competing margin was 0.899928 of the earlier value against a required 0.90. It was a failed guard even though every answer was correct.</p>
+<p>The next experiment changed the direction of the connection. It added 2,509 changed values to an earlier 5,105 and kept 10 scale changes. All three full checks met the threshold. A later combined run used widths 121 and 83 in order and 56, 113 and 72 shuffled. It passed 5,928 of 5,928 in each. These cases informed the repair. Five runs on them still represent only 5,928 distinct decisions.</p>
+<h2 id="part3">Transfer to other photos and recordings</h2>
+<p>The comparison below uses the physical 206 reference and the locked combined edit. Each board contributes eight decisions. The primary panel uses two photographs per board from CIFAR-10.1 and new recordings from 1,456 previously encountered speakers. It keeps all 1,000 boards, including two flagged by a near-neighbor screen. The other panels use the same task design. A2 and B2 reuse the photos from A and B with different audio. Do not sum those populations as independent cases.</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>Panel</th>
+<th style="text-align:right">Decisions</th>
+<th style="text-align:right">Earlier</th>
+<th style="text-align:right">Edited</th>
+<th style="text-align:right">Gained</th>
+<th style="text-align:right">Lost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align:right">1,600</td>
+<td style="text-align:right">1,257</td>
+<td style="text-align:right">1,504</td>
+<td style="text-align:right">275</td>
+<td style="text-align:right">28</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align:right">1,600</td>
+<td style="text-align:right">1,222</td>
+<td style="text-align:right">1,487</td>
+<td style="text-align:right">310</td>
+<td style="text-align:right">45</td>
+</tr>
+<tr>
+<td>A2</td>
+<td style="text-align:right">1,600</td>
+<td style="text-align:right">1,134</td>
+<td style="text-align:right">1,394</td>
+<td style="text-align:right">353</td>
+<td style="text-align:right">93</td>
+</tr>
+<tr>
+<td>B2</td>
+<td style="text-align:right">1,600</td>
+<td style="text-align:right">1,119</td>
+<td style="text-align:right">1,419</td>
+<td style="text-align:right">371</td>
+<td style="text-align:right">71</td>
+</tr>
+<tr>
+<td>Paired voices</td>
+<td style="text-align:right">400</td>
+<td style="text-align:right">263</td>
+<td style="text-align:right">359</td>
+<td style="text-align:right">111</td>
+<td style="text-align:right">15</td>
+</tr>
+<tr>
+<td>External</td>
+<td style="text-align:right">8,000</td>
+<td style="text-align:right">5,662</td>
+<td style="text-align:right">7,171</td>
+<td style="text-align:right">1,733</td>
+<td style="text-align:right">224</td>
+</tr>
+<tr>
+<td>External after screening</td>
+<td style="text-align:right">7,984</td>
+<td style="text-align:right">5,650</td>
+<td style="text-align:right">7,155</td>
+<td style="text-align:right">1,729</td>
+<td style="text-align:right">224</td>
+</tr>
+</tbody>
+</table></div>
+<p>The primary gain was 18.86 percentage points. Resampling whole boards gave a 95% interval of 17.71 to 20.03 points, conditional on this sample. The two layouts were width 113 and shuffled width 72. Of the gains, 1,730 appeared in both. Of the losses, 223 appeared in both. Whole boards with eight correct answers rose from 128 to 625 in the first layout and from 128 to 624 when both layouts had to succeed.</p>
+<p>A stronger check crosses both spoken directions with both instructions. The answer should switch on either intervention and return to its original value when both change. Stable switches increased from 365 to 750 boards. Only 678 of those 750 also named the right objects. A stable internal rule can confidently give the wrong answer.</p>
+<h3>Which connection mattered?</h3>
+<p>For 2,000 same-side decisions, the early readout was correct 1,843 times and the final answer 1,745 times. In 132 cases the early choice was right and the answer ended wrong. In 34 the later path rescued a mistake. Those counts point to different repairs.</p>
+<p>Swapping a 50-value signal between categories changed 1,644 final decisions. A within-category substitution changed 241. Copying a value to itself reproduced the original result. Passing the substitution through the ordinary path alone gave the same choices as changing both paths. Changing only the extra readers shifted scores and changed zero top choices. Swapping the spoken direction within a board changed 1,596 choices. These are local intervention results. They do not establish that the extra readers are necessary.</p>
+<h2 id="part4">Grade the answer, then trace it</h2>
+<p>The integer task uses unsigned operands with one to three digits. It supports addition, subtraction, multiplication and a parenthesized sum or difference times another number. The full host decoded greedily. The evaluator checks the completion and the value separately. Earlier values below include correct alternatives. Of the earlier 1,110 correct values, 1,095 also had the exact requested form.</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>Generated questions</th>
+<th style="text-align:right">Earlier value correct</th>
+<th style="text-align:right">Edited value correct</th>
+<th style="text-align:right">Lost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reserved</td>
+<td style="text-align:right">297 / 384</td>
+<td style="text-align:right">384 / 384</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td style="text-align:right">411 / 768</td>
+<td style="text-align:right">768 / 768</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Balanced</td>
+<td style="text-align:right">402 / 768</td>
+<td style="text-align:right">768 / 768</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Changed instructions</td>
+<td style="text-align:right">160 / 256</td>
+<td style="text-align:right">253 / 256</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Different frames</td>
+<td style="text-align:right">63 / 128</td>
+<td style="text-align:right">116 / 128</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first three panels had identical edited token lists at width 36 and shuffled width 47. A separate exposed arithmetic check rose from 563 to 640 of 640 on both schedules. The harder code check kept five passes out of eight. Two generations stopped at the length limit and one failed. One incomplete answer changed. This small code panel cannot exclude code regressions.</p>
+<p>For every question in the last two rows, a paired control kept the expression and changed the request. The math path transmitted on 108 of 384 controls. Responses changed on 147, including 54 changes with the path quiet. A supplementary rubric graded 208 explicit requests. Five definitely improved and 20 definitely regressed. The other requests were outside this rubric. Never count a false activation alone as a wrong answer.</p>
+<p>One loss was a yes/no question while the arithmetic route was silent. The wrong decision persisted at widths 36, 1, 17 and reversed 36. The first residual difference occurred at layer 9 on its first visit. We sampled 19 of 56 visits using the observed trace. At nine, sending an edited state into the earlier model transferred the error. At six, sending the earlier state back restored the decision. All six worked in both directions. They show where one decision can be changed downstream. They do not identify six independent causes.</p>
+<h3>Another controller and another test</h3>
+<p>Before collecting new answers we froze an additional controller that can reduce the arithmetic signal. A preflight found that a rehearsal script used 19 directions and the actual candidate used 22. We bound the new fit to those 22, checked all 7,216 recorded decisions, and kept the question set unchanged. This follow-up is separate from the original locked comparison.</p>
+<p>All 120 new single-number requests passed with both edits. The accompanying 120 nonstandard requests were harder. The host passed 64, the first edit 60 and the later controller 68. A shuffled repeat of the later controller passed 66. Comparing both repeats against the first edit, seven controls improved consistently and one prior success was at risk. Against the host, eight improved consistently and six prior successes were at risk. Four of those six failed both times. The two that changed grade in the repeat had no transmitted arithmetic signal.</p>
+<p>When revisiting the 208 previously graded controls, the second controller recovered 14 definite failures of the first edit with no definite reverse change among those controls. One earlier correct numeric response failed. The updated controller still passed all 5,928 familiar sensory decisions at shuffled width 113. Even a controller that matches every calibration response needs new tests.</p>
+<h3>Ordinary reading remains a release blocker</h3>
+<p>The text baseline was the research host with its previous shared edits and attention settings. This differs from the physical 206 photo comparison. On 480 WikiText test excerpts, next-token hits fell from 11,785 to 11,399 of 30,237. The edit gained 91 and lost 477. Average negative log likelihood rose from 3.3695 to 3.6105. A 24-excerpt training diagnostic rose from 643 to 644 hits by the time the first three inherited banks were installed, then fell to 622 with the block 34 bank. These are incremental additions in one order. Interactions may depend on the order.</p>
+<h3>A repair that protects the sensory gains</h3>
+<p><a href="REPAIR.html">Follow the same decisions through four versions</a>. After observing the failures we ran a separate repair study. The previous test panels now serve as replay checks. No held-out question or target was used to fit a weight. The proposed changes and interpretation were informed by earlier failures.</p>
+<p>We measured an existing signal at the first attention block. A learned gain from this signal multiplied the outputs of selected up projections in blocks 9, 17, 26 and 34, including both visits to the repeated blocks. Six candidate profiles were compared on 24 training excerpts and 144 familiar sensory decisions. The selected profile used a minimum activity multiplier of 1/16,384 when the signal was absent. This is strong suppression on text. The stored neuron weights remained unchanged by this modulation.</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th style="text-align:right">Reading hits of 30,237</th>
+<th style="text-align:right">Mean log loss</th>
+<th style="text-align:right">Sensory hits of 8,000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Earlier reference for each task</td>
+<td style="text-align:right">11,785</td>
+<td style="text-align:right">3.36951</td>
+<td style="text-align:right">5,662</td>
+</tr>
+<tr>
+<td>First combined edit</td>
+<td style="text-align:right">11,399</td>
+<td style="text-align:right">3.61049</td>
+<td style="text-align:right">7,171</td>
+</tr>
+<tr>
+<td>Six measured directions</td>
+<td style="text-align:right">11,791</td>
+<td style="text-align:right">3.36960</td>
+<td style="text-align:right">7,157</td>
+</tr>
+<tr>
+<td>Wider energy measurement</td>
+<td style="text-align:right">11,791</td>
+<td style="text-align:right">3.36960</td>
+<td style="text-align:right">7,171</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both links restored the yes/no decision in all four layouts. We also checked the full answer in the original layout. Of 477 reading losses, 467 recovered. Only 10 of the 91 new reading wins survived. Twelve previously missed positions became correct and six previously retained successes were lost. Relative to the earlier host, the result is 22 gains and 16 losses, with slightly worse mean log loss. This narrow result needs an independent text test.</p>
+<p>The first detector weakened the sensory path on 50 decisions. This lost 16 first-edit answers and gained two. We kept its six projection rows and added 50 rows to impose a lower bound on measured energy across directions. The radius used the minimum source norm on 20,480 training states divided by 16. For a stress test, 2,000 synthetic rotations into the earlier null space went from zero to 2,000 full-strength signals. Rotations here concern a hidden vector.</p>
+<p>The wider version matched every first-edit choice and margin across all 8,000 external decisions in both layouts. It matched all 5,928 familiar choices and margins in one recheck. This removes the damage from the first reading repair and also gives up its two extra sensory gains. All 224 original external losses remain in the first layout.</p>
+<p>On reading, 289,381 previously nonzero up-projection values rounded to zero after scaling, out of 106,782,720 measured values across the selected slices and visits. The same check found zero additional underflows on 8,000 sensory decisions at width 113. These counts refer to individual activations. No neuron or weight was deleted to obtain these results. Energy alone is a poor choice if a source also carries large unrelated signals.</p>
+<h2 id="part5">What the visual and temporal tests establish</h2>
+<p>A separate two-frame study passed earlier and current images to an engineered path in the host, with no text question. A decoder reconstructed the predicted frame from an internal state. Training used 12 translations on other photographs. Each test reused 156 subjects with two opposite trajectories and identical present frames. Background and scale changed between panels. The study used small photographs on constructed scenes. Motion was prescribed.</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>Background</th>
+<th style="text-align:right">Correct confident direction</th>
+<th style="text-align:right">Repeated present as history</th>
+<th style="text-align:right">Predicted error</th>
+<th style="text-align:right">Copy current frame</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Smooth</td>
+<td style="text-align:right">312 / 312</td>
+<td style="text-align:right">115 / 312</td>
+<td style="text-align:right">0.0691</td>
+<td style="text-align:right">0.3183</td>
+</tr>
+<tr>
+<td>Textured</td>
+<td style="text-align:right">312 / 312</td>
+<td style="text-align:right">114 / 312</td>
+<td style="text-align:right">0.0836</td>
+<td style="text-align:right">0.3247</td>
+</tr>
+</tbody>
+</table></div>
+<p>Error is root mean squared RGB error on pixels where a channel changed by more than 0.05 on a zero to one scale. Predictions are clipped to that scale. Full-frame errors were 0.0236 and 0.0436. Swapping the earlier image switched every direction. Cutting the relay removed every confident direction. Swaps after the cut left the measured final state unchanged. Streaming preserved the decoded direction and camera state, with some later numerical differences. The measurements establish controlled extrapolation. They leave unseen motion, physical prediction, independent planning and creative generation open.</p>
+<p>The separate temporal transfer comparison improved from 370 to 389 of 432, gaining 31 and losing 12. On one 288-case subset, changing the cache schedule flipped one answer. Substituting a single timing value in each direction moved the predicted location and the answer. Self-copy controls left both unchanged.</p>
+<p>The combined model also took text instructions about a two-by-two board. It answered 576 of 576 on new cases, 571 of 576 after reordering, 768 of 768 after two turns and 504 of 512 after three. Interference reduced this to 323 of 512. Only 128 correct responses also followed the complete measured internal path. These are discrete transitions, far from general 3D reasoning.</p>
+<h2 id="part6">Where the speedups apply</h2>
+<ul>
+<li>On six real activation workloads, the ratio of the 206 median wall time to packed time ranged from 50.84× to 5,561.51×, including setup. Against the improved 207 serial implementation the ratios were 1.23, 17.22, 32.13, 0.58, 9.37 and 16.04. The fourth workload favors serial. Five repeats used four CPU threads. The largest relative difference from the singular-value reference was below 0.000001.</li>
+<li>A sparse synthetic search representing 67,108,864 joint choices took 19.82 ms, 2,079.50× faster than vectorized enumeration and 10,050.84× faster than dense enumeration. All found the same best score. At 16,384 choices the sparse method achieved only 0.62× the vectorized speed. Its advantage depends on sparse, correct dependencies.</li>
+<li>A fixed-state GPU readout screened 524,288 comparisons with matching choices, plus six complete host checks. Its median speed ratio was 6,003.18× warm and 227.68× with capture. A lookup comparison yielded 2,962.78× against full rescanning and 1.02× against binary search. These ratios apply only to those operations. No thousandfold model-wide speedup has been established.</li>
+</ul>
+<h2 id="part7">Check the record</h2>
+<p>Run <code>python evidence/frontier.py</code> to recheck the aggregate relationships using the standard library. The <a href="evidence/frontier.json">numeric record</a> includes the joint transition tables, margins, timings, interventions, and counts. Read <a href="FIELDGUIDE.html">the guide</a> to run small experiments locally. The source checkpoint, raw panels, stored activations and local galleries are excluded. The archive cannot reproduce the full host by itself. The private release record distinguishes the original lock from subsequent recovery attempts.</p>
+<footer>Neuron Workshop 207 · <a href="STUDY-207.md">Markdown source</a> · <a href="START HERE.html">Results and experiments</a></footer></article></main></body></html>

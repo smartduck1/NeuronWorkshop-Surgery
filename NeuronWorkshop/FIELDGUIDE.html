@@ -1,0 +1,310 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Neuron Workshop field guide · Neuron Workshop</title><style>:root{--ink:#122f36;--paper:#f6f5ee;--muted:#46616a;--line:#d9dfd8;--teal:#006c5c;--dark:#103039;--mint:#c4efda}
+*{box-sizing:border-box}body{background:var(--paper);font:16px/1.58 system-ui,-apple-system,Arial,sans-serif;color:var(--ink);margin:0}
+header{background:var(--dark);color:white}.wrap,main{width:min(1140px,92%);margin:auto}header .wrap,.brand,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.wrap{justify-content:space-between;padding:14px 0}.brand{font-weight:700;font-size:20px;letter-spacing:-.045em;text-decoration:none}
+.brand svg{width:28px}.brand span{font:600 11px ui-monospace,Consolas,monospace;color:#caf2e3;padding:3px 6px;border:1px solid #658e8f;border-radius:6px;letter-spacing:0}
+nav{gap:10px 20px;font-size:14px}a{color:var(--teal);text-underline-offset:3px}nav a,.brand{text-decoration:none;color:white}nav a:hover,.brand:hover{text-decoration:underline}
+.kicker{font:600 12px/1.52 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+:focus-visible{outline:3px solid #de8c22;outline-offset:3px}h1,h2,h3{line-height:1.14;margin:0;letter-spacing:-.04em}h1{font-size:clamp(2.35rem,4.4vw,3.6rem);letter-spacing:-.051em}h2{font-size:clamp(1.43rem,2.4vw,1.8rem)}
+footer{color:var(--muted);font-size:.85rem;padding:18px 0 30px;border-top:1px solid var(--line)}
+@media(max-width:520px){.wrap{padding:10px 0}header .wrap{gap:6px}nav{gap:6px 15px;font-size:.84rem}.brand{font-size:18px}.brand svg{width:23px}}
+
+    main{display:grid;grid-template-columns:minmax(180px,242px) minmax(0,1fr);gap:4%;margin-top:30px;margin-bottom:32px}
+    aside{align-self:start;position:sticky;top:16px;max-height:94vh;overflow:auto}aside a{display:block;line-height:1.3;padding:7px 5px 7px 0;text-decoration:none;font-size:.92rem}
+    aside a:hover{text-decoration:underline}.kicker{margin-bottom:7px}
+    article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(2rem,4vw,3rem)}h2{margin-top:1.4em;border-top:1px solid var(--line);padding-top:1em}
+    h3{margin-top:1.4em}li{margin:.4em 0}li::marker{color:var(--teal);font-weight:bold}
+    table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums;background:white;overflow-wrap:normal}
+    th,td{border:1px solid #cfd9d4;padding:.5em .8em;vertical-align:top;text-align:left}th{background:#e3efe7}
+    tr:nth-child(even){background:#fcfdfa}.wide{overflow:auto;max-width:100%;margin:1em 0}code{font:.92em/1.55 ui-monospace,Consolas,monospace}
+    :not(pre)>code{background:#e2ede6;padding:.12em .22em;border-radius:4px;color:#114b3e}
+    pre{overflow:auto;padding:17px 19px;border-radius:11px;background:var(--dark);color:#c3f7de;font-size:.98rem}
+    blockquote{margin:1em 0;border-left:4px solid #b16038;padding:.3em 1em;background:#fff0d5}
+    footer{margin-top:32px}
+    @media(max-width:800px){main{display:block;margin-top:19px}aside{position:static;max-height:none;padding-bottom:17px}aside a{display:inline-block;padding:5px 14px 5px 0;font-size:.83rem}td,th{font-size:.88rem}}
+    </style></head><body><header><div class="wrap"><a class="brand" href="START HERE.html"><svg aria-hidden="true" viewBox="0 0 32 30" fill="none" stroke="#a9e8cd" stroke-width="2"><path d="M5 6l11 9L5 24M16 15L27 6M16 15l11 9"/><g fill="#132d34"><circle r="3.4" cx="5" cy="6"/><circle r="3.4" cx="5" cy="24"/><circle r="3.4" cx="16" cy="15" fill="#a9e8cd"/><circle r="3.4" cx="27" cy="6"/><circle r="3.4" cx="27" cy="24"/></g></svg>Neuron Workshop <span>207</span></a><nav aria-label="Main"><a href="TOOLBOX.html">Tool library</a><a href="FIELDGUIDE.html">Field guide</a><a href="STUDY-207.html">Study</a></nav></div></header><main><aside><div class="kicker">On this page</div><a href="#part1">First run</a><a href="#part2">Choose an experiment</a><a href="#part3">Stop and resume safely</a><a href="#part4">Inspect stored neurons</a><a href="#part5">Bring a readout</a><a href="#part6">Trace a wrong answer</a><a href="#part7">Check a disputed loss</a><a href="#part8">Compare reordered runs</a><a href="#part9">Protect a recurrent path</a><a href="#part10">Choose a joint edit</a><a href="#part11">Live Surgery and timing</a><a href="#part12">What to keep</a></aside><article><h1>Neuron Workshop field guide</h1>
+<p>Use this guide to run a reversible edit, test whether it helped, and find a broken connection. A CPU is enough for every example here. For measurements from the full research model, open the <a href="START%20HERE.html">results</a> and <a href="STUDY-207.html">study</a>. The model, private traces and original media stay outside this kit.</p>
+<h2 id="part1">First run</h2>
+<p>Extract the entire archive to a fresh folder. Open <code>START HERE.html</code> to explore results without installing Python. Choose <strong>All eight must pass</strong> and then <strong>Both · strict retention</strong>. Compare the count of picture pairs with the count of individual answers. Open <a href="CONFLICT.html">Two answers, one connection</a> to try a real conflict. The <a href="BLEND.html">blend explorer</a> is a separate synthetic exercise.</p>
+<p>From the extracted <code>NeuronWorkshop</code> directory, use 64-bit Python 3.10 or newer. The first three commands need only the standard library. Compare the ZIP digest to a trusted release record before running code. The internal manifest detects damage. Anyone who replaces the whole package could also replace its manifest.</p>
+<pre><code class="language-text">python workshop.py verify --strict
+python evidence/frontier.py
+python workshop.py tools &quot;relay&quot; --details --top 3
+</code></pre>
+<p>Run <code>--strict</code> before creating a virtual environment or experiments inside the kit. Later, use <code>verify</code> alone to check only the listed files. On Windows you can compare the archive with <code>Get-FileHash -Algorithm SHA256 .\NeuronWorkshop-207.zip</code>. On Linux use <code>sha256sum NeuronWorkshop-207.zip</code>.</p>
+<p>Create an isolated environment. The following commands use PowerShell. The package installation needs network access unless packages are cached. All experiments run locally.</p>
+<pre><code class="language-powershell">python -m venv ..\nw-env
+&amp; ..\nw-env\Scripts\python.exe -m pip install -r requirements.txt
+&amp; ..\nw-env\Scripts\python.exe workshop.py test
+&amp; ..\nw-env\Scripts\python.exe workshop.py weave first-edit
+</code></pre>
+<p>On macOS or Linux run <code>python3 -m venv ../nw-env</code>, then <code>source ../nw-env/bin/activate</code> and <code>python -m pip install -r requirements.txt</code>. The rest of this guide uses <code>python</code> for that environment. Optional CPU acceleration uses Numba. A clean installation runs portable versions and skips tests for missing optional compilers.</p>
+<h2 id="part2">Choose an experiment</h2>
+<p>Use a fresh folder per experiment. An explicit resume or review command reopens existing work. Each command below has a bundled example and prints the location of its results.</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Run</th>
+<th>Inspect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keep all previous wins while combining edits</td>
+<td><code>python workshop.py weave columns-1</code></td>
+<td>The chosen columns, the independent replay and the test split in <code>report.json</code></td>
+</tr>
+<tr>
+<td>See why a strength search failed</td>
+<td><code>python workshop.py conflict conflict-1</code></td>
+<td>The conflicting requirements and omission witnesses, then the measured changed direction</td>
+</tr>
+<tr>
+<td>Swap just one route</td>
+<td><code>python workshop.py relay route-1</code></td>
+<td>Joint, ordinary and direct path transfers with same-category controls</td>
+</tr>
+<tr>
+<td>Fit a linear readout</td>
+<td><code>python workshop.py teach lesson-1</code></td>
+<td>Held-out gains, lost cases and repeated responses</td>
+</tr>
+<tr>
+<td>Find a useful strength</td>
+<td><code>python workshop.py strength dose-1</code></td>
+<td>Acceptable intervals and the full selected replay</td>
+</tr>
+<tr>
+<td>Combine entire proposals</td>
+<td><code>python workshop.py merge mix-1</code></td>
+<td>Which mixture cleared the constraints and which export was withheld</td>
+</tr>
+<tr>
+<td>Add hidden neurons</td>
+<td><code>python workshop.py implant cells-1 --sweep 1000000</code></td>
+<td>Calibration selection, actual activations and physical replay</td>
+</tr>
+<tr>
+<td>Compare an earlier connection against local gate changes</td>
+<td><code>python workshop.py connect link-1</code></td>
+<td>Activations and false openings. Task accuracy needs a separate check</td>
+</tr>
+<tr>
+<td>Test a numerical circuit</td>
+<td><code>python workshop.py circuit count-1 --expression &quot;(37+58)*4&quot;</code></td>
+<td>The result 380, signal exchanges, disabled control and restored counter</td>
+</tr>
+<tr>
+<td>Find where a loss began</td>
+<td><code>python workshop.py gradual branch-1</code></td>
+<td>Checkpoints and per-case transitions</td>
+</tr>
+<tr>
+<td>Examine internal visual prediction</td>
+<td><code>python workshop.py imagine turn-1</code></td>
+<td>Forecast before a question, intervention and answer</td>
+</tr>
+</tbody>
+</table></div>
+<p>The arithmetic demo uses a deliberately engineered circuit in a small fitted digit model. It accepts unsigned inputs of one to three digits for addition, subtraction, multiplication and a parenthesized sum or difference times a third input. It measures unrestricted generated symbols in its own vocabulary. It does not measure general mathematical reasoning.</p>
+<h2 id="part3">Stop and resume safely</h2>
+<pre><code class="language-text">python workshop.py session long-1 --max-new 1
+python workshop.py session long-1 --resume --seconds 60
+python workshop.py session long-1 --resume
+</code></pre>
+<p>The first command commits one step and exits. The second resumes the fit and test pairs. The third should reuse completed work. No background service stays running. The time budget controls admission to the next step. A running step finishes under its own control. Leave time for cleanup, and split long model jobs into recoverable batches.</p>
+<p>For your own teacher, use <code>neuronkit.run_window.Step</code> and <code>advance</code> with a <code>Campaign</code>. Give the run a stable identity containing model and tokenizer hashes, data split, decoder settings, precision, evaluation code, seeds and batch order. <code>consume=True</code> gives a step the last receipt. Verify artifacts by digest before loading them. A successful cache hit is a replay of evidence, never an extra independent trial.</p>
+<p>Use <code>python workshop.py teach lesson-1 --resume</code> to reopen an identical lesson. A changed input or rubric belongs in a new folder. Keep calibration caches private because they can contain features and scores. Close a trial before switching branches. For an existing Live Surgery workflow, <code>LiveChain.journal</code> and <code>WeightVersionTree.sparse</code> open the sparse weight history. See <a href="WIRING.md">the checkpoint walkthrough</a> and the <a href="TOOLBOX.html#history_index">tool library</a>.</p>
+<h2 id="part4">Inspect stored neurons</h2>
+<pre><code class="language-text">python workshop.py density model.safetensors --out stored.json
+python workshop.py density new-folder --previous old-folder --site model.layers.34.mlp --require-growth --out extension.json
+</code></pre>
+<p>Use your own file or a directory of non-overlapping safetensors shards. Names are examples. Start without <code>--site</code> to discover recognized layers. Repeat <code>--site</code> to include several. Unprefixed keys appear as <code>&lt;root&gt;</code>. The reader recognizes separate <code>gate_proj.weight</code>, <code>up_proj.weight</code> and <code>down_proj.weight</code>, also <code>gate/up/down</code> or <code>g/u/d</code>. Optional scale pairs are <code>suv_gate/suv_up</code> or <code>sg/su</code>. It does not unpack fused or quantized matrices.</p>
+<ul>
+<li>A connected channel needs nonzero incoming gate and up rows, a nonzero outgoing column, and nonzero scales if present. Other entries can still be zero.</li>
+<li><code>--require-growth</code> checks that every selected site retains its earlier bytes and adds at least one channel, with every added channel connected. A deliberate change to earlier rows falls outside that check.</li>
+<li>Use <code>channel_report.Activity</code> on actual forwards to distinguish an existing connection from a firing one. Use <code>relay_swap</code> and full-model behavior to test what the firing controls. A finite sample cannot prove a channel never fires.</li>
+</ul>
+<h2 id="part5">Bring a readout</h2>
+<p>The following script creates a valid synthetic panel using the same format as private readouts. Save it as <code>make_panel.py</code> alongside <code>workshop.py</code>. Use fresh filenames. The same group, duplicate feature vectors and near-duplicate observations belong in a single split.</p>
+<pre><code class="language-python">import numpy as np
+from neuronkit.lesson import sample
+
+p = sample()
+keys = (&quot;weight&quot;, &quot;states&quot;, &quot;accepted&quot;, &quot;split&quot;, &quot;group&quot;)
+data = {k: getattr(p, k).contiguous().cpu().numpy() for k in keys}
+with open(&quot;panel.npz&quot;, &quot;xb&quot;) as out:
+    np.savez(out, **data)
+</code></pre>
+<pre><code class="language-text">python make_panel.py
+python workshop.py teach private-1 --source panel.npz
+</code></pre>
+<p>For a real linear classifier, replace <code>sample()</code> with aligned captures. Let N be the number of decisions, D the input width and C the number of classes. Use dense, C-contiguous NumPy arrays without pickles. All matrix values must be finite and all arrays must use the documented keys only. Rows of <code>states</code> are actual inputs to the readout. The linear demos use scores <code>states @ weight.T</code> without a bias. Handle bias explicitly, for example by adding a constant input and its weight column. Protect that column if it must stay fixed.</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Shape and dtype</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>weight</code></td>
+<td>C × D, float32 or float64</td>
+<td>Existing readout</td>
+</tr>
+<tr>
+<td><code>states</code></td>
+<td>N × D, same dtype</td>
+<td>One independent decision per row</td>
+</tr>
+<tr>
+<td><code>accepted</code></td>
+<td>N × C, Boolean</td>
+<td>Every allowed token or label, at least one accepted and one rejected per row</td>
+</tr>
+<tr>
+<td><code>split</code></td>
+<td>N, int64</td>
+<td>0 fit, 1 development, 2 final test. Include all three</td>
+</tr>
+<tr>
+<td><code>group</code></td>
+<td>N, int64</td>
+<td>Shared problem, scene or speaker identity to prevent leakage</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use <code>--source file.npz</code> for the following variants. For readout proposals supply absolute weights, including the unchanged portions. Do not supply differences.</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Changes to the panel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>strength</code></td>
+<td>Add <code>proposed</code> of shape C × D</td>
+</tr>
+<tr>
+<td><code>merge</code></td>
+<td>Add <code>candidates</code> of shape alternatives × C × D</td>
+</tr>
+<tr>
+<td><code>weave</code></td>
+<td>Add <code>options</code> of shape alternatives × C × D. Each column may choose its own option. Base is automatically level zero. The CPU demonstration accepts at most 512 columns</td>
+</tr>
+<tr>
+<td><code>implant</code></td>
+<td>Replace <code>weight</code> with <code>read</code> of shape D × C. Add <code>gate</code> and <code>up</code> of shape H × D, <code>down</code> of shape D × H, <code>rate</code> of length D and Boolean <code>active</code> of length N. Use float32 and include target and quiet cases in each split. This is the unit-normalized MLP used in the demo</td>
+</tr>
+<tr>
+<td><code>connect</code></td>
+<td>Use only <code>states</code>, <code>source</code> of shape N × earlier width, <code>gate</code> of shape H × D, Boolean <code>wanted</code> of length N, <code>group</code> and <code>split</code>. Use float32</td>
+</tr>
+<tr>
+<td><code>relay</code></td>
+<td>Use only <code>states</code>, <code>weight</code>, <code>columns</code> of length K, <code>direct</code> of shape C × K, <code>target</code> and <code>stratum</code> of length N. All indices are zero-based int64. The tested score is <code>states @ weight.T + states[:, columns] @ direct.T</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>For <code>implant --sweep</code>, save the receipt printed by the original trial independently. A successful run may export <code>bank.safetensors</code>. Try <code>python workshop.py arc cells-1/paths --receipt YOUR_SAVED_DIGEST --steps 1000000</code> to review calibration without repeating the model. The sweep covers a normalized interval, scaled to an actual multiplier by the saved maximum. A changed setting still needs a physical replay.</p>
+<h2 id="part6">Trace a wrong answer</h2>
+<ol>
+<li>Give one problem a stable ID. Compare free outputs under matching context, tokenizer, precision and stop rules. For code, run tests in your own isolated evaluator. For mathematics compare the value and the requested format separately. For other tasks record accepted alternatives in advance. Keep unresolved outputs visible.</li>
+<li>Find the first changed token with <code>wsp_chaintrace</code> or <code>margin_trace</code>. Follow its activations with <code>cascade</code>, <code>visits</code> and <code>relay_audit.trail</code>. A matching early mistake narrows the search. It does not prove cause.</li>
+<li>Use an independently specified signal readout. In <code>relay_audit.design</code>, group the controls by nuisance condition, such as prompt form. Use one observation per independent scene per stratum. Each category needs at least two examples and cannot exceed half of a stratum. No correct answers enter partner selection.</li>
+<li>Test the unmodified model, a self-copy, a different signal with the same category and a signal from another category. Compare the donor's measured signal with the donor's actual answer. Check that a changed output followed the intended direction. A large change rate under the same-category control is a warning.</li>
+<li>On a model with direct readers, try the two paths separately. The example below records one token per row. Supply your evaluation-mode module, a fixed ordered batch and a no-argument <code>run_batch</code> that resets all caches each time. <code>columns</code> and <code>positions</code> are CPU int64 vectors. <code>read_signal</code> maps measured rows to an independently defined category.</li>
+</ol>
+<pre><code class="language-python">import torch
+from neuronkit import relay_swap, relay_audit
+
+with torch.no_grad():
+    with relay_swap.split_input(site, columns, positions) as capture:
+        original = run_batch().detach().cpu().clone()
+    raw = capture[&quot;signal&quot;]
+    signal = read_signal(raw)
+    partners = relay_audit.design(signal, stratum, seed=91)
+
+    def observe(donor):
+        with relay_swap.split_input(site, columns, positions,
+                expected=raw, readers=donor, native=donor):
+            return run_batch().detach().cpu().clone()
+
+    self_copy = observe(raw)
+    assert torch.equal(original, self_copy)
+    result = relay_audit.transfer(signal, stratum, partners,
+        original.argmax(-1), self_copy.argmax(-1),
+        observe(raw[partners.sham]).argmax(-1),
+        observe(raw[partners.cross]).argmax(-1))
+</code></pre>
+<p>Use <code>readers=donor, native=None</code> to change only pre-existing local input readers and <code>readers=None, native=donor</code> to change only the ordinary module. These calls require eager inference with the input tensor in the first positional argument. The other local pre-hooks must be observers. Global hooks, unrelated branches, compiler fusion and repeated calls require separate analysis. The receipt checks the original activation bytes and expected visit count. Wrap a temporary surgery in <code>campaign.restored(model)</code> to detect parameter, buffer or hook drift. That guard checks restoration. Your edit context must implement the undo.</p>
+<p>For crossed speech and vision tests, <code>switch_grid.verify_inputs</code> checks which features can change along each edge. <code>switch_grid.review</code> checks both the response pattern and the correct identities. A system that consistently flips between two wrong names can pass the pattern check.</p>
+<h2 id="part7">Check a disputed loss</h2>
+<p>Start with <code>neuronkit.request_pairs.make(seed, count=12, exclude=previous_pairs)</code>. Supply an integer seed and a list of operand pairs. Save the ordered list and the digest from <code>request_pairs.seal(rows)</code> before generation. Give the model only each row's <code>question</code>. Split by wording family for new studies. Repeating the same template with new numbers tests a narrower kind of transfer.</p>
+<p>Use <code>LiveChain.check_response_contracts</code> after generation. Inputs are three parallel lists. Each rubric is a pair of contract name and expected value. Each response is a pair of text and finish reason, which must be <code>stop</code>, <code>length</code> or <code>error</code>. The result for <code>all</code> is a three by three table. Earlier grades define the rows, later grades define the columns. The index order is unresolved, wrong, correct. A correct alternate spelling stays correct. A missing stop stays unresolved. Use only a contract that matches the request. For example, <code>object</code> permits a single JSON key with a numeric value or integer string.</p>
+<pre><code class="language-python">import torch
+from neuronkit.conduit import Permission
+from wsp_tools.wsp_live_surgery import LiveChain
+
+labels = [(&quot;integer&quot;, 12), (&quot;yes_no&quot;, False), (&quot;fraction&quot;, 5)]
+earlier = [(&quot;12&quot;, &quot;stop&quot;), (&quot;No&quot;, &quot;stop&quot;), (&quot;5/1&quot;, &quot;stop&quot;)]
+later = [(&quot;+12&quot;, &quot;stop&quot;), (&quot;Yes&quot;, &quot;stop&quot;), (&quot;10/2&quot;, &quot;stop&quot;)]
+score = LiveChain.check_response_contracts(labels, earlier, later)
+assert score[&quot;all&quot;][&quot;transitions&quot;][2] == [0, 1, 2]
+
+states = torch.tensor([[1.,1.], [1.,-1.], [-1.,1.], [-1.,-1.]])
+compatible = states &gt; 0
+plan = LiveChain.fit_deference(states, compatible, states[:1])
+original = Permission(torch.tensor([1.,0.]), -2., -1.)
+gate = plan.bind(original)
+assert torch.equal(gate(states[None]).flatten(), torch.tensor([1.,0.,0.,0.]))
+print(plan.report)
+</code></pre>
+<p>In a real trial, the columns of <code>compatible</code> describe separate reasons for allowing a route. Use development records only. A protected state keeps full allowance because the fitted edge sits below the weakest measured protected signal. The original controller may still be quiet. The bound applies to those calibration states. Inspect <code>plan.report</code> for remaining risks, test separate wording and repeat generation. Supply the new gate as a <code>Route</code> controller for an isolated trial. Keep the original object for rollback.</p>
+<p>When a loss survives a quiet route, compare two full versions. Use <code>neuronkit.visits.trace</code> with named modules, an evaluation runner, token IDs, row and prefix length to collect a record per version. Save only the prefix used for the changed token. Start a clean forward for every trial. In the older model run <code>LiveChain.sweep_boundary(sites, run, ids, row, older, newer)</code>. In the later model supply its own modules and runner and reverse the record arguments. The runner returns scores shaped like batch by vocabulary. <code>LiveChain.pair_boundaries</code> checks that both sweeps used the same records and events. A reciprocal exchange flips both decisions. A third answer, a tie or one-way movement deserves separate inspection. A failed self-copy invalidates the sweep. See <code>tests/test_boundary_sweep.py</code> for a full recurrent example.</p>
+<h2 id="part8">Compare reordered runs</h2>
+<p>Give each question a stable ID. A digest of the exact input, context and scoring rule works well. Reuse it across both checkpoints and every layout. Put the output in <code>neuronkit.repeat_outcomes.Answer(text, grade, active)</code>, where a grade is <code>True</code>, <code>False</code> or <code>None</code> for unresolved. The optional <code>active</code> flag records whether the path transmitted a signal. An interrupted response stays unresolved.</p>
+<p>Pass <code>LiveChain.compare_runs([old1, old2], [new1, new2])</code> two lists of dictionaries mapping IDs to these objects. The dictionaries can arrive in any order. Every run must contain exactly the same IDs. Supply the same batch sizes and decoding seeds on both sides when possible. Call <code>summary()</code> on the result. It reports the pass, fail and unresolved patterns along with risks to any earlier win. A correct rewrite is counted separately. A risk can be a definite failure or a missing grade. Iterate over <code>failures()</code> to recover the ID, first affected trial, grade and signal. Use these to locate a prefix for the boundary sweep. Include independent checks on each side before calling a result repeatable.</p>
+<h2 id="part9">Protect a recurrent path</h2>
+<ol>
+<li>Measure the same layer before and after changing the task in pairs of examples. Store compatible and incompatible states in two matching matrices. Keep a third matrix of earlier successes. <code>LiveChain.fit_veto(positive, negative, groups, protected)</code> takes these matrices and an int64 family label per pair. It fits a separate direction for each distinguishable opposing family. A request at inference needs only its hidden state. The learned constraint can only lower the controller's permission.</li>
+<li>Inspect <code>plan.report</code> for accepted and skipped families, measured clearances and the number of rejected examples. The fit raises if none separate. Use <code>plan.bind(original)</code> to wrap an existing controller. Recheck in the original precision and batch shapes. The measured guarantee applies to stored states. A different upstream connection can change them.</li>
+<li>To modulate a repeated projection, use <code>LiveChain.connect_recurrent(root, source, slots, schedule, gain, floor=1.0)</code> as a context manager. Set all modules to evaluation mode. Use one source visit per root call. Pass a vector of int64 channel indices, a fitted <code>neuronkit.synapse.Gain</code> and the ordered sequence of <code>Target(module, start, width)</code> objects. Include each repeated visit separately. Use <code>before=True</code> to read the source input. All rows and token positions must correspond.</li>
+<li>First verify the identity control at a floor of one. Then try a smaller positive floor. It limits attenuation of the selected activations. Tiny values can still round away. Stored weights stay intact. Retest all earlier wins and unrelated tasks with fresh caches. Exit the context and check the original state again. <code>tests/test_recurrent_gain.py</code> includes an exception and a repeated visit. <code>tests/test_paired_veto.py</code> includes two opposing reasons to inhibit the same connection.</li>
+</ol>
+<h3>A blind direction in an energy measurement</h3>
+<p>A low-rank sensor can miss an active vector that falls into its null space. Use <code>LiveChain.reinforce_energy(gain, live, quiet, contraction=2)</code> only when <strong>all</strong> sufficiently energetic directions should be admitted. The result retains the old rows and adds projections on weak directions. Use <code>result.gain</code> with the recurrent connection. Inspect <code>result.report</code> for the new row count and the minimum source norm the measurement should cover. The contraction parameter allows the weakest live vector to shrink by this factor.</p>
+<p>The fit fails if a measured quiet vector starts to pass. Test independent quiet states, actual host precision and rare inputs. A genuinely silent source has no direction to recover. When the source represents several kinds of content, prefer a discriminating model over an energy test. See <code>tests/test_energy_guard.py</code> for rotated inputs, quiet-state rejection and a full-rank identity control.</p>
+<h2 id="part10">Choose a joint edit</h2>
+<p><code>weave</code> measures combinations of columns that can jointly affect each fixed readout case. <code>scope_grid.plan</code> covers all local assignments, then <code>choice_graph</code> solves the shared discrete problem. <code>floor_search</code> protects pass flags before optimizing the worst score. Exactness depends on correct dependencies. An unobserved connection can become active after a change, especially after rounding. Include normalization, every recurrent visit and downstream consumers. Test extra mixtures on the full host. For densely coupled problems a complete search may exceed the configured budget.</p>
+<p>For <code>conflict --source</code> use exactly <code>dependencies</code> (Boolean cases × variables), <code>settings</code> (int64 runs × variables) and <code>passed</code> (Boolean runs × cases). Generate settings with <code>scope_grid.plan(dependencies, levels).settings</code> and evaluate them in that order. Keep repeated local settings. Each row of the dependency table is one requirement. An irreducible conflict is one subset in which every member is necessary. It need not be the smallest such subset. If no strength clears the guards, add a measured alternative direction and test again.</p>
+<p>For coordinates rather than whole columns, search the <a href="TOOLBOX.html#cellscan">tool library</a> for <code>cellscan</code>, <code>needle_index</code>, <code>joint_factors</code>, <code>guarded_mix</code> and <code>merged_cut</code>. Derivatives and cached suffixes prioritize experiments. Hidden-state reuse requires the same inputs, ordering, prefix weights, precision and cache policy. A model-wide claim needs complete forwards.</p>
+<h2 id="part11">Live Surgery and timing</h2>
+<p>The standalone package exposes <code>wsp_tools.wsp_live_surgery.LiveChain</code>. Its static methods can be called without creating a chain. For example, <code>LiveChain.inspect_checkpoint(&quot;weights.safetensors&quot;)</code> reads stored channels and <code>LiveChain.explain_conflict(schedule, passed)</code> diagnoses a failed schedule. The installed host also exposes the 207 tools through <code>wsp_frontier.py</code>. Use the standalone folder in a fresh interpreter if an older <code>wsp_tools</code> package is already imported.</p>
+<p>For many independent directions with one common protection set, build one <code>ProtectedMetric</code>. Each row in <code>queries</code> is solved separately. Use <code>coupled</code> if multiple targets must hold simultaneously.</p>
+<pre><code class="language-python">import torch
+from neuronkit.protect import ProtectedMetric
+
+rng = torch.Generator().manual_seed(114)
+protected = torch.randn(32, 512, generator=rng)
+queries = torch.randn(16, 512, generator=rng)
+metric = ProtectedMetric(protected)
+result = metric.anchors(queries)
+print(result.report())
+</code></pre>
+<p>Run a short comparison from the extracted directory. The first two timing commands use synthetic data on this installed version. Point the first command at a separate 206 extraction in place of <code>.</code> for a version comparison. Choose new output names. The 13-column exhaustive run is much longer than the seven-column example.</p>
+<pre><code class="language-text">python benchmarks/anchors.py . serial-1 serial --repeats 3
+python benchmarks/anchors.py . packed-1 packed --repeats 3
+python benchmarks/check_anchors.py serial-1 packed-1 check-1.json
+python benchmarks/weave.py --columns 7 --repeats 3 --out search-1.json
+</code></pre>
+<p>Read <code>speed</code> for the median comparison including setup and <code>conservative</code> for the fastest reference divided by the slowest candidate. Inspect the singular-value reference error before interpreting speed. Use your real widths, data and thread count. A gain in one search or projection need not carry through to generation.</p>
+<h2 id="part12">What to keep</h2>
+<p>Keep original bytes, a sparse change record, data identities, trial order, results and the first failing case. Test a fresh reload. A parent success lost in one repeat deserves review even if other cases improve. A different correct answer is allowed by a suitable rubric. Use <a href="STUDY-207.html">the study</a> for measured gains, failures, and the limits of the evidence. The <a href="TOOLBOX.html">tool library</a> links functions, arguments, Live Surgery methods, source files and tests.</p>
+<footer>Neuron Workshop 207 · <a href="FIELDGUIDE.md">Markdown source</a> · <a href="START HERE.html">Results and experiments</a></footer></article></main></body></html>

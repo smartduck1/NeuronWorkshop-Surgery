@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Blend explorer · Neuron Workshop</title>
+<style>
+:root{color-scheme:light dark;--bg:#f2f5f9;--fg:#132440;--soft:#4b5b72;--paper:#fff;--grid:#d6dfe8;--blue:#254acc;--good:#00775d;--risk:#b23c16;--wash:#e9eeff;--shade:#eff4f8}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1320;--paper:#152134;--fg:#e8f0fc;--soft:#b4c3d8;--grid:#344862;--blue:#aac3ff;--wash:#253757;--shade:#1b2c40;--good:#66ddbc;--risk:#ffad86}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:1120px;padding:28px clamp(14px,4vw,52px) 36px}
+header,.line,.key,.buttons,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{color:var(--soft);font-size:13px;border-bottom:1px solid var(--grid);padding-bottom:15px}
+.brand{font-weight:650;color:var(--fg);letter-spacing:.01em}
+.mark{display:flex;align-items:center;gap:3px;height:28px}
+.mark i{height:13px;width:4px;transform:skewX(-18deg);background:var(--blue);border-radius:3px}
+.mark i:nth-child(2){height:23px}.mark i:last-child{height:17px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,4vw,39px);letter-spacing:-.045em;font-weight:620;line-height:1.18;margin:26px 0 8px}
+h2{font-size:19px;font-weight:620;letter-spacing:-.02em}
+h3{font-size:13px;color:var(--soft);font-weight:550}
+.sub,.note,.hint{color:var(--soft);max-width:78ch}
+.note,.hint{font-size:13px}
+.note{margin-top:8px}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1.9fr) minmax(246px,1fr);margin:24px 0 16px}
+section,aside{min-width:0;background:var(--paper);border:1px solid var(--grid);border-radius:15px;padding:clamp(15px,2vw,24px)}
+.stats{margin:18px 0 14px;display:flex;gap:16px 38px;flex-wrap:wrap}
+strong{font-weight:620}
+.big{font-size:clamp(24px,4vw,32px);font-weight:610;line-height:1.25;letter-spacing:-.045em}
+.ok{color:var(--good)}.warn{color:var(--risk)}.chosen{color:var(--blue)}
+input,button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--grid);border-radius:8px;padding:7px 12px;max-width:100%}
+button,select{cursor:pointer;font-weight:530;font-size:14px}
+button:hover,button[aria-pressed=true],select:hover{background:var(--wash);color:var(--blue);border-color:var(--blue)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+input[type=range]{width:100%;margin:0;height:34px;accent-color:var(--blue);border:none;padding:0}
+.key{color:var(--soft);font-size:13px;gap:6px 16px}
+.key span{display:inline-flex;gap:6px;align-items:center}
+.key i{display:inline-block;border-top:3px solid var(--good);width:19px}
+.key .loss{border-top:3px dashed var(--risk)}
+.key .safe{background:var(--wash);height:11px;border:none}
+canvas{display:block;width:100%;height:194px;margin:6px 0}
+.buttons{gap:6px}
+.status{margin-top:16px;padding:14px;background:var(--shade);border-radius:10px}
+.status p{margin-top:4px}
+aside .replay{font-size:22px;line-height:1.4;font-weight:620;margin:3px 0}
+aside h3{margin-top:20px}
+hr{border:0;height:1px;background:var(--grid);margin:19px 0}
+.mono{font:13px/1.5 ui-monospace,Consolas,monospace;word-break:break-all}
+#result{font-size:16px;font-weight:620}
+#rangelog{color:var(--blue);font-weight:570;margin-top:3px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin:14px 0 0;table-layout:fixed}
+th,td{text-align:left;padding:10px 7px;border-top:1px solid var(--grid);vertical-align:middle;overflow-wrap:anywhere}
+th{font-size:13px;color:var(--soft);font-weight:550}
+td{font-size:14px}
+th:first-child{width:19%}th:nth-child(2){width:20%}th:nth-child(3){width:40%}
+.track{height:10px;border-radius:3px;background:var(--shade);position:relative;margin:3px 0}
+.track b{position:absolute;top:0;height:100%;background:var(--blue);border-radius:2px;opacity:.68;min-width:1px}
+.track i{position:absolute;width:2px;height:16px;top:-3px;background:var(--fg)}
+#bottom{margin-top:16px}
+.foot{margin-top:16px;color:var(--soft);font-size:13px}
+output{font-weight:650}
+@media (max-width:760px){.grid{grid-template-columns:1fr}main{padding-top:18px}.stats{gap:15px 24px}}
+@media (max-width:450px){canvas{height:170px}.stats{gap:12px 21px}th,td{padding:8px 3px;font-size:12px}.buttons{gap:5px}button{font-size:13px;padding:8px}section,aside{padding:13px}.note,.hint,.key{font-size:12px}th:nth-child(3){width:35%}th:first-child{width:20%}th:nth-child(2){width:22%}}
+@media(pointer:coarse){button,select,input[type=range]{min-height:44px}}
+@media print{.grid{grid-template-columns:1fr}button,select,input{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Neuron Workshop &nbsp; / &nbsp; 207</div><div id="source"></div></header>
+<h1>How far can the weights move?</h1>
+<p class="sub">Explore an edit between two output matrices. A case clears the margin only when every decision in it has an accepted answer ahead of all invalid answers.</p>
+<div class="grid">
+<section aria-labelledby="plot-title">
+<div class="line"><h2 id="plot-title">Predicted change</h2><span class="hint" id="scope"></span></div>
+<div class="stats" aria-live="polite" aria-atomic="true">
+<div><h3>Cases passing</h3><div class="big" id="passes"></div></div>
+<div><h3>Gained</h3><div class="big ok" id="wins"></div></div>
+<div><h3>At risk</h3><div class="big warn" id="losses"></div></div>
+</div>
+<div class="key"><span><i></i>Gained</span><span><i class="loss"></i>At risk</span><span><i class="safe"></i>Protected range</span></div>
+<canvas id="plot" role="img" aria-label="Cases gained and at risk by edit strength. Use the slider to inspect the counts."></canvas>
+<div class="line"><label for="slider"><strong>Edit strength</strong></label><output id="amount" class="chosen" for="slider"></output></div>
+<input type="range" id="slider" min="0" max="1" step="0.001" value="0">
+<div class="buttons"><button id="origin">Original</button><button id="selected">Selected edit</button><button id="end">Full proposal</button></div>
+<div class="status"><strong id="verdict"></strong><p class="hint" id="explain"></p></div>
+</section>
+<aside aria-labelledby="live-title"><h2 id="live-title">Recorded replay</h2><p class="note">The recorded run stays fixed when you move the slider.</p>
+<h3>Selected strength</h3><div class="replay chosen" id="pick"></div>
+<p class="hint">Protected range</p><p id="rangelog"></p>
+<h3>Calibration decisions</h3><div class="replay" id="validation"></div><p class="hint" id="validnote"></p>
+<h3>Held-out decisions</h3><div class="replay" id="heldout"></div><p class="hint" id="heldnote"></p>
+<hr><p id="result"></p><p class="note" id="restored"></p></aside>
+</div>
+<section aria-labelledby="evidence"><div class="line"><h2 id="evidence">Inspect the cases</h2><label>Show &nbsp;<select id="filter"><option value="changes">Changes</option><option value="risk">At risk</option><option value="gain">Gains</option><option value="all">All cases</option></select></label></div>
+<p class="note" id="case-note">The bands show predicted passing strengths. The marker follows the slider. At risk includes correct answers with too small a lead.</p>
+<table aria-describedby="case-note"><thead><tr><th>Case ID</th><th>Original</th><th>Passing strengths</th><th>Status</th></tr></thead><tbody id="cases"></tbody></table>
+<div class="line" id="bottom"><span class="hint" id="pages"></span><div class="buttons"><button id="back">Previous</button><button id="next">Next</button></div></div>
+</section>
+<p class="foot" id="context"></p><p class="foot mono" id="runid"></p>
+<noscript>This offline view needs JavaScript. Read report.json and regions.json for the same measurements.</noscript>
+</main>
+<script id="data" type="application/json">%%EVIDENCE%%</script>
+<script>
+"use strict";
+const el=k=>document.getElementById(k);
+const {report:r,panel:p}=JSON.parse(el("data").textContent);
+const d=r.selected,groups=p.groups,rows=p.rows;
+const safe=d.safe.ranges,selected=d.status==="selected"?d.strength:null;
+const pct=x=>(x*100).toFixed(2).replace(/\.?0+$/,"")+"%";
+const ranges=a=>a.length?a.map(([x,y])=>x===y?pct(x):pct(x)+" – "+pct(y)).join(", "):"None";
+const inside=(parts,t)=>parts.some(([a,b])=>a<=t&&t<=b);
+const text=(id,str)=>{el(id).textContent=str};
+let fraction=selected===null?0:selected,page=0;
+text("source",r.sample?"Synthetic linear layer":"Supplied linear layer");
+text("scope",r.total+" calibration cases");
+text("pick",selected===null?"None":pct(selected));
+text("rangelog",ranges(safe));
+text("result",r.status);
+text("restored",r.restored?"Original weights restored.":"Restoration unconfirmed.");
+text("context",r.decisions+" calibration decisions · Required margin "+r.margin+". Predictions assume fixed inputs and linearly interpolated scores. The selected matrix is tested in its stored precision on the linear layer. Whole-model generation requires a separate run.");
+text("runid","Run "+r.identity.slice(0,16));
+for(const [id,note,v] of [["validation","validnote",r.check],["heldout","heldnote",r.test]]){
+  text(id,v?v.before_all+" → "+v.after_all+" of "+v.cases:"No replay");
+  text(note,v?v.missing.length+" previously correct decisions lost across "+v.runs+" runs.":"See the selection status.");
+}
+const stats=t=>{
+  let wins=0,loss=0,count=0;
+  for(let j=0;j<groups.ids.length;j++){
+    const yes=inside(groups.regions[j],t);
+    count+=yes?1:0; wins+=yes&&!groups.before[j]?1:0;loss+=!yes&&groups.before[j]?1:0;
+  }
+  return [wins,loss,count];
+};
+// A passing band includes both endpoints. Count openings before closings.
+function events(){
+  const map=new Map();
+  function bucket(x){
+    if(!map.has(x))map.set(x,[0,0,0,0]);
+    return map.get(x);
+  }
+  bucket(0);bucket(1);
+  groups.regions.forEach((parts,j)=>{
+    for(const [a,b] of parts){
+      const kind=groups.before[j]?1:0;
+      bucket(a)[kind]++;bucket(b)[2+kind]++;
+    }
+  });
+  const points=[];
+  let gain=0,held=0,max=1;
+  for(const [x,[up,kept,down,missed]] of [...map.entries()].sort((a,b)=>a[0]-b[0])){
+    gain+=up;held+=kept;
+    max=Math.max(max,gain,r.reference-held);
+    points.push([gain,r.reference-held,x]);
+    if(x<1){
+      gain-=down;held-=missed;
+      max=Math.max(max,gain,r.reference-held);
+      points.push([gain,r.reference-held,x]);
+    }
+  }
+  return [points,max];
+}
+const [curve,peak]=events();
+function paint(){
+  const c=el("plot"),w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1;
+  if(w<40)return;
+  c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
+  const ctx=c.getContext("2d");ctx.scale(dpr,dpr);
+  const color=n=>getComputedStyle(c).getPropertyValue("--"+n).trim();
+  const a=Math.max(24,8+String(peak).length*7),b=w-18;
+  const X=v=>a+v*(b-a),Y=v=>h-28-(h-45)*v/peak;
+  function stroke(x1,y1,x2,y2,t,size=1){ctx.strokeStyle=color(t);ctx.lineWidth=size;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+  ctx.fillStyle=color("wash");
+  for(const [u,v] of safe)ctx.fillRect(X(u),10,Math.max(1,X(v)-X(u)),h-38);
+  ctx.fillStyle=color("soft");ctx.font="12px system-ui";ctx.textAlign="right";
+  for(const y of new Set([0,Math.round(peak/2),peak])){
+    stroke(a,Y(y),b,Y(y),"grid");ctx.fillText(String(y),a-6,Y(y)+4);
+  }
+  ctx.textAlign="center";
+  for(const x of [0,.25,.5,.75,1])ctx.fillText(pct(x),X(x),h-6);
+  for(let i=0;i<2;i++){
+    ctx.strokeStyle=color(i?"risk":"good");ctx.lineWidth=2.5;ctx.setLineDash(i?[6,4]:[]);ctx.beginPath();
+    curve.forEach((q,j)=>{if(!j)ctx.moveTo(X(0),Y(q[i]));else{ctx.lineTo(X(q[2]),Y(curve[j-1][i]));ctx.lineTo(X(q[2]),Y(q[i]))}});
+    ctx.stroke();ctx.setLineDash([]);
+  }
+  stroke(X(fraction),7,X(fraction),h-23,"fg",1.5);
+  stats(fraction).slice(0,2).forEach((v,i)=>{ctx.beginPath();ctx.arc(X(fraction),Y(v),4.5,0,Math.PI*2);ctx.fillStyle=color(i?"risk":"good");ctx.fill()});
+}
+function table(){
+  const filter=el("filter").value;
+  const list=[];
+  groups.ids.forEach((id,i)=>{
+    const old=groups.before[i],now=inside(groups.regions[i],fraction);
+    if(filter==="all"||(filter==="changes"&&old!==now)||(filter==="risk"&&old&&!now)||(filter==="gain"&&!old&&now))list.push({id,old,now,i});
+  });
+  const start=page*8,end=Math.min(list.length,start+8),body=el("cases");
+  body.replaceChildren();
+  for(const {i,id,old,now} of list.slice(start,end)){
+    const row=body.insertRow();
+    row.insertCell().textContent=String(id);
+    row.insertCell().textContent=old?"Passed":"Missed";
+    const cell=row.insertCell(),strip=document.createElement("div");
+    strip.className="track";strip.setAttribute("aria-hidden","true");
+    for(const [a,b]of groups.regions[i]){
+      const bar=document.createElement("b");bar.style.left=(a*100)+"%";bar.style.width=((b-a)*100)+"%";strip.append(bar);
+    }
+    const cursor=document.createElement("i");cursor.style.left=(fraction*100)+"%";strip.append(cursor);
+    const legend=document.createElement("span");legend.className="hint";legend.textContent=ranges(groups.regions[i]);cell.append(strip,legend);
+    const score=row.insertCell();score.className=old===now?"":now?"ok":"warn";
+    score.textContent=old===now?(now?"Kept":"Below margin"):now?"Gain":"At risk";
+  }
+  text("pages",list.length?(start+1)+"–"+end+" of "+list.length:"No matching cases");
+  el("back").disabled=page===0;el("next").disabled=end===list.length;
+}
+function update(t){
+  fraction=t;page=0;
+  el("slider").value=String(t);el("slider").setAttribute("aria-valuetext",pct(t));
+  text("amount",pct(t));const [win,loss,total]=stats(t);
+  text("passes",total+" / "+r.total);text("wins","+"+win);text("losses",String(loss));
+  const risk=rows.before.reduce((n,old,j)=>n+(old&&!inside(rows.regions[j],t)?1:0),0);
+  text("verdict",risk?"Outside the protected range":"All previous decisions clear the margin");
+  el("verdict").className=risk?"warn":"ok";
+  text("explain",risk?risk+" previously correct decisions are at risk, including any inside incomplete cases.":"Check the recorded replay before using the selected edit.");
+  for(const [id,v]of [["origin",0],["selected",selected],["end",1]])el(id).setAttribute("aria-pressed",String(v===t));
+  if(selected===null)el("selected").disabled=true;
+  table();paint();
+}
+el("slider").oninput=e=>update(e.target.valueAsNumber);
+el("origin").onclick=()=>update(0);el("end").onclick=()=>update(1);
+el("selected").onclick=()=>update(selected);
+el("filter").onchange=()=>{page=0;table()};
+el("back").onclick=()=>{page--;table()};el("next").onclick=()=>{page++;table()};
+window.addEventListener("resize",paint);
+window.matchMedia("(prefers-color-scheme:dark)").addEventListener("change",paint);
+update(fraction);
+</script>
+</body>
+</html>

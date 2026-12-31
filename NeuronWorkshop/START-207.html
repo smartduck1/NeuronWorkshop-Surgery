@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Neuron Workshop · 207</title>
+<style>
+:root{--ink:#122f36;--paper:#f6f5ee;--muted:#46616a;--line:#d9dfd8;--teal:#006c5c;--dark:#103039;--mint:#c4efda}
+*{box-sizing:border-box}body{background:var(--paper);font:16px/1.58 system-ui,-apple-system,Arial,sans-serif;color:var(--ink);margin:0}
+header{background:var(--dark);color:white}.wrap,main{width:min(1140px,92%);margin:auto}header .wrap,.brand,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.wrap{justify-content:space-between;padding:14px 0}.brand{font-weight:700;font-size:20px;letter-spacing:-.045em;text-decoration:none}
+.brand svg{width:28px}.brand span{font:600 11px ui-monospace,Consolas,monospace;color:#caf2e3;padding:3px 6px;border:1px solid #658e8f;border-radius:6px;letter-spacing:0}
+nav{gap:10px 20px;font-size:14px}a{color:var(--teal);text-underline-offset:3px}nav a,.brand{text-decoration:none;color:white}nav a:hover,.brand:hover{text-decoration:underline}
+.kicker{font:600 12px/1.52 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+:focus-visible{outline:3px solid #de8c22;outline-offset:3px}h1,h2,h3{line-height:1.14;margin:0;letter-spacing:-.04em}h1{font-size:clamp(2.35rem,4.4vw,3.6rem);letter-spacing:-.051em}h2{font-size:clamp(1.43rem,2.4vw,1.8rem)}
+footer{color:var(--muted);font-size:.85rem;padding:18px 0 30px;border-top:1px solid var(--line)}
+@media(max-width:520px){.wrap{padding:10px 0}header .wrap{gap:6px}nav{gap:6px 15px;font-size:.84rem}.brand{font-size:18px}.brand svg{width:23px}}
+
+.top{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:end;margin:33px 0 26px}
+h1{margin:.2em 0 0;max-width:18ch}
+p{max-width:72ch;margin:.55em 0;color:var(--muted)}
+.panel{padding:clamp(16px,2.4vw,30px);border:1px solid var(--line);border-radius:20px;background:white}
+.criteria{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.criteria label{flex:1;min-width:min(170px,100%)}.criteria label:first-child{flex:1.4}
+select{appearance:auto;display:block;max-width:100%;width:100%;margin-top:7px;font:600 15px/1.5 system-ui;color:var(--ink);background:#f8faf7;border:1px solid #b1c9c3;border-radius:8px;padding:10px}
+.test{display:grid;grid-template-columns:1.57fr 1fr;gap:30px;margin-top:26px}
+#total{margin-bottom:12px;font-weight:650;letter-spacing:-.025em}
+.rail{display:flex;width:100%;gap:0;height:24px;overflow:hidden;border-radius:6px;background:#edf0ea}
+.rail,.legend i{forced-color-adjust:none}.rail span{min-width:0}.rail .filler{flex:1}
+.headline,.legend,.verdict{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.headline{margin:11px 0 4px;font-size:15px}
+#new,#old{font-size:17px;font-variant-numeric:tabular-nums}
+.kept{background:#236074}.gain{background:#39be91}.lost{background:#e47b5e}.both{background:#edf0ea}
+.legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0 6px}
+.legend b{display:block;font-size:clamp(1.28rem,2.2vw,1.78rem);letter-spacing:-.05em;font-weight:650}
+.legend i,.key{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.legend span{font-size:13px;color:#3d5d66}.legend>div{line-height:1.38}.legend>div:last-child i{border:1px solid var(--line)}
+aside{padding:19px 21px;background:var(--dark);border-radius:13px;color:white}
+aside .kicker{color:#97e5c7}
+aside h2{font-size:clamp(2rem,4vw,2.55rem);line-height:1.1;letter-spacing:-.05em;margin:9px 0}
+aside p{font-size:.93rem;color:#e7f2ef}aside a{color:#a6f3d2}#risk{margin:14px 0 0;padding-top:12px;border-top:1px solid #416167}
+details{border-top:1px solid var(--line);margin-top:21px;padding-top:14px;color:var(--muted);font-size:.94rem}
+details p{max-width:96ch}
+summary{font-weight:650;color:var(--teal);cursor:pointer}
+#scope{font-size:.93rem;margin-top:12px}#hint{font-size:.9rem}
+h2.section{margin:32px 0 15px}
+.tiles{display:grid;gap:14px;grid-template-columns:1fr 1fr 1fr}
+.tile{display:flex;flex-direction:column;align-items:flex-start;padding:19px;border-radius:13px;border:1px solid var(--line);background:white;text-decoration:none;color:var(--ink)}
+.tile:hover{box-shadow:0 5px 17px #132d340e;border-color:var(--teal)}
+.tile h3{margin:7px 0 2px;font-size:1.32rem;letter-spacing:-.03em}
+.tile p{font-size:.93rem;margin-bottom:16px}.tile strong{margin-top:auto;color:var(--teal)}
+.foot{display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap;padding:16px 0 20px;font-weight:600;font-size:.9rem}
+@media(forced-colors:active){.rail{border:1px solid CanvasText;background:Canvas}.rail span,.legend i{forced-color-adjust:none}.rail .kept,.legend i.kept{background:CanvasText}.rail .gain,.legend i.gain{background:Highlight;outline:1px dashed CanvasText;outline-offset:-1px}.rail .lost,.legend i.lost{background:repeating-linear-gradient(45deg,Canvas,Canvas 4px,CanvasText 4px,CanvasText 7px)}.rail .filler,.legend i.both{background:Canvas}.legend i.both{border:1px solid CanvasText}}
+@media(max-width:850px){.top,.test{grid-template-columns:1fr;gap:11px}.top{margin-top:24px}h1{max-width:25ch}.tiles{grid-template-columns:1fr}.test{gap:15px}.criteria{gap:9px}.criteria label,.criteria label:first-child{min-width:42%}.criteria label:first-child{min-width:100%}}
+@media(max-width:520px){.legend{grid-template-columns:1fr 1fr;margin-top:17px}.criteria label{min-width:100%}h1{font-size:2.17rem}.top{margin-bottom:14px}.test{margin-top:17px}.headline{font-size:.9rem}.criteria{gap:8px}select{margin-top:2px}#total{margin-bottom:5px}.panel{border-radius:14px}.legend b{font-size:1.45rem}.foot{gap:12px 18px}}
+</style></head>
+<body><header><div class="wrap"><a class="brand" href="START HERE.html"><svg aria-hidden="true" viewBox="0 0 32 30" fill="none" stroke="#a9e8cd" stroke-width="2"><path d="M5 6l11 9L5 24M16 15L27 6M16 15l11 9"/><g fill="#132d34"><circle r="3.4" cx="5" cy="6"/><circle r="3.4" cx="5" cy="24"/><circle r="3.4" cx="16" cy="15" fill="#a9e8cd"/><circle r="3.4" cx="27" cy="6"/><circle r="3.4" cx="27" cy="24"/></g></svg>Neuron Workshop <span>207</span></a><nav aria-label="Main"><a href="TOOLBOX.html">Tool library</a><a href="FIELDGUIDE.html">Field guide</a><a href="STUDY-207.html">Study</a></nav></div></header>
+<main>
+<div class="top"><div><div class="kicker">Dory · Recorded model comparison</div><h1>What did the edit improve?</h1></div>
+<p>Start with the same photos and speech on two versions of Dory. Find the answers the new connections fixed, then check the ones they broke. Everything here runs offline.</p></div>
+<section class="panel" aria-label="Measured outcomes">
+<div class="criteria">
+<label><span class="kicker">Picture pairs and voices</span><select id="set">
+<option value="external">CIFAR-10.1 · Speech Commands</option>
+<option value="screen">Same set · two close pairs excluded</option>
+<option value="A">Set A · Speech Commands</option>
+<option value="A2">Set A · alternate voices</option>
+<option value="B">Set B · Speech Commands</option>
+<option value="B2">Set B · alternate voices</option>
+<option value="pairs">50 pairs · alternate corpus</option>
+</select></label>
+<label><span class="kicker">Question</span><select id="task">
+<option value="all">All eight, scored separately</option><option value="complete">All eight must pass</option><option value="listen">Follow the voice</option><option value="same">Same side</option><option value="opposite">Opposite side</option><option value="find">Find the named object</option></select></label>
+<label><span class="kicker">Batch order</span><select id="order"><option value="0">113 · original order</option><option value="1">72 · shuffled</option><option value="2">Both · strict retention</option></select></label>
+</div>
+<div id="scope"></div>
+<div role="status" aria-live="polite" aria-atomic="true" class="test">
+<div>
+<div id="total"></div>
+<div class="headline"><strong>Dory 206</strong><span id="old"></span></div>
+<div class="rail" aria-hidden="true"><span class="kept" id="left"></span><span class="lost" id="drop"></span><span class="filler"></span></div>
+<div class="headline"><strong>207 experiment</strong><span id="new"></span></div>
+<div class="rail" aria-hidden="true"><span class="kept" id="right"></span><span class="gain" id="rise"></span><span class="filler"></span></div>
+<div class="legend">
+<div><span><i class="kept"></i>Kept</span><b id="kept"></b></div>
+<div><span><i class="gain"></i>Gained</span><b id="gain"></b></div>
+<div><span><i class="lost"></i><span id="lossword">Lost</span></span><b id="lost"></b></div>
+<div><span><i class="both"></i>Neither passed</span><b id="both"></b></div>
+</div>
+<p id="hint"></p></div>
+<aside><div class="kicker" id="net">Net change</div><h2 id="delta"></h2><p id="detail"></p><p id="risk"></p><p><a href="REPAIR.html"><strong>Follow a repair across four versions →</strong></a></p><p><a href="STUDY-207.html">Read the study and limitations →</a></p></aside>
+</div>
+<details><summary>How the test works</summary>
+<p>Each pair contains two different object categories. The first three tasks use a recording of “left” or “right” and either no instruction, a same-side cue or an opposite-side cue. The last task has no voice. It supplies the name of one object and asks for its side. Each task runs in both directions.</p>
+<p>We score the top token over the full vocabulary. A gain requires an earlier miss and a new hit. The two runs change both batch width and ordering. Strict retention gives the earlier model credit for either run and requires the candidate to succeed on both. A risk in this view may be a single inconsistent answer. The gray space in each bar is the share that failed on that version.</p>
+<p>Panels overlap. Sets A and B use different photos from each other. The alternate voice rows reuse the corresponding photos with English Multilingual Spoken Words Corpus clips. The large panel uses 2,000 fresh recordings by 1,456 previously encountered speakers. Its sensitivity check omits two pairs flagged by an image similarity screen. Keep the full set as the primary result.</p>
+<p>The figures are saved counts. No large model runs in this page. A win on a repeated problem does not show that an edit will work on a fresh one.</p></details>
+</section>
+<h2 class="section">Try an experiment</h2><div class="tiles">
+<a class="tile" href="CONFLICT.html"><div class="kicker">01 · Recorded</div><h3>Repair a weak connection</h3><p>Two answers need different strengths. Turn the dial, find the conflict, then change the direction of the connection.</p><strong>Explore the repair →</strong></a>
+<a class="tile" href="BLEND.html"><div class="kicker">02 · Synthetic</div><h3>Find a safe strength</h3><p>Explore the strengths that keep existing answers while fixing new ones. Inspect individual cases along the way.</p><strong>Open the simulator →</strong></a>
+<a class="tile" href="FIELDGUIDE.html"><div class="kicker">03 · Run it locally</div><h3>Try your own weights</h3><p>Start with a small CPU lab, save a checkpoint and resume it. Then bring your own tensors to the same checks.</p><strong>Follow the field guide →</strong></a>
+</div>
+<div class="foot"><a href="TOOLBOX.html">Search the tools</a><a href="CONNECTIONS.html">Original connection finder</a><a href="IMAGINATION.html">Predict a turn</a><a href="STABILITY.html">Batch stability</a><a href="FEEDBACK.html">Feedback paths</a><a href="STEPS.html">Wiring history</a></div>
+<footer>Neuron Workshop 207 · Local research edition · <a href="evidence/frontier.json">Aggregate evidence</a> · <a href="evidence/frontier.py">Independent recount</a></footer>
+</main>
+<script type="application/json" id="results">{"A":{"boards":200,"panel":{"listen":{"transitions":[17,0,0,0,0,45,0,0,0,0,7,0,0,0,0,331],"changed":[59,60]},"same":{"transitions":[24,0,0,0,0,69,0,0,0,0,7,0,0,0,0,300],"changed":[86,86]},"opposite":{"transitions":[23,0,0,0,0,61,0,0,0,0,10,0,0,0,0,306],"changed":[83,83]},"find":{"transitions":[4,0,0,0,0,100,0,0,0,0,4,0,0,0,0,292],"changed":[106,106]},"all":{"transitions":[68,0,0,0,0,275,0,0,0,0,28,0,0,0,0,1229],"changed":[334,335]},"complete":{"transitions":[42,0,0,0,0,112,0,0,0,0,4,0,0,0,0,42]}},"board_deltas":[0,0,0,0,0,1,1,6,50,70,37,26,9,0,0,0,0],"interval":[13.3125,17.625],"normalized_words":{"before":1258,"after":1504,"first_lost":28,"stable_losses":28,"other_side":16}},"B":{"boards":200,"panel":{"listen":{"transitions":[17,0,0,0,1,48,0,0,0,0,15,0,0,0,0,319],"changed":[71,71]},"same":{"transitions":[23,0,0,0,0,79,0,0,0,0,13,0,0,0,0,285],"changed":[103,103]},"opposite":{"transitions":[22,0,0,0,0,79,0,0,0,0,13,0,0,0,0,286],"changed":[104,104]},"find":{"transitions":[6,0,0,0,0,102,0,1,0,0,4,0,0,0,0,287],"changed":[111,110]},"all":{"transitions":[68,0,0,0,1,308,0,1,0,0,45,0,0,0,0,1177],"changed":[389,388]},"complete":{"transitions":[51,0,0,0,0,111,0,0,0,0,7,0,0,0,0,31]}},"board_deltas":[0,0,0,0,0,2,1,13,42,61,39,28,8,5,1,0,0],"interval":[14.0,19.125],"normalized_words":{"before":1222,"after":1487,"first_lost":45,"stable_losses":45,"other_side":26}},"A2":{"boards":200,"panel":{"listen":{"transitions":[38,1,0,0,1,97,0,0,0,0,27,0,0,0,0,236],"changed":[148,148]},"same":{"transitions":[35,0,0,0,0,79,0,0,0,0,31,2,0,0,0,253],"changed":[126,124]},"opposite":{"transitions":[35,0,0,0,0,76,0,0,0,0,29,0,0,0,0,260],"changed":[121,121]},"find":{"transitions":[4,0,0,0,0,100,0,0,0,0,4,0,0,0,0,292],"changed":[106,106]},"all":{"transitions":[112,1,0,0,1,352,0,0,0,0,91,2,0,0,0,1041],"changed":[501,499]},"complete":{"transitions":[85,2,0,0,0,84,0,0,0,0,7,0,0,0,0,22]}},"board_deltas":[0,0,0,0,0,1,12,14,42,41,42,28,12,5,2,1,0],"interval":[13.1875,19.3125],"normalized_words":{"before":1135,"after":1394,"first_lost":93,"stable_losses":91,"other_side":70}},"B2":{"boards":200,"panel":{"listen":{"transitions":[37,0,0,0,0,87,0,0,0,0,26,0,0,0,1,249],"changed":[132,134]},"same":{"transitions":[34,0,0,0,0,102,0,0,0,0,19,1,0,0,1,243],"changed":[137,136]},"opposite":{"transitions":[33,0,0,0,0,79,0,0,0,0,21,0,0,0,1,266],"changed":[112,113]},"find":{"transitions":[6,0,0,0,0,102,0,1,0,0,4,0,0,0,0,287],"changed":[111,110]},"all":{"transitions":[110,0,0,0,0,370,0,1,0,0,70,1,0,0,3,1045],"changed":[492,493]},"complete":{"transitions":[71,0,0,0,1,105,0,0,0,0,8,0,0,0,0,15]}},"board_deltas":[0,0,0,0,0,5,2,15,28,51,44,31,18,6,0,0,0],"interval":[15.8125,21.625],"normalized_words":{"before":1119,"after":1419,"first_lost":71,"stable_losses":70,"other_side":49}},"pairs":{"boards":50,"panel":{"listen":{"transitions":[9,0,0,0,0,28,0,0,0,0,4,1,0,0,0,58],"changed":[38,37]},"same":{"transitions":[7,0,0,0,0,24,0,0,0,0,6,0,0,0,0,63],"changed":[35,35]},"opposite":{"transitions":[8,0,0,0,0,28,0,0,0,0,3,0,0,0,0,61],"changed":[34,34]},"find":{"transitions":[2,0,0,0,0,31,0,0,0,0,1,0,0,0,0,66],"changed":[33,33]},"all":{"transitions":[26,0,0,0,0,111,0,0,0,0,14,1,0,0,0,248],"changed":[140,139]},"complete":{"transitions":[16,0,0,0,0,31,0,0,0,0,0,0,0,0,0,3]}},"board_deltas":[0,0,0,0,0,0,0,5,7,10,11,8,4,2,2,1,0],"interval":[17.5,30.75],"normalized_words":{"before":263,"after":359,"first_lost":15,"stable_losses":14,"other_side":12}},"external":{"boards":1000,"panel":{"listen":{"transitions":[176,1,0,0,1,279,0,0,0,0,76,1,0,0,0,1466],"changed":[442,441]},"same":{"transitions":[201,0,0,0,0,431,0,0,0,0,54,0,0,0,0,1314],"changed":[595,595]},"opposite":{"transitions":[198,0,0,0,0,424,0,2,0,0,66,0,0,0,1,1309],"changed":[588,587]},"find":{"transitions":[29,0,0,0,0,596,0,0,0,0,27,0,0,0,0,1348],"changed":[630,630]},"all":{"transitions":[604,1,0,0,1,1730,0,2,0,0,223,1,0,0,1,5437],"changed":[2255,2253]},"complete":{"transitions":[361,1,0,0,1,507,0,2,0,0,13,0,0,0,0,115]}},"board_deltas":[0,0,0,0,0,4,10,36,200,294,232,129,59,22,12,2,0],"interval":[17.7125,20.025],"normalized_words":{"before":5662,"after":7171,"first_lost":224,"stable_losses":223,"other_side":82}},"screen":{"boards":998,"panel":{"listen":{"transitions":[176,1,0,0,1,278,0,0,0,0,76,1,0,0,0,1463],"changed":[441,440]},"same":{"transitions":[201,0,0,0,0,429,0,0,0,0,54,0,0,0,0,1312],"changed":[593,593]},"opposite":{"transitions":[198,0,0,0,0,423,0,2,0,0,66,0,0,0,1,1306],"changed":[587,586]},"find":{"transitions":[29,0,0,0,0,596,0,0,0,0,27,0,0,0,0,1344],"changed":[630,630]},"all":{"transitions":[604,1,0,0,1,1726,0,2,0,0,223,1,0,0,1,5425],"changed":[2251,2249]},"complete":{"transitions":[361,1,0,0,1,505,0,2,0,0,13,0,0,0,0,115]}},"board_deltas":[0,0,0,0,0,4,10,36,200,293,232,128,59,22,12,2,0],"interval":[17.697896,20.01503],"normalized_words":{"before":5650,"after":7155,"first_lost":224,"stable_losses":223,"other_side":82}}}</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), panels=JSON.parse(el('results').textContent);
+const fmt=n=>n.toLocaleString('en-US'), show=(i,t)=>{el(i).textContent=t};
+const descriptions={listen:'The spoken direction selects which image to name. There is no extra instruction.',same:'Name the object on the spoken side when cued to follow the direction.',opposite:'Name the object on the other side when cued to reverse the direction.',find:'Locate the named object. This control has no speech.',complete:'A pair passes only when both directions of all four tasks pass.',all:'Each picture pair contributes eight decisions. The two directions and four tasks share the same photos.'};
+function render(){
+ const t=el('task').value,p=panels[el('set').value],order=Number(el('order').value);
+ const row=p.panel[t], bins=[0,0,0,0];let stable=0;
+ row.transitions.forEach((count,k)=>{
+   const a=!!(k&8),b=!!(k&4),c=!!(k&2),d=!!(k&1);
+   const before=order===0?a:order===1?c:a||c;
+   const after=order===0?b:order===1?d:b&&d;
+   bins[2*before+Number(after)]+=count;
+   if(a&&!b&&c&&!d)stable+=count;
+ });
+ const [neither,gain,lost,kept]=bins, total=neither+gain+lost+kept;
+ const old=kept+lost,now=kept+gain, delta=(now-old)*100/total;
+ const rate=n=>fmt(n)+' · '+(100*n/total).toFixed(1)+'%';
+ const unit=t==='complete'?'pairs':'decisions';
+ show('scope',descriptions[t]);
+ show('old',rate(old));show('new',rate(now));
+ show('lossword',order===2?'At risk':'Lost');
+ show('total',fmt(total)+' '+unit+' · '+fmt(p.boards)+' picture pairs');
+ for(const [k,n] of Object.entries({left:kept,right:kept,drop:lost,rise:gain})){el(k).style.width=n*100/total+'%'}
+ for(const [k,n] of Object.entries({kept,gain,lost,both:neither})){show(k,fmt(n))}
+ show('net',order===2?'Strict comparison':'Net change');
+ show('delta',(delta>0?'+':'')+delta.toFixed(2)+' pp');
+ show('hint',order===2?'A prior pass on either run must survive both. Each case is counted once.':t==='complete'?'A single wrong answer fails the whole pair.':fmt(row.changed[order])+' responses changed. Only a move from wrong to correct counts as a gain.');
+ show('detail',order===2?'Percentage-point difference under the stricter rule. The two runs use the same inputs.':(t==='all'&&order===0?'95% interval by picture pair, '+p.interval.map(n=>String(n)).join(' to ')+' percentage points.':'Difference in percentage points on these paired observations.'));
+ show('risk',fmt(stable)+' '+unit+' passed both times before and failed both times after. The candidate stays experimental.');
+}
+for(const i of ['task','set','order'])el(i).addEventListener('change',render);
+render();
+</script></body></html>

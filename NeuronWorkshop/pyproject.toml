@@ -1,0 +1,89 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "neuron-workshop"
+version = "210.1.0"
+description = "Local model editing, experiments, replay, reversible checkpoints and native model export"
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = ["numpy>=1.24"]
+
+[project.scripts]
+neuron-workshop = "workshop:entrypoint"
+
+[project.optional-dependencies]
+checkpoints = ["safetensors>=0.4", "ml-dtypes>=0.4", "msgpack>=1", "gguf>=0.16", "h5py>=3.11", "tflite>=2.10"]
+torch = ["torch>=2.6", "scipy>=1.11", "safetensors>=0.4"]
+strata = ["zstandard>=0.22"]
+openvino = ["openvino>=2025.0"]
+onnx = ["onnx>=1.17", "onnxruntime>=1.19", "onnxscript>=0.3"]
+language = ["transformers>=4.48", "tokenizers>=0.21", "peft>=0.14", "accelerate>=1", "torch>=2.6", "safetensors>=0.4"]
+media = ["Pillow>=10", "soundfile>=0.12", "opencv-python-headless>=4.8", "scipy>=1.11", "rapidfuzz>=3.7"]
+research = ["torch>=2.6", "scipy>=1.11", "numba>=0.60", "scikit-learn>=1.4", "psutil>=5.9", "safetensors>=0.4"]
+keras = ["keras>=3", "h5py>=3.11", "torch>=2.6"]
+flax = ["jax>=0.4.32", "flax>=0.10", "ml-dtypes>=0.4", "msgpack>=1"]
+lite = ["tflite>=2.10", "ai-edge-litert>=1.1", "backports-strenum==1.2.8"]
+
+[tool.hatch.build]
+exclude = ["**/__pycache__/**", "**/*.pyc", "**/.ruff_cache/**", "**/.pytest_cache/**"]
+reproducible = true
+
+[tool.hatch.build.targets.wheel]
+only-include = ["neuronkit", "workshop_core", "workshop_lab", "wsp_tools", "workshop.py", "portable_tools.py", "experiments.py", "test_portable210.py", "capture210.py"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"catalog210.json" = "catalog210.json"
+"../Research" = "Research"
+"ADAPTERS.md" = "workshop_data/ADAPTERS.md"
+"ANCHORS.md" = "workshop_data/ANCHORS.md"
+"BLEND.html" = "workshop_data/BLEND.html"
+"BROWSER.md" = "workshop_data/BROWSER.md"
+"COMMANDS.md" = "workshop_data/COMMANDS.md"
+"CONFLICT.html" = "workshop_data/CONFLICT.html"
+"CONNECTIONS.html" = "workshop_data/CONNECTIONS.html"
+"FEEDBACK.html" = "workshop_data/FEEDBACK.html"
+"FEEDBACK.md" = "workshop_data/FEEDBACK.md"
+"FIELDGUIDE.html" = "workshop_data/FIELDGUIDE.html"
+"FIELDGUIDE.md" = "workshop_data/FIELDGUIDE.md"
+"FORMATS.md" = "workshop_data/FORMATS.md"
+"IMAGINATION.html" = "workshop_data/IMAGINATION.html"
+"IMAGINATION.md" = "workshop_data/IMAGINATION.md"
+"LEGACY-207.md" = "workshop_data/LEGACY-207.md"
+"METHODS.md" = "workshop_data/METHODS.md"
+"Open Workshop.cmd" = "workshop_data/Open Workshop.cmd"
+"PORTABLE.md" = "workshop_data/PORTABLE.md"
+"PORTS.json" = "workshop_data/PORTS.json"
+"PORTS.md" = "workshop_data/PORTS.md"
+"Pocket Workshop.html" = "workshop_data/Pocket Workshop.html"
+"README.md" = "workshop_data/README.md"
+"REPAIR.html" = "workshop_data/REPAIR.html"
+"RESEARCH.md" = "workshop_data/RESEARCH.md"
+"SHA256SUMS" = "workshop_data/SHA256SUMS"
+"STABILITY.html" = "workshop_data/STABILITY.html"
+"STABILITY.md" = "workshop_data/STABILITY.md"
+"START HERE.html" = "workshop_data/START HERE.html"
+"START-207.html" = "workshop_data/START-207.html"
+"STEPS.html" = "workshop_data/STEPS.html"
+"STUDY-203.md" = "workshop_data/STUDY-203.md"
+"STUDY-204.md" = "workshop_data/STUDY-204.md"
+"STUDY-205.md" = "workshop_data/STUDY-205.md"
+"STUDY-206.md" = "workshop_data/STUDY-206.md"
+"STUDY-207.html" = "workshop_data/STUDY-207.html"
+"STUDY-207.md" = "workshop_data/STUDY-207.md"
+"STUDY-208.md" = "workshop_data/STUDY-208.md"
+"TOOLBOX-207.html" = "workshop_data/TOOLBOX-207.html"
+"TOOLBOX.html" = "workshop_data/TOOLBOX.html"
+"WIRING.md" = "workshop_data/WIRING.md"
+"WORKBENCH.md" = "workshop_data/WORKBENCH.md"
+"benchmarks" = "workshop_data/benchmarks"
+"clients" = "workshop_data/clients"
+"evidence" = "workshop_data/evidence"
+"examples" = "workshop_data/examples"
+"open-workshop.sh" = "workshop_data/open-workshop.sh"
+"pyproject.toml" = "workshop_data/pyproject.toml"
+"requirements.txt" = "workshop_data/requirements.txt"
+"tests" = "workshop_data/tests"
+"workshop.cmd" = "workshop_data/workshop.cmd"
+"workshop.sh" = "workshop_data/workshop.sh"

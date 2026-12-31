@@ -1,0 +1,62 @@
+[
+  {
+    "invalid": 0,
+    "measured_bytes": 10443275968,
+    "reused_bytes": 0,
+    "seconds": 514.6751001999946,
+    "skipped": 0,
+    "totals": {
+      "after": {
+        "density": 0.9990900670203453,
+        "nonzero": 26364271455,
+        "occupied_rows": 15495157
+      },
+      "became_nonzero": 0,
+      "became_zero": 0,
+      "before": {
+        "density": 0.9990900670203453,
+        "nonzero": 26364271455,
+        "occupied_rows": 15495157
+      },
+      "bytes": 10443275968,
+      "changed": 0,
+      "changed_rows": 0,
+      "elements": 26388283024,
+      "gained_rows": 0,
+      "lost_rows": 0,
+      "reversed_sign": 0,
+      "rows": 15495157,
+      "tensors": 6844
+    }
+  },
+  {
+    "invalid": 0,
+    "measured_bytes": 827793856,
+    "reused_bytes": 9615482112,
+    "seconds": 83.69185349997133,
+    "skipped": 0,
+    "totals": {
+      "after": {
+        "density": 0.9990900670203453,
+        "nonzero": 26364271455,
+        "occupied_rows": 15495157
+      },
+      "became_nonzero": 0,
+      "became_zero": 0,
+      "before": {
+        "density": 0.9990900670203453,
+        "nonzero": 26364271455,
+        "occupied_rows": 15495157
+      },
+      "bytes": 10443275968,
+      "changed": 8,
+      "changed_rows": 8,
+      "elements": 26388283024,
+      "gained_rows": 0,
+      "lost_rows": 0,
+      "reversed_sign": 8,
+      "rows": 15495157,
+      "tensors": 6844
+    }
+  }
+]

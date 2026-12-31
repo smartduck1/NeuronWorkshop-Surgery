@@ -1,0 +1,74 @@
+[
+  {
+    "name": "parent",
+    "parent": null,
+    "rows": [
+      {
+        "id": "example",
+        "context": "illustrative",
+        "tokenizer": "toy",
+        "rubric": "first word",
+        "prompt_ids": [
+          2,
+          1
+        ],
+        "ids": [
+          13,
+          5
+        ],
+        "answer": "def f",
+        "ok": true,
+        "free": true,
+        "stop": "stop"
+      }
+    ]
+  },
+  {
+    "name": "combined",
+    "parent": "parent",
+    "rows": [
+      {
+        "id": "example",
+        "context": "illustrative",
+        "tokenizer": "toy",
+        "rubric": "first word",
+        "prompt_ids": [
+          2,
+          1
+        ],
+        "ids": [
+          92,
+          5
+        ],
+        "answer": "truck f",
+        "ok": false,
+        "free": true,
+        "stop": "stop"
+      }
+    ]
+  },
+  {
+    "name": "repaired",
+    "parent": "combined",
+    "rows": [
+      {
+        "id": "example",
+        "context": "illustrative",
+        "tokenizer": "toy",
+        "rubric": "first word",
+        "prompt_ids": [
+          2,
+          1
+        ],
+        "ids": [
+          13,
+          5
+        ],
+        "answer": "def f",
+        "ok": true,
+        "free": true,
+        "stop": "stop"
+      }
+    ]
+  }
+]

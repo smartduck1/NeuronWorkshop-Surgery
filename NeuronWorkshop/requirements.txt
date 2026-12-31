@@ -1,0 +1,4 @@
+# Core files, history, dense evaluation, local Workspace and built-in lesson.
+numpy>=1.24
+# Optional profiles are in pyproject.toml. Install the project's extras for
+# your runtime, for example python -m pip install ".[checkpoints,torch,onnx]".

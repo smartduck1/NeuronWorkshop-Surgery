@@ -1,0 +1,102 @@
+{
+  "arms": [
+    {
+      "base": "5c957a2d3f8cc22d44f5d58d9dacdb37432ad9e6bd459464d5072bcffcf99bc3",
+      "fit": "e664b01da14292d487160d3f0796802e2a9c4cce895ccfd8522dfc29d1de732f",
+      "layout": "6784e34cb1cf6ef53780b349026238f2b0925f375432fb56c792fb39d4a6b134",
+      "new_nonzero_connections": 6531,
+      "original_coefficients": 8840,
+      "plan": "c198952d8150a923bf8855416ad4019f5497ecdfebcef1273bafb76227b76a57",
+      "revision": "803a7847623ddb3510ef06759700b666a7b39f1ab0f0dae280564c1a7874b89b",
+      "seed": 813,
+      "selected_epoch": 27,
+      "validation": {
+        "left": {
+          "baseline": 653,
+          "correct": 714,
+          "gained": 62,
+          "lost": 1,
+          "total": 723
+        },
+        "right": {
+          "baseline": 660,
+          "correct": 715,
+          "gained": 56,
+          "lost": 1,
+          "total": 723
+        }
+      }
+    },
+    {
+      "base": "86bef5ae10fab0c7b0491022eeaeef7ac497f3cd5f8227386fe0fb476a53c8ca",
+      "fit": "219b2696d31f104713de3051c2441a00d823f85b1df7ae378534b34941810245",
+      "layout": "9df7a1000458e30822a144853254d3db1ba6e09fa380c6166480044894e2427a",
+      "new_nonzero_connections": 6677,
+      "original_coefficients": 8840,
+      "plan": "fd11fdbccd67309cf0deeed729c2ba1524f948e9aa892aa0479acd82f484c71a",
+      "revision": "435f7c81f4e43563417b98e0bde470bb219f7c4c17fcabaf1c1f1bf4c5ec0d17",
+      "seed": 2971,
+      "selected_epoch": 27,
+      "validation": {
+        "left": {
+          "baseline": 655,
+          "correct": 715,
+          "gained": 61,
+          "lost": 1,
+          "total": 723
+        },
+        "right": {
+          "baseline": 666,
+          "correct": 715,
+          "gained": 50,
+          "lost": 1,
+          "total": 723
+        }
+      }
+    },
+    {
+      "base": "89d089a0bb323c6b42aafe058e0d5f3f8b1c1e8dfd94ab3a0665046aa8e21d19",
+      "fit": "5968bd9b9b66a7923b3eb93f5c03f503a68e969c1e2466e00f0bb44364ebd308",
+      "layout": "35a4753df62852ade578a3afcaa69d5fcac0ecfbf873320679e5df2fa228a82f",
+      "new_nonzero_connections": 6893,
+      "original_coefficients": 8840,
+      "plan": "084229852fb41414a6cad32d4de72f84e515d0222c27f9d0f6ace4fd7e39542f",
+      "revision": "9448d8ad364c285c2ffa1156eaac455d5e752a9fdfc43814e5a8556daf55a21c",
+      "seed": 5039,
+      "selected_epoch": 33,
+      "validation": {
+        "left": {
+          "baseline": 655,
+          "correct": 711,
+          "gained": 60,
+          "lost": 4,
+          "total": 723
+        },
+        "right": {
+          "baseline": 669,
+          "correct": 715,
+          "gained": 47,
+          "lost": 1,
+          "total": 723
+        }
+      }
+    }
+  ],
+  "conditions": {
+    "batches": [
+      1,
+      32,
+      127
+    ],
+    "repeats": 2
+  },
+  "script": "4e40caa5ffb5758d625a2324978415d5719617bb952348ad8275fc4a98ee0351",
+  "selection": 723,
+  "sources": {
+    "optdigits.tes": "6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8",
+    "optdigits.tra": "e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd"
+  },
+  "split_seed": 43208,
+  "study": "workshop.halves.v1",
+  "training": 3100
+}

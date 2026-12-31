@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Two answers, one connection · Neuron Workshop 207</title>
+<style>
+:root{--ink:#122f36;--paper:#f6f5ee;--muted:#46616a;--line:#d9dfd8;--teal:#006c5c;--dark:#103039;--mint:#c4efda;--soft:#e4f6eb;--rust:#a03627;--brick:#f9e8e4;--amber:#79430a;--gold:#fff0ca}
+*{box-sizing:border-box}body{background:var(--paper);font:16px/1.58 system-ui,-apple-system,Arial,sans-serif;color:var(--ink);margin:0}
+header{background:var(--dark);color:white}.wrap,main{width:min(1140px,92%);margin:auto}header .wrap,.brand,nav,.row,.inline,.controls,.notice{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.wrap,.row,.controls{justify-content:space-between}
+header .wrap{padding:15px 0}nav{gap:23px}header a{color:#d6f6e9;font-size:14px}header a:not(:hover){text-decoration:none}
+.brand{font-weight:650;letter-spacing:-.04em;font-size:1.22rem;gap:10px}
+.brand span{font:600 .72rem ui-monospace,Consolas,monospace;color:#b3e7d7;border:1px solid #567b7e;border-radius:6px;padding:3px 6px}
+.brand svg{height:27px;width:29px}
+a{color:var(--teal);text-underline-offset:.2em}button,select{font:inherit;color:inherit;cursor:pointer}button{font-weight:600}
+h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.042em;line-height:1.11}h1{font-size:clamp(2rem,5vw,3.55rem);margin:8px 0 14px}h2{font-size:clamp(1.4rem,2.6vw,1.86rem)}h3{font-size:1.2rem}
+main{padding:34px 0 60px}.label,label{font:650 .76rem/1.55 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.086em;color:var(--teal)}.label.dark{color:#b8e9cf}
+.lede{max-width:76ch;color:var(--muted);font-size:1.08rem}
+.box{margin-top:22px;border:1px solid var(--line);border-radius:20px;background:white;padding:clamp(16px,2.8vw,30px)}
+.choices{background:#edf1ee;display:inline-flex;gap:4px;border:4px solid #edf1ee;border-radius:12px}.choices button{padding:9px 15px;border-radius:9px;border:0;background:none;font-size:.9375rem}
+.choices .on{background:var(--teal);color:white;box-shadow:0 1px 2px #26434840}
+.controls .inline{gap:10px}
+select{background:white;border:1px solid #9dafa9;border-radius:8px;font:650 15px/1.6 ui-monospace,Consolas,monospace;padding:9px 12px}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #da6a22;outline-offset:3px}
+button:hover{box-shadow:0 0 0 2px #6d9d92}button{touch-action:manipulation}
+[hidden]{display:none!important}
+.sectionhead{margin:25px 0 18px;padding-top:23px;border-top:1px solid var(--line)}
+.sectionhead>p{max-width:81ch;color:var(--muted);margin-top:6px;font-size:.95rem}
+.matrix{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px}
+.col{min-width:0;width:100%;border:2px solid transparent;background:#f5f6f3;border-radius:11px;padding:7px;font-size:1rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.col.sel{border-color:var(--dark);background:#e1eae5}.col>span{display:block}.num{font:650 .87rem/1.8 ui-monospace,Consolas,monospace}.signal{padding:7px 0;border-radius:5px;font-size:.85rem;margin-top:5px}
+.y{background:var(--mint);color:#005443}.n{background:var(--brick);color:var(--rust)}.w{background:var(--gold);color:var(--amber)}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.87rem;align-items:center;margin-top:15px;color:var(--muted)}.key b{display:inline-block;min-width:24px;text-align:center;border-radius:4px;margin-right:4px}
+.summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:22px}
+.readout{border-radius:14px;background:#f5f6f3;padding:19px;min-width:0}
+.readout .row{gap:8px;justify-content:space-between;margin-bottom:17px}
+.readout .state{font-size:.79rem;padding:4px 7px;border-radius:7px;font-weight:650}
+.metric{display:flex;gap:5px;flex-wrap:wrap;justify-content:space-between;align-items:center;line-height:1.8;font-size:.89rem;color:var(--muted)}
+.metric b{font:600 .93rem/1.7 ui-monospace,Consolas,monospace;letter-spacing:-.04em;color:var(--ink)}
+.metric.bad b{color:var(--rust)}.conclusion{background:var(--dark);color:white}.conclusion h2{margin:6px 0 11px;line-height:1.13;font-size:1.58rem}
+.conclusion p{font-size:.92rem;line-height:1.5;color:#daf1e8}
+.note{font-size:.93rem;color:var(--muted);margin-top:16px;max-width:92ch}
+details{margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
+details p{max-width:84ch;color:var(--muted);margin-top:8px}
+summary{font-weight:600;cursor:pointer;color:var(--teal)}
+.result{margin:22px 0 0;padding:22px;background:var(--soft);border-radius:14px}
+.result strong{display:block;font-size:2rem;line-height:1.25;letter-spacing:-.04em}
+.result p{max-width:82ch}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.columns p{font-size:.96rem;margin:10px 0;color:var(--muted)}
+code{overflow-wrap:anywhere;font-size:.93rem}pre{font:500 .91rem/1.5 Consolas,monospace;background:var(--dark);color:white;padding:15px 18px;border-radius:10px;white-space:pre-wrap;word-break:break-word;margin:16px 0}
+footer{margin:24px 0;color:var(--muted);font-size:.88rem}
+@media(max-width:1000px){.matrix{gap:5px}.col{padding:4px}.num{font-size:.8rem}.summary{gap:10px}.readout{padding:15px}.metric{font-size:.81rem}.metric b{font-size:.84rem}}
+@media(max-width:840px){.matrix{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}.summary{grid-template-columns:1fr 1fr}.conclusion{grid-column:span 2;grid-row:1}.columns{grid-template-columns:1fr;gap:0}.metric b{font-size:.93rem}}
+@media(max-width:550px){main{padding-top:24px}.choices{width:100%}.choices button{font-size:.85rem;flex:1;padding:8px 6px}.box{border-radius:15px}.matrix{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.signal{padding:4px 0}.key{gap:6px 12px}.readout{padding:14px}.summary{grid-template-columns:1fr}.conclusion{grid-column:span 1}.label,label{font-size:.7rem}.lede{font-size:.97rem}.row h3{font-size:1.08rem}nav{gap:16px}.sectionhead{margin-top:17px;padding-top:16px}}
+@media(max-width:360px){.matrix{grid-template-columns:repeat(3,minmax(0,1fr))}nav a{font-size:.82rem}}
+</style></head><body><header><div class="wrap"><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 30" fill="none" stroke="#a9e8cd" stroke-width="2"><path d="M5 6l11 9L5 24M16 15L27 6M16 15l11 9"/><g fill="#132d34"><circle r="3.4" cx="5" cy="6"/><circle r="3.4" cx="5" cy="24"/><circle r="3.4" cx="16" cy="15" fill="#a9e8cd"/><circle r="3.4" cx="27" cy="6"/><circle r="3.4" cx="27" cy="24"/></g></svg>Neuron Workshop <span>207</span></div>
+<nav><a href="START HERE.html">Results</a><a href="TOOLBOX.html#conflicts">Tool library</a><a href="FIELDGUIDE.html">Field guide</a><a href="STUDY-207.html">Study</a></nav>
+</div></header>
+<main>
+<div class="label">Dory · Recorded calibration experiment</div>
+<h1>Two answers, one connection</h1>
+<p class="lede">The model could give both correct answers and still lose too much of its lead over a rival. Try the twelve measured strengths, then see what happened when we changed the direction of the connection.</p>
+<section class="box">
+<div class="controls">
+<div class="choices" aria-label="Compare measurements" role="group"><button class="on" id="before" aria-pressed="true">Strength only</button><button id="after" aria-pressed="false">Change direction</button></div>
+<div class="inline" id="levelPicker"><label for="level">Strength</label><select id="level"></select></div>
+<div class="inline" id="batchPicker" hidden><label for="batch">Batch size</label><select id="batch"></select></div>
+</div>
+<div class="sectionhead"><h2 id="headline">Can one strength pass both checks?</h2><p id="intro">Pick a column. Each row follows one answer. We require a correct result and at least 90% of its previous lead in all three comparisons.</p></div>
+<div id="grid">
+<div id="buttons" class="matrix" role="group" aria-label="Measured strengths"></div>
+<div class="key"><span><b class="y">✓</b> Pass</span><span><b class="w">!</b> Correct, lead fell short</span><span><b class="n">×</b> Wrong token</span></div>
+</div>
+<div id="editedResult" class="result" hidden><strong id="count"></strong><p id="explain"></p></div>
+<div class="summary" aria-live="polite">
+<div class="readout" id="a"><div class="row"><h3>Case A</h3><span class="state"></span></div><div class="values"></div></div>
+<div class="readout" id="b"><div class="row"><h3>Case B</h3><span class="state"></span></div><div class="values"></div></div>
+<div class="readout conclusion"><div id="mode" class="label dark"></div><h2 id="decision"></h2><p id="reason"></p></div>
+</div>
+<p class="note">Each percentage compares a score difference with its previous value. A negative value means a rival leads. A value above 100% means a larger lead. These percentages do not measure the probability of a correct answer.</p>
+<details><summary>What each check measures</summary>
+<p><b>Exact token</b> compares the required token with the strongest other token anywhere in the vocabulary. It counts a spelling variant as different.</p>
+<p><b>Accepted spelling</b> allows the specified single-token spelling variants, ignoring capitalization and outer whitespace. It compares the best accepted spelling with the strongest outside token.</p>
+<p><b>Other class</b> compares the best accepted spelling with the strongest alternative in the specified class list. Correctness still comes from the full vocabulary.</p>
+<p>The 5,928 cases used for choosing the connection form a calibration set. The eight weakest prior leads also had to improve. Independent images, speech and language tests have separate outcomes in the study.</p></details>
+<details><summary>Which parts were measured?</summary>
+<p>A recorded search over twelve settings for each of twelve new channels isolated two requirements on channel 7, counting from zero. Each available level of this channel failed at least one. Every comparison in the grid comes from the same batch layout of 121. The results leave intermediate strengths open.</p>
+<p>The grid used gains after activation. The physical trial folded gains into stored incoming scales. At the selected levels and batch size 121, both methods produced identical recorded scores and answers before changing the output column. A subsequent change to 2,509 values in that column passed at batch sizes 121, 83 and 56. Other edits from earlier in the study remain in place.</p>
+<p>The display reads compact measurements from the archive. It contains no model weights. It never computes interpolated scores.</p></details>
+</section>
+<div class="columns">
+<section class="box"><div class="label">Try the tools</div><h2>Replay the conflict</h2>
+<p>Extract the complete ZIP and open a terminal in its NeuronWorkshop folder. With the Python dependencies installed, run the example in a fresh folder.</p>
+<pre>python workshop.py conflict proof-run</pre>
+<p>Inspect <code>proof-run/report.json</code> for a setting that satisfies each case on its own, followed by a measured setting that satisfies both.</p>
+<a href="TOOLBOX.html#conflicts">Use it on your own cases →</a>
+</section>
+<section class="box"><div class="label">Interpretation</div><h2>What a pass means</h2>
+<p>This isolates one conflict within a finite grid. A different setting, a different column or a combination of edits can change the result. The larger experiment found losses on fresh images and voices.</p>
+<p>You can use the same diagnostic with a stricter definition of success or different trials. Repeat on fresh data before adopting any change.</p>
+<a href="STUDY-207.html">See the transfer results →</a>
+</section>
+</div>
+<footer>Neuron Workshop 207 · This page runs offline. The original measured pairs are in <a href="evidence/conflict.json">evidence/conflict.json</a>.</footer>
+</main>
+<script type="application/json" id="data">{"minimum":0.9,"gains":[1.0,2.0,4.0,8.0,16.0,32.0,64.0,128.0,256.0,512.0,1024.0,2048.0],"cases":[{"correct":[false,false,false,false,true,true,true,true,true,true,true,true],"ratios":[[-13.488844119326446,-13.488844119326446,-2.898977684570047],[-8.248790560717548,-8.248790560717548,-1.4601913908630058],[-3.1684488521896004,-3.1684488521896004,0.03095015967653217],[-0.4174633287334077,-0.4174633287334077,0.7558833488606],[0.7199575722970214,0.7199575722970214,0.882731428788484],[1.085075771450622,1.085075771450622,0.9040653226969451],[1.0996282189277309,1.0996282189277309,0.9021029005357791],[1.0978021235398339,1.0978021235398339,0.8995814678888879],[1.0889488174208226,1.0889488174208226,0.8988104363740851],[1.0827790733092335,1.0827790733092335,0.8999283129170418],[1.0766093291976444,1.0766093291976444,0.8966398927531776],[1.079693956402891,1.079693956402891,0.8980392604307883]]},{"correct":[false,false,false,false,false,false,false,true,true,true,true,true],"ratios":[[-8.722229819791307,-8.722229819791307,-8.722229819791307],[-8.571693652154027,-8.571693652154027,-8.571693652154027],[-8.261240289036168,-8.261240289036168,-8.261240289036168],[-7.622534908070698,-7.622534908070698,-7.622534908070698],[-6.318806004800329,-6.318806004800329,-6.318806004800329],[-3.949732840210032,-3.949732840210032,-3.949732840210032],[-0.949269439830718,-0.949269439830718,-0.949269439830718],[1.285757253047562,1.285757253047562,1.285757253047562],[1.8189398157024812,1.8189398157024812,2.01036275055615],[1.7703765647848053,1.7703765647848053,1.9616555821727149],[1.7358038009919448,1.7358038009919448,1.91768590879375],[1.7165659860425468,1.7165659860425468,1.8884249238253863]]}],"edited":[{"batch":121,"both_correct":true,"ratios":[[1.1167119313713296,1.1167119313713296,0.9328734633801192],[1.7855682891840134,1.7855682891840134,1.9732974194189246]],"right":5928,"breaches":0,"weak":8},{"batch":83,"both_correct":true,"ratios":[[1.1146936510655139,1.1146936510655139,0.9362742452763309],[1.9038666330290313,1.9038666330290313,2.0899398620297416]],"right":5928,"breaches":0,"weak":8},{"batch":56,"both_correct":true,"ratios":[[1.0934216576277886,1.0934216576277886,0.9390772995822],[2.06879280687912,2.06879280687912,2.282109958580051]],"right":5928,"breaches":0,"weak":8}],"batch":121,"cases_total":5928,"feature":7,"other_controls":8,"changed_values":2509,"edited_gain":512.0,"columns":12,"runs":12,"solver_calls":40,"retained":5928,"evidence":"Calibration. Two irreducible requirements from a fixed 12-setting schedule. No loose claims about intervening levels. Ratios compare the target's logit lead over the strongest rival with its own previous lead. Measurements after the extra column edit use stored incoming scales. The first grid multiplies after stored activation."}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const d=JSON.parse($('data').textContent);
+let edited=false,level=d.gains.indexOf(d.edited_gain),batch=0;
+const pct=x=>(100*x).toFixed(4).replace('-','−')+'%';
+const parts=['Exact token','Accepted spelling','Other class'];
+const icon={n:'×',w:'!',y:'✓'};
+const title={n:'Wrong token',w:'Low lead',y:'Passed'};
+function result(correct,q){return !correct?'n':Math.min(...q)<d.minimum?'w':'y'}
+const choice=(v,idx)=>new Option(v,idx);
+function card(id,ok,q){
+ const e=$(id),kind=result(ok,q),badge=e.querySelector('.state');
+ badge.className='state '+kind;badge.textContent=title[kind];
+ const values=e.querySelector('.values');values.replaceChildren();
+ for(let j=0;j<3;j++){
+   let row=document.createElement('div'),label=document.createElement('span'),val=document.createElement('b');
+   row.className='metric'+(q[j]<d.minimum?' bad':'');
+   label.textContent=parts[j];val.textContent=pct(q[j]);
+   row.append(label,val);values.appendChild(row)
+ }
+ return kind
+}
+function draw(){
+ $('before').classList.toggle('on',!edited);$('after').classList.toggle('on',edited);
+ $('before').setAttribute('aria-pressed',String(!edited));$('after').setAttribute('aria-pressed',String(edited));
+ $('grid').hidden=$('levelPicker').hidden=edited;
+ $('editedResult').hidden=$('batchPicker').hidden=!edited;
+ $('level').selectedIndex=level;$('batch').selectedIndex=batch;
+ for(let i=0;i<d.gains.length;i++){
+    const b=$('buttons').children[i];
+    b.classList.toggle('sel',i===level);
+    b.setAttribute('aria-pressed',String(i===level))
+ }
+ const v=d.edited[batch];
+ const good=d.cases.map(z=>edited?v.both_correct:z.correct[level]);
+ const q=edited?v.ratios:d.cases.map(z=>z.ratios[level]);
+ const states=['a','b'].map((n,i)=>card(n,good[i],q[i]));
+ const tip=(id,s)=>$(id).textContent=s;
+ if(edited){
+   tip('headline','Changing one output column');
+   tip('intro','At the selected strengths we changed the direction of the signal entering the next layer. The 90% requirement stayed fixed. Choose a batch size to compare full replays.');
+   tip('count',v.right.toLocaleString('en-US')+' / '+d.cases_total.toLocaleString('en-US')+' correct');
+   tip('explain','All three checks passed for every case. The eight weakest prior exact-token leads improved.');
+   tip('mode','Physical edit · batch '+v.batch);
+   tip('decision','Both cases passed');
+   tip('reason','These two now clear the same checks with a stored '+d.edited_gain+'× gain on the shared channel and '+d.changed_values.toLocaleString('en-US')+' changed values in its output column.');
+ }else{
+   tip('headline','Can one strength pass both checks?');
+   tip('intro','Pick a strength. Each row follows one answer. We require a correct result and at least 90% of its previous lead in all three comparisons.');
+   tip('mode',d.gains[level]+'× gain · batch '+d.batch);
+   const failed=states.flatMap((k,i)=>k==='y'?[]:[i?'B':'A']);
+   tip('decision',failed.length>1?'Both fall short':'Case '+failed[0]+' falls short');
+   tip('reason',states.some(k=>k==='n')?'At least one required answer lost. Try 512× for two correct tokens, then compare their leads.':
+    'Both answers are correct. The weakest lead retained '+pct(Math.min(...q.flat()))+' of its prior value. The threshold was 90%.')
+ }
+}
+for(const [i,gain] of d.gains.entries()){
+ $('level').add(choice(gain+'×',i));
+ const b=document.createElement('button'),label=document.createElement('span');
+ b.className='col';label.className='num';label.textContent=gain+'×';b.appendChild(label);
+ let name=label.textContent;
+ for(const [k,q]of d.cases.entries()){
+   let s=document.createElement('span'),out=result(q.correct[i],q.ratios[i]),letter=k?'B':'A';
+   s.className='signal '+out;s.textContent=letter+' '+icon[out];b.appendChild(s);
+   name+=' '+letter+' '+title[out]
+ }
+ b.setAttribute('aria-label',name);
+ b.addEventListener('click',()=>{level=i;draw()});$('buttons').appendChild(b)
+}
+d.edited.forEach((v,i)=>$('batch').add(choice(String(v.batch),i)));
+$('batch').addEventListener('change',e=>{batch=e.target.selectedIndex;draw()});
+$('level').addEventListener('change',e=>{level=e.target.selectedIndex;draw()});
+$('before').addEventListener('click',()=>{edited=false;draw()});
+$('after').addEventListener('click',()=>{edited=true;draw()});
+draw();
+</script></body></html>

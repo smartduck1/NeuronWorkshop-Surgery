@@ -1,0 +1,4 @@
+{
+  "label": "Second input sensitivity",
+  "edits": [{"op": "add", "target": "projection~1kernel", "slice": [1,1], "value": 1}]
+}

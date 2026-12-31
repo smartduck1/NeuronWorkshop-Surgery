@@ -1,0 +1,50 @@
+{
+  "inkling": {
+    "exact_files": true,
+    "files": 1,
+    "format": "strata",
+    "graded": false,
+    "input_unchanged": true,
+    "locked": 0,
+    "native_check": null,
+    "passed": true,
+    "recovery_bytes": 391,
+    "scope": "one per storage family",
+    "size": 10471526400,
+    "storage": [
+      "Slot/F32",
+      "StrataGrid/Strata/Q8_ROW",
+      "Slot/BF16",
+      "StrataGrid/Strata/S6_K",
+      "StrataGrid/Strata/S5_K",
+      "StrataGrid/Strata/S3_K",
+      "StrataGrid/Strata/S2_K",
+      "StrataGrid/Strata/SF4"
+    ],
+    "tensors": 6844,
+    "type": "workshop.compatibility.v1",
+    "verified_changes": 8
+  },
+  "mtp": {
+    "exact_files": true,
+    "files": 2,
+    "format": "strata",
+    "graded": false,
+    "input_unchanged": true,
+    "locked": 0,
+    "native_check": null,
+    "passed": true,
+    "recovery_bytes": 313,
+    "scope": "one per storage family",
+    "size": 375230729,
+    "storage": [
+      "Slot/BF16",
+      "Slot/F32",
+      "StrataGrid/Strata/S2_E8P",
+      "StrataGrid/Strata/S3_K"
+    ],
+    "tensors": 541,
+    "type": "workshop.compatibility.v1",
+    "verified_changes": 4
+  }
+}

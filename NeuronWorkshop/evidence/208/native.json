@@ -1,0 +1,191 @@
+{
+  "bnb": [
+    {
+      "compressed": false,
+      "max_change": 0.27310866117477417,
+      "native_mismatches": 0,
+      "output_changes": 10,
+      "quantization": "nf4",
+      "recovered": true,
+      "type": "torch.float32"
+    },
+    {
+      "compressed": true,
+      "max_change": 0.2732287049293518,
+      "native_mismatches": 0,
+      "output_changes": 10,
+      "quantization": "nf4",
+      "recovered": true,
+      "type": "torch.float32"
+    },
+    {
+      "compressed": false,
+      "max_change": 0.2731086015701294,
+      "native_mismatches": 0,
+      "output_changes": 10,
+      "quantization": "fp4",
+      "recovered": true,
+      "type": "torch.float32"
+    },
+    {
+      "compressed": true,
+      "max_change": 0.2732287645339966,
+      "native_mismatches": 0,
+      "output_changes": 10,
+      "quantization": "fp4",
+      "recovered": true,
+      "type": "torch.float32"
+    },
+    {
+      "compressed": false,
+      "max_change": 0.2734375,
+      "native_mismatches": 0,
+      "output_changes": 10,
+      "quantization": "nf4",
+      "recovered": true,
+      "type": "torch.bfloat16"
+    },
+    {
+      "compressed": true,
+      "max_change": 0.27294921875,
+      "native_mismatches": 0,
+      "output_changes": 10,
+      "quantization": "nf4",
+      "recovered": true,
+      "type": "torch.bfloat16"
+    },
+    {
+      "compressed": false,
+      "max_change": 0.2734375,
+      "native_mismatches": 0,
+      "output_changes": 10,
+      "quantization": "fp4",
+      "recovered": true,
+      "type": "torch.bfloat16"
+    },
+    {
+      "compressed": true,
+      "max_change": 0.2734375,
+      "native_mismatches": 0,
+      "output_changes": 10,
+      "quantization": "fp4",
+      "recovered": true,
+      "type": "torch.bfloat16"
+    },
+    {
+      "compressed": false,
+      "max_change": 0.273193359375,
+      "native_mismatches": 0,
+      "output_changes": 10,
+      "quantization": "nf4",
+      "recovered": true,
+      "type": "torch.float16"
+    },
+    {
+      "compressed": true,
+      "max_change": 0.27325439453125,
+      "native_mismatches": 0,
+      "output_changes": 10,
+      "quantization": "nf4",
+      "recovered": true,
+      "type": "torch.float16"
+    },
+    {
+      "compressed": false,
+      "max_change": 0.273193359375,
+      "native_mismatches": 0,
+      "output_changes": 10,
+      "quantization": "fp4",
+      "recovered": true,
+      "type": "torch.float16"
+    },
+    {
+      "compressed": true,
+      "max_change": 0.273193359375,
+      "native_mismatches": 0,
+      "output_changes": 10,
+      "quantization": "fp4",
+      "recovered": true,
+      "type": "torch.float16"
+    }
+  ],
+  "diffusers": {
+    "changed_values": 765,
+    "components": [
+      "unet",
+      "vqvae"
+    ],
+    "exact_files": true,
+    "files": 6,
+    "mismatches": 0,
+    "output_values": 768,
+    "sha256": "0f7a3e36831e5e704dd6ccf9718a457ccfc04b4cb2bd80499098b5582f531e93",
+    "tensors": 217
+  },
+  "mlx": [
+    {
+      "bits": 2,
+      "input_count": 7,
+      "max_difference": 4.172325134277344e-06,
+      "native_changes": 7,
+      "recovered": true,
+      "revision": "9717c3dd62d9ba748294ae9c1b4a3e2d8e580eb57ce0fca46c7ee45c73549422"
+    },
+    {
+      "bits": 3,
+      "input_count": 7,
+      "max_difference": 3.0994415283203125e-06,
+      "native_changes": 7,
+      "recovered": true,
+      "revision": "c5653a2968b21bc72ced412abb158d645b7085f5d96067f14aa504e98f9cfda7"
+    },
+    {
+      "bits": 4,
+      "input_count": 7,
+      "max_difference": 2.2649765014648438e-06,
+      "native_changes": 7,
+      "recovered": true,
+      "revision": "d8127aafb92a735372ff904c10a655a7d7dfa4aac95de1dad642244093c8d77a"
+    },
+    {
+      "bits": 5,
+      "input_count": 7,
+      "max_difference": 1.1324882507324219e-06,
+      "native_changes": 7,
+      "recovered": true,
+      "revision": "91ab3cdff36135668e12177508271c096239a727248fb456f585f898a875168b"
+    },
+    {
+      "bits": 6,
+      "input_count": 7,
+      "max_difference": 9.443610906600952e-07,
+      "native_changes": 7,
+      "recovered": true,
+      "revision": "0e6620fd0c7964b67450e9b7922bab7e3991665600600c8e335ce05ba28f8a95"
+    },
+    {
+      "bits": 8,
+      "input_count": 7,
+      "max_difference": 1.3615936040878296e-06,
+      "native_changes": 7,
+      "recovered": true,
+      "revision": "e956c093ac398a88c98c4e87894f6ca848f3f9d1b1e5bc8b1ee1e177c89705a0"
+    }
+  ],
+  "torch_zip": [
+    {
+      "numpy": "1.26.4",
+      "python": "3.10.22",
+      "revision": "cf5c42424cb6f9b46f683c897b2181a478946316ba7a467b3d940ef82d02a8fb",
+      "uses_torch": false
+    },
+    {
+      "changes": 3,
+      "exact_files": true,
+      "files": 5,
+      "native_tensor_mismatches": 0,
+      "shards": 3,
+      "tensors": 8
+    }
+  ]
+}

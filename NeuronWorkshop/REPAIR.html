@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Follow a repair · Neuron Workshop</title>
+<style>
+:root{--ink:#122f36;--paper:#f6f5ee;--muted:#46616a;--line:#d9dfd8;--teal:#006c5c;--dark:#103039;--mint:#c4efda}
+*{box-sizing:border-box}body{background:var(--paper);font:16px/1.58 system-ui,-apple-system,Arial,sans-serif;color:var(--ink);margin:0}
+header{background:var(--dark);color:white}.wrap,main{width:min(1140px,92%);margin:auto}header .wrap,.brand,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.wrap{justify-content:space-between;padding:14px 0}.brand{font-weight:700;font-size:20px;letter-spacing:-.045em;text-decoration:none}
+.brand svg{width:28px}.brand span{font:600 11px ui-monospace,Consolas,monospace;color:#caf2e3;padding:3px 6px;border:1px solid #658e8f;border-radius:6px;letter-spacing:0}
+nav{gap:10px 20px;font-size:14px}a{color:var(--teal);text-underline-offset:3px}nav a,.brand{text-decoration:none;color:white}nav a:hover,.brand:hover{text-decoration:underline}
+.kicker{font:600 12px/1.52 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+:focus-visible{outline:3px solid #de8c22;outline-offset:3px}h1,h2,h3{line-height:1.14;margin:0;letter-spacing:-.04em}h1{font-size:clamp(2.35rem,4.4vw,3.6rem);letter-spacing:-.051em}h2{font-size:clamp(1.43rem,2.4vw,1.8rem)}
+footer{color:var(--muted);font-size:.85rem;padding:18px 0 30px;border-top:1px solid var(--line)}
+@media(max-width:520px){.wrap{padding:10px 0}header .wrap{gap:6px}nav{gap:6px 15px;font-size:.84rem}.brand{font-size:18px}.brand svg{width:23px}}
+
+:root{--red:#9e3922;--positive:#027356;--paper:#f4f4ed}
+main{padding:36px 0 0}.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,305px);gap:26px;align-items:end}
+h1{margin:6px 0 12px;font-size:clamp(33px,4.6vw,60px);line-height:1.06;letter-spacing:-.055em}
+h2{font-size:clamp(22px,3.4vw,32px);margin:3px 0 12px;line-height:1.17}
+p{margin:4px 0 10px;max-width:76ch}p,small{color:var(--muted)}
+label{display:block;font-weight:650;font-size:.92rem;margin-bottom:7px}
+select,button{font:inherit;color:inherit;cursor:pointer;border:1px solid #a9bcb6;border-radius:8px;background:white;padding:9px 13px}
+select{width:100%;padding:12px;color:var(--teal);font-weight:650}
+button:hover{border-color:var(--teal);background:#e6f4e9}
+button[aria-pressed=true]{color:white;background:var(--dark);border-color:var(--dark)}
+div,section,button,label{min-width:0}.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(15px,3vw,32px);margin-top:24px;box-shadow:0 6px 28px #082b3810}
+.series{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+.series button{font-size:1rem;text-align:left;min-width:0;padding:14px;border-radius:12px;line-height:1.36}
+.series button span{display:block;font:600 11px ui-monospace,Consolas,monospace;letter-spacing:.06em;opacity:.85;margin-bottom:8px}
+.series button b{display:block;font-size:clamp(24px,3.6vw,37px);font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.045em;line-height:1.32}
+.series button i{font-size:.79rem;font-style:normal}.series button strong{font-weight:620}
+.read{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+.history{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.history p{font-size:.91rem;color:var(--ink);font-weight:550}
+.history b{display:block;font-size:clamp(23px,2.7vw,32px);line-height:1.2;font-weight:620;letter-spacing:-.04em}
+.metric{border-top:4px solid #497389;padding:12px 0}.good{border-color:var(--positive);color:var(--positive)}.loss{color:var(--red);border-color:var(--red)}
+.muted{color:#59707a;border-color:#b8c7ca}
+#summary{border-radius:10px;padding:16px 18px;background:#e8f2ec;line-height:1.5;font-size:.96rem}
+#summary strong{display:block;font-size:1.12rem;letter-spacing:-.02em;margin-bottom:.3em}
+.track{margin:0 0 12px;height:9px;width:100%;background:#e5eae7;border-radius:5px;overflow:hidden;display:flex}
+.track span{height:100%;display:block}.bar{height:14px;margin:11px 0 5px;background:#d4dedd;border-radius:4px;overflow:hidden}
+.bar div{height:100%;background:var(--positive)}.bar.miss div{background:var(--red)}
+.subtitle{font-size:.94rem;margin:12px 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 10px}.filters button{font-size:.88rem;padding:7px 12px}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:10px}
+#path b,#rest b{font-weight:680;font-variant-numeric:tabular-nums;font-size:1.18rem}
+details{margin:20px 0 0}summary{font-weight:650;color:var(--teal);cursor:pointer}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-top:12px}
+td,th{font-size:.9rem;text-align:left;padding:8px 4px;border-bottom:1px solid var(--line)}
+td:last-child,th:last-child{text-align:right}td{font-weight:620}th{font-weight:600}
+#visits{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 8px}
+#visits button{font-size:.93rem;font-weight:600;min-width:46px}
+#visits b{display:block;font-size:1.2rem;font-weight:500}
+#visits .two{background:#d7f5e6;color:#065742}#visits .one{background:#fcebcf;color:#79401d}
+#visits button[aria-pressed=true]{background:var(--dark);color:#fff}
+#visits button:hover{box-shadow:inset 0 0 0 1px currentColor}
+#effect{padding:16px 19px;background:#eff3f1;border-radius:10px;margin-top:13px}
+#effect p{margin-bottom:0}footer{margin-top:26px}.fine{font-size:.89rem}small{display:block}
+@media(max-width:800px){main{padding-top:23px}.intro,.read,.results{grid-template-columns:1fr;gap:10px}.series{grid-template-columns:1fr 1fr;gap:7px}.series button{padding:11px;font-size:.9rem}.metric{padding-top:7px}.results{gap:15px}.history{gap:6px}.fine{font-size:.84rem}}
+@media(max-width:500px){.history{grid-template-columns:1fr 1fr}.metric{padding-bottom:2px}.metric p{margin:2px 0}.series button{font-size:.86rem}.series button i{font-size:.72rem}.filters button{padding:7px 8px}.box{margin-top:16px}td,th{font-size:.74rem;padding:6px 2px;overflow-wrap:anywhere}table{table-layout:fixed}#visits button{font-size:.85rem;padding:5px 9px}}
+@media(forced-colors:active){button[aria-pressed=true]{outline:3px solid Highlight}button:focus-visible{outline:3px dashed Highlight}.track,.bar{border:1px solid CanvasText}.bar div{background:Highlight;forced-color-adjust:none}}
+</style></head>
+<body><header><div class="wrap"><a class="brand" href="START HERE.html"><svg aria-hidden="true" viewBox="0 0 32 30" fill="none" stroke="#a9e8cd" stroke-width="2"><path d="M5 6l11 9L5 24M16 15L27 6M16 15l11 9"/><g fill="#132d34"><circle r="3.4" cx="5" cy="6"/><circle r="3.4" cx="5" cy="24"/><circle r="3.4" cx="16" cy="15" fill="#a9e8cd"/><circle r="3.4" cx="27" cy="6"/><circle r="3.4" cx="27" cy="24"/></g></svg>Neuron Workshop <span>207</span></a><nav aria-label="Main"><a href="TOOLBOX.html">Tool library</a><a href="FIELDGUIDE.html">Field guide</a><a href="STUDY-207.html">Study</a></nav></div></header>
+<main>
+<div class="intro"><div><div class="kicker">Follow a repair · Recorded host trials</div>
+<h1>Which wins survived?</h1><p>Follow the same decisions through four versions of a network. See how many earlier successes survived a repair and how many new ones disappeared.</p></div>
+<label>Choose a test<select id="panel"><option value="text">Reading · next token</option><option value="external">Photos and speech · 8 choices per pair</option></select></label></div>
+<section class="box" aria-labelledby="compare"><div class="kicker" id="compare">01 &nbsp; Select a checkpoint</div>
+<div class="series" id="series"></div>
+<div class="read" aria-live="polite"><div>
+<p id="compared"></p><div id="strip" class="track" aria-hidden="true"></div>
+<div class="history" id="metrics"></div></div><div id="summary"></div></div>
+<p class="subtitle" id="reference"></p></section>
+<section class="box" aria-labelledby="follow">
+<div class="kicker">02 &nbsp; Trace the same decisions</div>
+<h2 id="follow">What happened next?</h2>
+<div class="filters" id="filters"></div>
+<div class="results" aria-live="polite"><div id="path"></div><div id="rest"></div></div>
+<details><summary>See every outcome pattern</summary>
+<p class="fine">Each row follows the same cases. A pass means a correct top choice at that checkpoint. A miss can change to another wrong answer.</p>
+<table><thead><tr><th>Earlier</th><th>First edit</th><th>6 directions</th><th>Wider link</th><th>Cases</th></tr></thead><tbody id="patterns"></tbody></table></details>
+</section>
+<section class="box" aria-labelledby="single">
+<div class="kicker">03 &nbsp; One yes/no regression · Separate diagnostic</div>
+<h2 id="single">Where could we flip the decision?</h2>
+<p>The arithmetic signal was silent. The first difference appeared at layer 9. We copied states between the earlier model and the first edit at 19 of 56 visits. Pick a layer and visit to inspect both directions.</p>
+<div id="visits"></div><small>Layer · visit &nbsp; — no flip &nbsp; → one direction &nbsp; ↔ both directions</small>
+<div id="effect" aria-live="polite"></div>
+<p class="subtitle">A transferred error can be downstream of its cause. The later repair restored the first decision in all four batch layouts. The full answer was checked in the original layout.</p>
+</section>
+<footer>Offline results · The recovery runs revisited earlier cases. They do not establish generalization. <a href="STUDY-207.html">Read the study</a> · <a href="START HERE.html">All panels</a> · <a href="evidence/frontier.json">Numeric record</a></footer>
+</main>
+<script type="application/json" id="replays">{"recovery":{"profiles":{"identity":{"hits":622,"lost":28,"gains":7,"loss":3.2560713622305126,"count":1512,"changed":81},"early":{"hits":623,"lost":22,"gains":2,"loss":3.2643726972675826,"count":1512,"changed":50},"late":{"hits":642,"lost":8,"gains":7,"loss":3.0757665675153176,"count":1512,"changed":38},"mild":{"hits":625,"lost":19,"gains":1,"loss":3.2516301315297524,"count":1512,"changed":46},"small":{"hits":639,"lost":5,"gains":1,"loss":3.1072312312782127,"count":1512,"changed":16},"minimal":{"hits":644,"lost":0,"gains":1,"loss":3.069995111573941,"count":1512,"changed":4}},"norm":{"previous_rows":6,"added_rows":50,"width":50,"live":20480,"quiet":1,"old_minimum":0.0,"minimum":12.15771500610375,"required":11.578776678964578,"measured_radius":7.782663942245038e-05,"requested_radius":8.171796798706055e-05,"smallest_live":0.0013074874877929688,"quiet_peak":0.0,"live_floor":0.0002526847238186747,"estimated_bytes":26697776},"rotated":[0,2000],"floor":6.103515625e-05,"text":{"n":30237,"hits":[11785,11399,11791,11791],"changes":[[0,1770,122,122],[1770,0,1762,1762],[122,1762,0,0],[122,1762,0,0]],"paths":[18349,0,0,12,81,0,0,10,10,0,0,467,6,0,0,11302],"nll":[3.369510829797611,3.6104912587873055,3.3696041978469626,3.3696041978469626]},"external":{"n":8000,"hits":[5662,7171,7157,7171],"changes":[[0,2255,2277,2255],[2255,0,33,0],[2277,33,0,33],[2255,0,33,0]],"paths":[603,0,2,0,0,5,0,1728,224,0,0,0,0,11,0,5427]},"checks":{"external_113":{"n":8000,"same":8000,"margins":8000,"correct":7171},"external_-72":{"n":8000,"same":8000,"margins":8000,"correct":7171},"retained_-113":{"n":5928,"same":5928,"margins":5928,"correct":5928}},"first":{"shape":[36,1,17,36],"recovered":4,"full":true,"active":false},"second":{"shape":[36,1,17,36],"recovered":4,"full":true,"active":false},"use":{"external_113":{"exposed":8000,"full":8000,"absent":0,"invalid":0,"prior_full":7950,"prior_absent":21,"nonzero_energy":8000,"extra_full":50,"up":{"9":{"observed":9184000,"before":9183997,"after":9183997,"rounded":0,"changed":0,"differs_from_exact_floor":9183997,"invalid":0},"17":{"observed":9184000,"before":9183995,"after":9183995,"rounded":0,"changed":0,"differs_from_exact_floor":9183995,"invalid":0},"26":{"observed":9184000,"before":9183994,"after":9183994,"rounded":0,"changed":0,"differs_from_exact_floor":9183994,"invalid":0},"34":{"observed":256000,"before":256000,"after":256000,"rounded":0,"changed":0,"differs_from_exact_floor":256000,"invalid":0}}},"reading":{"exposed":30720,"full":0,"absent":30720,"invalid":0,"prior_full":0,"prior_absent":30720,"nonzero_energy":0,"extra_full":0,"up":{"9":{"observed":35266560,"before":35266558,"after":35177794,"rounded":88764,"changed":35266558,"differs_from_exact_floor":31601456,"invalid":0},"17":{"observed":35266560,"before":35266560,"after":35166142,"rounded":100418,"changed":35266560,"differs_from_exact_floor":31862716,"invalid":0},"26":{"observed":35266560,"before":35266559,"after":35166748,"rounded":99811,"changed":35266559,"differs_from_exact_floor":31821594,"invalid":0},"34":{"observed":983040,"before":983040,"after":982652,"rounded":388,"changed":983040,"differs_from_exact_floor":600558,"invalid":0}}},"silent":{"exposed":5051,"full":0,"absent":5051,"invalid":0,"prior_full":0,"prior_absent":5051,"nonzero_energy":0,"extra_full":0,"up":{"9":{"observed":5798548,"before":5798548,"after":5779950,"rounded":18598,"changed":5798548,"differs_from_exact_floor":5227228,"invalid":0},"17":{"observed":5798548,"before":5798548,"after":5780429,"rounded":18119,"changed":5798548,"differs_from_exact_floor":5244904,"invalid":0},"26":{"observed":5798548,"before":5798543,"after":5781264,"rounded":17279,"changed":5798543,"differs_from_exact_floor":5219320,"invalid":0},"34":{"observed":161632,"before":161632,"after":161552,"rounded":80,"changed":161632,"differs_from_exact_floor":94320,"invalid":0}}},"retained_-113":{"exposed":5928,"full":5928,"absent":0,"invalid":0,"prior_full":5928,"prior_absent":0,"nonzero_energy":5928,"extra_full":0,"up":{"9":{"observed":6805344,"before":6805343,"after":6805343,"rounded":0,"changed":0,"differs_from_exact_floor":6805343,"invalid":0},"17":{"observed":6805344,"before":6805344,"after":6805344,"rounded":0,"changed":0,"differs_from_exact_floor":6805344,"invalid":0},"26":{"observed":6805344,"before":6805344,"after":6805344,"rounded":0,"changed":0,"differs_from_exact_floor":6805344,"invalid":0},"34":{"observed":189696,"before":189696,"after":189696,"rounded":0,"changed":0,"differs_from_exact_floor":189696,"invalid":0}}},"external_-72":{"exposed":8000,"full":8000,"absent":0,"invalid":0,"prior_full":7950,"prior_absent":21,"nonzero_energy":8000,"extra_full":50}}},"boundaries":{"events":56,"transmitted":0.0,"start":[9,1],"complete":6,"other":0,"trials":[{"location":[8,1],"original":-0.07920265197753906,"updated":0.1697216033935547,"forward":false,"reverse":false,"reciprocal":false,"third":false},{"location":[9,1],"original":-0.09913825988769531,"updated":0.14870834350585938,"forward":false,"reverse":false,"reciprocal":false,"third":false},{"location":[13,1],"original":-0.09913825988769531,"updated":0.14870834350585938,"forward":false,"reverse":false,"reciprocal":false,"third":false},{"location":[17,1],"original":-0.07704734802246094,"updated":0.16756629943847656,"forward":false,"reverse":false,"reciprocal":false,"third":false},{"location":[21,1],"original":-0.07704734802246094,"updated":0.16756629943847656,"forward":false,"reverse":false,"reciprocal":false,"third":false},{"location":[25,1],"original":-0.07704734802246094,"updated":0.16756629943847656,"forward":false,"reverse":false,"reciprocal":false,"third":false},{"location":[26,1],"original":-0.07704734802246094,"updated":0.19073486328125,"forward":false,"reverse":false,"reciprocal":false,"third":false},{"location":[27,1],"original":-0.07704734802246094,"updated":0.19073486328125,"forward":false,"reverse":false,"reciprocal":false,"third":false},{"location":[9,2],"original":-0.07596969604492188,"updated":0.2117481231689453,"forward":false,"reverse":false,"reciprocal":false,"third":false},{"location":[13,2],"original":-0.07596969604492188,"updated":0.2117481231689453,"forward":false,"reverse":false,"reciprocal":false,"third":false},{"location":[17,2],"original":0.10291099548339844,"updated":0.011045455932617188,"forward":true,"reverse":false,"reciprocal":false,"third":false},{"location":[21,2],"original":0.10291099548339844,"updated":0.011045455932617188,"forward":true,"reverse":false,"reciprocal":false,"third":false},{"location":[25,2],"original":0.10291099548339844,"updated":0.011045455932617188,"forward":true,"reverse":false,"reciprocal":false,"third":false},{"location":[29,1],"original":0.1697216033935547,"updated":-0.07920265197753906,"forward":true,"reverse":true,"reciprocal":true,"third":false},{"location":[31,1],"original":0.1697216033935547,"updated":-0.07920265197753906,"forward":true,"reverse":true,"reciprocal":true,"third":false},{"location":[32,1],"original":0.1697216033935547,"updated":-0.07920265197753906,"forward":true,"reverse":true,"reciprocal":true,"third":false},{"location":[33,1],"original":0.1697216033935547,"updated":-0.07920265197753906,"forward":true,"reverse":true,"reciprocal":true,"third":false},{"location":[34,1],"original":0.1697216033935547,"updated":-0.07920265197753906,"forward":true,"reverse":true,"reciprocal":true,"third":false},{"location":[35,1],"original":0.1697216033935547,"updated":-0.07920265197753906,"forward":true,"reverse":true,"reciprocal":true,"third":false}],"before":[{"width":36,"preference":-0.07920265197753906},{"width":1,"preference":-0.09913825988769531},{"width":17,"preference":-0.10021591186523438},{"width":36,"preference":-0.07920265197753906}],"after":[{"width":36,"preference":0.1697216033935547},{"width":1,"preference":0.19073486328125},{"width":17,"preference":0.14870834350585938},{"width":36,"preference":0.1697216033935547}]}}</script>
+<script>
+'use strict';
+const record=JSON.parse(document.getElementById('replays').textContent);
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('en-US'),pct=(v,n)=>(100*v/n).toFixed(2)+'%';
+let stage=3, filter=0;
+const names=['Earlier','First edit','6 directions','Wider link'];
+const pick=(bits,j)=>Boolean(bits&(8>>j));
+function selectButton(section,text,index,fn){
+ const el=document.createElement('button');
+ el.type='button';el.textContent=text;el.setAttribute('aria-pressed','false');
+ el.addEventListener('click',()=>fn(index));$(section).append(el);return el;
+}
+function push(section,text,tag='p',cls=''){
+ const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;section.append(el);return el;
+}
+function pressed(where,index){Array.from($(where).children).forEach((v,j)=>v.setAttribute('aria-pressed',j===index?'true':'false'))}
+function selected(){return record.recovery[$('panel').value]}
+function sum(d,test){return d.paths.reduce((a,n,i)=>a+(test(i)?n:0),0)}
+function compare(){
+ const study=selected(),reading=$('panel').value==='text';
+ pressed('series',stage);
+ const ref=stage===0?1:0;
+ const wins=sum(study,i=>pick(i,stage)&&!pick(i,ref));
+ const lost=sum(study,i=>!pick(i,stage)&&pick(i,ref));
+ const same=study.hits[ref]-lost,wrong=study.n-same-wins-lost;
+ $('compared').textContent=names[stage]+' compared with '+names[ref].toLowerCase();
+ $('metrics').replaceChildren();$('strip').replaceChildren();
+ const cells=[['Kept',same,'','#497389'],['Gained',wins,'good','#027356'],['Lost',lost,'loss','#9e3922'],['Both missed',wrong,'muted','#b8c7ca']];
+ for(const [name,count,cls,color]of cells){
+  const box=push($('metrics'),'','div','metric '+cls);
+  push(box,fmt(count),'b');push(box,name);
+  const bar=push($('strip'),'','span');bar.style.background=color;bar.style.width=(100*count/study.n)+'%';
+ }
+ const delta=wins-lost;
+ $('summary').replaceChildren();
+ push($('summary'),(delta>0?'+':'')+fmt(delta)+' correct overall','strong');
+ push($('summary'),fmt(study.changes[ref][stage])+' choices changed. '+fmt(study.changes[ref][stage]-wins-lost)+' switched between wrong choices.','div');
+ if(reading)push($('summary'),'Mean log loss '+study.nll[stage].toFixed(5)+'. Lower is better.','div');
+ $('reference').textContent=reading?'Earlier means the Dory research host with prior shared edits. The later links reduce the added pathways on text. The first edit and both repairs used the same 30,237 scored positions.':'Earlier means the 206 sensory reference. The board test uses the original 113-wide layout. The wider link restored all first-edit decisions and margins. Losses relative to 206 remain.';
+}
+function follow(){
+ const d=selected();
+ pressed('filters',filter);
+ const match=i=>((pick(i,0)?2:0)+(pick(i,1)?1:0))===[2,1,3,0][filter];
+ const n=sum(d,match);
+ const action=filter===0||filter===3?'answered correctly':'kept correct';
+ for(const [id,j]of [['path',2],['rest',3]]){
+  const k=sum(d,i=>match(i)&&pick(i,j));
+  const div=$(id);div.replaceChildren();
+  push(div,names[j],'div','kicker');
+  push(div,fmt(k)+' of '+fmt(n)+' '+action,'b');
+  const bar=push(div,'','div','bar');bar.setAttribute('aria-hidden','true');push(bar,'','div').style.width=(100*k/n)+'%';
+  push(div,pct(k,n)+' correct · '+fmt(n-k)+' missed','small');
+ }
+}
+function reset(){
+ const d=selected();
+ $('series').replaceChildren();
+ names.forEach((name,i)=>{
+  const b=selectButton('series','',i,j=>{stage=j;compare()});
+  push(b,'0'+(i+1),'span');push(b,name,'strong');push(b,fmt(d.hits[i]),'b');push(b,pct(d.hits[i],d.n)+' correct','i');
+ });
+ $('patterns').replaceChildren();
+ d.paths.forEach((n,bits)=>{
+  if(n===0)return;
+  const r=push($('patterns'),'','tr');
+  names.forEach((_,j)=>push(r,pick(bits,j)?'Pass':'Miss','td',pick(bits,j)?'good':'loss'));
+  push(r,fmt(n),'td');
+ });
+ compare();follow();
+}
+['Lost on first edit','Gained on first edit','Kept on first edit','Missed by both'].forEach((s,i)=>selectButton('filters',s,i,j=>{filter=j;follow()}));
+function trace(j){
+ const t=record.boundaries.trials[j];
+ pressed('visits',j);
+ $('effect').replaceChildren();
+ push($('effect'),'Layer '+t.location[0]+' · visit '+t.location[1]+' · '+(t.reciprocal?'Both choices flipped':t.forward?'Only the error transferred':t.reverse?'Only the rescue transferred':'Neither choice flipped'),'strong');
+ const signed=v=>(v>=0?'+':'')+v.toFixed(4);
+ push($('effect'),'Edited state into earlier model gave '+signed(t.original)+'. Earlier state into edited model gave '+signed(t.updated)+'.');
+ push($('effect'),'Positive values favor the wrong answer “Yes” over “No”. These are score differences.','small');
+}
+record.boundaries.trials.forEach((t,j)=>{
+ const label=t.location.join(' · ');
+ const b=selectButton('visits',label,j,trace);
+ b.className=t.reciprocal?'two':t.forward||t.reverse?'one':'';
+ b.setAttribute('aria-label','Layer '+t.location[0]+', visit '+t.location[1]+', '+(t.reciprocal?'both':b.className?'one':'neither'));
+ push(b,t.reciprocal?'↔':t.forward?'→':t.reverse?'←':'—','b');
+});
+$('panel').addEventListener('change',reset);reset();trace(record.boundaries.trials.findIndex(t=>t.reciprocal));
+</script></body></html>

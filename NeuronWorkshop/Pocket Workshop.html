@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Pocket Workshop · Neuron Workshop 208</title>
+<style>/* Pocket Workshop. No external fonts or graphics. */
+:root{--ink:#143338;--dim:#506b6b;--line:#d7e3df;--ground:#f2f6f4;--teal:#006956;--dark:#103033;--mint:#a9efdb;--rose:#a22e43;--gold:#8b5700;--mono:"Cascadia Code",Consolas,monospace;font:15px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--ground)}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}button,input,select,textarea{font:inherit;color:inherit;max-width:100%;touch-action:manipulation}
+button{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:9px 15px;border-radius:9px;background:white;border:1px solid #c6d8d3;font-weight:620;cursor:pointer;min-height:40px;text-align:center;font-size:.93rem;transition:background .12s}
+button:hover,.item:hover{background:#eaf6f2}button:disabled{opacity:.45;cursor:default}
+button.primary{background:var(--teal);border-color:var(--teal);color:white}button.primary:hover{background:#004c41}
+button.ghost{border-color:transparent;background:transparent;color:var(--teal)}button.ghost:hover{background:#e7f4ee}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #487ef4;outline-offset:2px}
+button svg{width:17px;height:17px;flex-shrink:0}button.wide{width:100%}
+a{color:var(--teal)}:where(p,h1,h2,h3,code,b,span,small,div){overflow-wrap:anywhere}
+input,select,textarea{width:100%;min-width:0;font-size:1rem;display:block;background:white;border:1px solid #bfcfcb;border-radius:8px;padding:9px 11px;margin-top:6px;min-height:42px}
+textarea{resize:vertical;font:13px/1.5 var(--mono);tab-size:2}input[type=file]{font-size:.88rem;padding:6px}input[type=checkbox]{min-height:auto;width:18px;height:18px;margin:2px 0 0;flex-shrink:0;accent-color:var(--teal)}
+label{font-size:.9rem;font-weight:620;display:block}label.check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:500}
+code,.mono{font:13px/1.45 var(--mono);white-space:pre-wrap}small,.muted{font-size:.875rem;color:var(--dim)}
+h1{font-size:clamp(1.55rem,2.6vw,2.15rem);line-height:1.22;letter-spacing:-.037em;font-weight:660}
+h2{font-size:1.11rem;letter-spacing:-.018em;font-weight:660}h3{font-size:.97rem;letter-spacing:-.01em;font-weight:650}
+h1+p,h2+p,h3+p,p+p,.hint{margin-top:6px}.hint{font-size:.85rem;color:var(--dim)}
+header{background:var(--dark);color:#fff}.cap,main{max-width:1400px;margin:auto;padding:0 clamp(16px,3.6vw,54px)}
+.cap,.row,.actions,.brand,.pair,#toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cap,.pair{justify-content:space-between}.cap{padding-block:16px;min-height:80px}.brand{font-size:1.17rem;font-weight:660;letter-spacing:-.03em;line-height:1.2;flex-wrap:nowrap}.brand>svg{width:40px;height:40px}.brand small{display:block;font-size:12px;font-weight:430;letter-spacing:0;color:#c2ddda;margin-top:4px}
+#toolbar button{background:#1c4245;color:#fff;border-color:#376262}#toolbar button:hover{background:#2d5657}
+#toolbar button.primary{background:var(--mint);color:#103d37;border-color:var(--mint)}
+.offline{display:flex;gap:8px;align-items:center;font-size:.87rem;color:#c4eeea;margin-right:10px}.offline:before{content:"";border-radius:50%;width:7px;height:7px;background:#8ee0bf}
+main{padding-block:28px 48px;outline:none}
+.stack{display:grid;gap:16px;align-content:start;min-width:0}.stack.tight{gap:10px}.grid{display:grid;gap:18px;align-items:start}
+.grid>*{min-width:0}.work{grid-template-columns:minmax(236px,.75fr) minmax(0,2fr)}.split{grid-template-columns:1fr 1fr}.aside{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.inline{display:grid;grid-template-columns:minmax(105px,.72fr) minmax(0,1fr);gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;min-width:0;overflow:hidden;box-shadow:0 3px 9px #102d3203}
+.pad{padding:19px 21px}.head{padding:15px 20px;border-bottom:1px solid #e6edeb;min-height:56px;display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.chip,.tag{display:inline-flex;align-items:center;padding:4px 10px;border-radius:30px;font-size:.8rem;background:#edf3f2;color:#375c5d;font-weight:600;line-height:1.5}
+.positive{background:#e1f6ee;color:#00624e}.negative{background:#fcebed;color:var(--rose)}.caution{background:#fff3dc;color:var(--gold)}.tag{background:#e6eeff;color:#2f518b}
+.lead{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.95fr);gap:38px;align-items:center;padding:clamp(24px,4.5vw,66px);background:#fff;border:1px solid var(--line);border-radius:21px;overflow:hidden}
+.lead h1{font-size:clamp(2rem,3.5vw,3.38rem);letter-spacing:-.05em;line-height:1.08;margin:15px 0 18px;max-width:560px}.lead p{max-width:480px;font-size:1.06rem;color:#456465}.lead .actions{margin-top:24px}.lead .actions button{min-height:46px}
+.eyebrow{font-size:.78rem;font-weight:700;color:var(--teal);letter-spacing:.11em;text-transform:uppercase}
+.illustration{background:#103537;border-radius:18px;padding:20px 22px;color:white;box-shadow:0 18px 33px #113a3521}
+.illustration svg{width:100%;display:block;margin-block:12px}.illustration code{color:#b4f2de}.illustration .pair{font-size:.83rem;color:#c3dfda}.illustration .chip{color:#c1f7de;background:#214e46}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.cards .card{padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}.cards .card svg{width:23px;height:23px;color:var(--teal);margin-bottom:8px}.cards p{color:var(--dim);font-size:.94rem}.cards button{align-self:flex-start}
+.model{gap:14px;margin-bottom:22px}.model h1{max-width:min(100%,810px)}.model p{color:var(--dim);margin-top:5px}
+.list{overflow:auto;max-height:286px;padding:7px}.list:empty{display:none}.item{border:1px solid transparent;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:center;width:100%;padding:10px 11px;justify-content:start;text-align:left;font-size:.92rem}
+.item span{overflow-wrap:anywhere}.item small{display:block;font-size:.81rem;margin-top:3px;font-weight:400}.item.active{background:#e6f7f0;border-color:#bfe9da;color:#075b4c}.item strong{font-size:.86rem;text-align:center}
+.search{padding:10px 14px 4px}.search input{margin:0;font-size:.91rem}.trace .item{grid-template-columns:31px 1fr}.trace strong{display:grid;place-items:center;background:#ecf2f1;font:13px var(--mono);width:29px;height:29px;border-radius:9px}.trace .active strong{color:white;background:var(--teal)}
+.tabs{display:flex;gap:6px;padding:5px;border-radius:12px;background:#e4edeb}.tabs button{background:none;border:0;flex:1;color:var(--dim);min-width:0}.tabs button.active{background:white;box-shadow:0 2px 5px #193f3812;color:var(--teal)}
+.matrix{display:grid;gap:4px;max-width:100%;overflow-x:auto;padding:3px 2px 6px;font:12px var(--mono);align-items:stretch}.matrix>span{display:grid;place-items:center;min-width:23px;color:var(--dim)}
+.cell{min-width:54px;min-height:49px;border:2px solid #fff;position:relative;border-radius:8px;padding:8px 3px;font:12px var(--mono)}.cell:hover{filter:brightness(.95)}
+.cell.marked:after{content:"";position:absolute;width:6px;height:6px;background:var(--teal);border:1px solid white;right:2px;top:2px;border-radius:50%}.cell.focus{border-color:#102f32}
+.legend{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;color:var(--dim)}.legend i{width:86px;background:linear-gradient(90deg,#f3b6a7,#f2f5f3,#64cfb8);height:8px;border-radius:3px}
+.value{border:1px solid #dce8e4;border-radius:10px;background:#f7faf9;padding:12px}.value code,.value b{display:block;font-size:1.07rem;margin-top:4px;font-variant-numeric:tabular-nums}
+.diff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.diff .value:last-child{background:#e7f7f1}
+.hairline{border-top:1px solid var(--line);padding-top:14px}.notice{border-radius:10px;padding:13px 15px;font-size:.9rem}.empty{padding:36px 24px;text-align:center;color:var(--dim);font-size:.94rem}
+.scroll{overflow:auto;max-height:355px}table{width:100%;font-size:.9rem;border-collapse:collapse;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:10px 16px;border-bottom:1px solid #e8efed}th{position:sticky;top:0;font-size:.82rem;color:var(--dim);background:#f9fbfa;z-index:1;font-weight:620}tr:last-child td{border-bottom:0}
+dialog{border:1px solid var(--line);padding:0;border-radius:18px;background:white;color:var(--ink);box-shadow:0 16px 50px #0f2d3033;max-width:min(94vw,590px);width:100%;max-height:90vh}
+dialog::backdrop{background:#09262882}dialog .actions{justify-content:flex-end}.head button.ghost{padding:4px;min-height:28px}
+#message,#busy{position:fixed;z-index:99;right:18px;bottom:20px;max-width:min(460px,92vw);background:#153739;color:white;padding:15px 18px;border-radius:13px;box-shadow:0 4px 18px #12303330}
+#message.error{background:#903146}#busy progress{display:block;margin-top:8px;max-width:100%;accent-color:#83ebd1}
+[hidden]{display:none!important}#issue{color:var(--rose);font-size:.9rem}.links{padding:16px 0;color:var(--dim);font-size:.87rem}
+@media(max-width:1000px){.work{grid-template-columns:224px minmax(0,1fr)}.split,.aside{grid-template-columns:1fr}.lead{gap:22px;padding:30px}.pad{padding:16px}.head{padding:13px 16px}.cap,main{padding-inline:20px}.offline{display:none}}
+@media(max-width:760px){.work,.lead,.cards{grid-template-columns:minmax(0,1fr)}.lead{padding:23px}.lead .actions button{flex:1}.cap{gap:14px}.cap,main{padding-inline:13px}.cap{padding-block:12px}.brand{font-size:1rem}.brand>svg{width:35px;height:35px}#toolbar{gap:5px}#toolbar button{font-size:13px;padding:8px 11px}.list{max-height:158px}.model h1{font-size:1.4rem}.model .actions{width:100%}.model .actions button{flex:1}.work{gap:14px}.stack{gap:13px}.tabs button{padding:8px 4px}.tabs svg{display:none}.illustration{padding:15px}.cards .card{padding:18px}main{padding-top:18px}.diff{grid-template-columns:1fr}.diff .value{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}.diff .value code,.diff .value b{margin-top:0}.cell{min-width:49px}.actions button{font-size:.89rem}.work #sidebar{display:none}.work.pick #sidebar{display:grid}.mobile-picker{display:inline-flex}.model p{font-size:.84rem}.scroll{max-height:306px}}
+@media(min-width:761px){.mobile-picker{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header><div class="cap"><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52" fill="none">
+<rect width="52" height="52" rx="14" fill="#97ead5"/>
+<g stroke="#123e3b" stroke-width="2.7" stroke-linecap="round">
+<path d="M12 34V18L26 11L40 18V34L26 41L12 34M12 18L40 34M26 11V41M40 18L12 34"/>
+</g><g fill="#123e3b"><circle cx="12" cy="18" r="4"/><circle cx="40" cy="34" r="4"/><circle cx="26" cy="11" r="4"/><circle cx="12" cy="34" r="4"/><circle cx="40" cy="18" r="4"/><circle cx="26" cy="41" r="4"/></g><circle cx="26" cy="26" r="5" fill="#fbfff8" stroke="#123e3b" stroke-width="2.5"/></svg>
+<div>Pocket Workshop<small>Neuron Workshop · 208</small></div></div>
+<div id="toolbar"></div></div></header>
+<main id="main" tabindex="-1"><noscript>Enable JavaScript in a modern browser to use this offline editor.</noscript></main>
+<aside id="message" role="alert" hidden></aside>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div id="busy" role="status" hidden><strong>Opening file…</strong><progress></progress></div>
+<script>/* Neuron Workshop 208. Small, local file engine for browsers and Node.
+   Pure JavaScript. Source blobs stay read-only. New files are assembled from
+   slices and exact stored bytes. No requests, script loading or eval. */
+(function (root) {
+"use strict";
+const chunk = 4 * 1024 * 1024;
+const encoder = new TextEncoder(), decoder = new TextDecoder("utf-8", {fatal:true});
+const hex = a => Array.from(a, n => n.toString(16).padStart(2,"0")).join("");
+const own = (a,k) => Object.prototype.hasOwnProperty.call(a,k);
+const object = a => a && typeof a === "object" && !Array.isArray(a);
+function requireOK(ok, message) { if (!ok) throw new Error(message); }
+function uint(n, label="position", max=Number.MAX_SAFE_INTEGER) {
+  requireOK(Number.isSafeInteger(n) && n>=0 && n<=max, "Invalid "+label); return n;
+}
+function number(x) {requireOK(Number.isFinite(x),"Use finite numbers");return x;}
+function checkedKeys(value, required, optional=[]) {
+  requireOK(object(value) && required.every(k=>own(value,k)) &&
+    Object.keys(value).every(k=>required.includes(k)||optional.includes(k)), "Expected "+[...required,...optional].join(", ")+" with no extra fields");
+}
+function checkName(value) {
+  requireOK(typeof value==="string" && value.length && value.length<=2048 &&
+     !/[\u0000-\u001f\u007f]/.test(value), "Invalid name or label");return value;
+}
+function digestOK(value) {
+  requireOK(typeof value==="string" && /^[0-9a-f]{64}$/i.test(value),"A 64-digit SHA-256 pin is required");
+  return value.toLowerCase();
+}
+function parse(text) {
+  // Reject duplicate keys, including aliases spelled with JSON escape sequences.
+  requireOK(typeof text==="string" && text.length<=64*1024*1024,"Invalid or oversized JSON");
+  let pos=0,count=0;
+  const skip=()=>{while(/[\x20\x0a\x0d\x09]/.test(text.charAt(pos)))pos++;};
+  const string=()=>{
+    const start=pos;
+    requireOK(text[pos++]==='"',"Expected a string");
+    while(pos<text.length){
+      const c=text[pos++];
+      if(c==='"')return JSON.parse(text.slice(start,pos));
+      if(c==='\\')pos++;
+    }
+    throw Error("Unclosed JSON string");
+  };
+  function read(depth){
+    requireOK(depth<=56 && ++count<=4000000,"JSON too large or deeply nested");
+    skip();
+    if(text[pos]==='"')return string();
+    if(text[pos]==="["||text[pos]==="{"){
+      const list=text[pos++]==="[", end=list?"]":"}", v=list?[]:Object.create(null);
+      skip();
+      if(text[pos]!==end)for(;;){
+        if(list)v.push(read(depth+1));
+        else{
+          const k=string();
+          requireOK(!own(v,k),"Duplicate key "+k.slice(0,64)); skip();
+          requireOK(text[pos++]===":","Missing colon in JSON");
+          v[k]=read(depth+1);
+        }
+        skip();
+        if(text[pos]!==",")break;
+        pos++;skip();
+      }
+      requireOK(text[pos++]===end,"Invalid JSON field or delimiter");
+      return v;
+    }
+    const start=pos;
+    while(pos<text.length && /[0-9eE+.\-falstrun]/.test(text[pos]))pos++;
+    const v=JSON.parse(text.slice(start,pos));
+    return typeof v==='number'?number(v):v;
+  }
+  const result=read(0);skip();requireOK(pos===text.length,"Additional JSON content");
+  return result;
+}
+function canon(v,binary=false){
+  if(binary&&typeof v==="number"){
+    const bytes=new Uint8Array(8);
+    dataview(bytes).setFloat64(0,number(v)===0?0:v);
+    return "N"+hex(bytes);
+  }
+  if(Array.isArray(v))return "["+v.map(x=>canon(x,binary)).join(",")+"]";
+  if(object(v))return "{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+canon(v[k],binary)).join(",")+"}";
+  return JSON.stringify(v);
+}
+async function read(file,start,length) {
+  uint(file.size,"file size");uint(start,"offset");
+  uint(length,"read length");uint(start+length,"file range",file.size);
+  const b = new Uint8Array(await file.slice(start,start+length).arrayBuffer());
+  requireOK(b.length===length,"The source file changed or was truncated");return b;
+}
+const dataview=a=>new DataView(a.buffer,a.byteOffset,a.byteLength);
+const rotate=(x,n)=>(x>>>n)|(x<<(32-n));
+const K=new Uint32Array([
+  0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+]);
+class SHA256 {
+  constructor() {
+    this.h=new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+    this.tail=new Uint8Array(64);this.size=0;this.w=new Uint32Array(64);
+  }
+  block(data,pos){
+    const w=this.w,H=this.h;
+    for(let i=0;i<16;i++,pos+=4)w[i]=data[pos]<<24|data[pos+1]<<16|data[pos+2]<<8|data[pos+3];
+    for(let i=16;i<64;i++){
+      const x=w[i-15],y=w[i-2];
+      w[i]=w[i-16]+(rotate(x,7)^rotate(x,18)^(x>>>3))+w[i-7]+(rotate(y,17)^rotate(y,19)^(y>>>10));
+    }
+    let a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(let i=0;i<64;i++){
+      const u=(h+(rotate(e,6)^rotate(e,11)^rotate(e,25))+((e&f)^(~e&g))+K[i]+w[i])|0;
+      const v=((rotate(a,2)^rotate(a,13)^rotate(a,22))+((a&b)^(a&c)^(b&c)))|0;
+      h=g;g=f;f=e;e=(d+u)|0;d=c;c=b;b=a;a=(u+v)|0;
+    }
+    H[0]+=a;H[1]+=b;H[2]+=c;H[3]+=d;H[4]+=e;H[5]+=f;H[6]+=g;H[7]+=h;
+  }
+  update(data){
+    const rem=this.size%64;
+    this.size=uint(this.size+data.length,"hash length");
+    let p=0;
+    if(rem){
+      p=Math.min(data.length,64-rem);
+      this.tail.set(data.subarray(0,p),rem);
+      if(p+rem<64)return this;
+      this.block(this.tail,0);
+    }
+    for(;p+64<=data.length;p+=64)this.block(data,p);
+    if(p<data.length)this.tail.set(data.subarray(p));
+    return this;
+  }
+  finish(){
+    const len=this.size%64,pad=new Uint8Array(len<56?64:128);
+    pad.set(this.tail.subarray(0,len));pad[len]=128;
+    dataview(pad).setBigUint64(pad.length-8,BigInt(this.size)*8n);
+    for(let p=0;p<pad.length;p+=64)this.block(pad,p);
+    const out=new Uint8Array(32),v=dataview(out);
+    this.h.forEach((x,i)=>v.setUint32(i*4,x));return out;
+  }
+}
+const hashBytes=a=>new SHA256().update(a).finish();
+const hashJSON=v=>hex(hashBytes(encoder.encode(canon(v,true))));
+async function hash(blob,progress,label="Checking file"){
+  const sha=new SHA256();
+  for(let i=0;i<blob.size;i+=chunk){
+    const n=Math.min(chunk,blob.size-i);
+    sha.update(await read(blob,i,n));
+    if(progress)await progress(label,i+n,blob.size);
+  }
+  return hex(sha.finish());
+}
+const kindBytes={F64:8,F32:4,F16:2,BF16:2,BOOL:1,U8:1,I8:1,U16:2,I16:2,U32:4,I32:4,I64:8,U64:8,F8_E4M3:1,F8_E5M2:1,F8_E8M0:1};
+const editable=type=>["F16","BF16","F32","F64"].includes(type);
+function shapeSize(shape) {
+  requireOK(Array.isArray(shape)&&shape.length<=32,"Invalid rank");
+  return shape.reduce((n,d)=>uint(n*uint(d,"dimension"),"shape"),1);
+}
+function slot(name,dtype,shape,start,end) {
+  checkName(name);uint(start,"tensor start");uint(end,"tensor end");
+  requireOK(typeof dtype==="string"&&own(kindBytes,dtype),"Unsupported data type");
+  const count=shapeSize(shape),width=kindBytes[dtype];
+  requireOK(uint(width*count,"tensor size")===end-start,"Wrong byte count for "+name);
+  return Object.freeze({name,dtype,shape:Object.freeze([...shape]),width,count,start,end,editable:editable(dtype)&&count>0});
+}
+function mapSlots(slots,file,first=null){
+  requireOK(slots.length>0 && slots.length<=500000,"No tensors or too many entries");
+  let offset=first??0;
+  const table=new Map();
+  for(const item of slots.sort((a,b)=>a.start-b.start||a.end-b.end)){
+    requireOK(item.start>=offset&&item.end<=file.size&&(first==null||item.start===offset),
+        "Out-of-range, overlapping or incomplete tensor data");
+    requireOK(!table.has(item.name),"Duplicate tensor");
+    table.set(item.name,item);offset=item.end;
+  }
+  if(first!=null)requireOK(offset===file.size,"Trailing tensor data");
+  return table;
+}
+async function inspect(file,map=null){
+  uint(file.size,"file size");
+  if(map){
+    checkedKeys(map,["format","tensors"]);
+    requireOK(map.format==="workshop.binary.v1"&&object(map.tensors),"Use a Workshop v1 map for one file");
+    const names=new Set();
+    const slots=Object.entries(map.tensors).map(([k,v])=>{
+      checkedKeys(v,["file","offset","dtype","shape"]);
+      checkName(v.file);names.add(v.file);
+      requireOK(!v.file.includes("/")&&!v.file.includes("\\")&&!v.file.includes(":")&&v.file!=="."&&v.file!=="..","Use a plain file name");
+      const width=own(kindBytes,v.dtype)?kindBytes[v.dtype]:0;
+      return slot(k,v.dtype,v.shape,v.offset,v.offset+width*shapeSize(v.shape));
+    });
+    requireOK(names.size===1&&(!file.name||names.has(file.name)),"The map must name the selected file only");
+    return {format:"Raw map",slots:mapSlots(slots,file)};
+  }
+  const prefix=await read(file,0,Math.min(file.size,12)),v=dataview(prefix);
+  if(hex(prefix.slice(0,6))==="934e554d5059"){
+    requireOK([1,2].includes(prefix[6])&&prefix[7]===0&&prefix.length===12,"Use NPY 1.0 or 2.0");
+    const pos=prefix[6]===1?10:12,n=pos===10?v.getUint16(8,true):v.getUint32(8,true);
+    uint(n,"array header",65536);
+    const hdr=decoder.decode(await read(file,pos,n));
+    // Allow only the numeric scalar dictionary produced by NumPy. Never run Python code.
+    const match=/^\{\s*'descr'\s*:\s*'([<=|>])([fiu])([1248])'\s*,\s*'fortran_order'\s*:\s*False\s*,\s*'shape'\s*:\s*\(\s*((?:[0-9]+\s*,\s*)*[0-9]*\s*)\)\s*,?\s*\}\s*$/.exec(hdr);
+    requireOK(match&&match[1]==="<","Use C-order little-endian NumPy arrays");
+    const shape=match[4].split(",").filter(s=>s.trim()).map(Number);
+    const dtype=match[2].toUpperCase()+String(Number(match[3])*8);
+    return {format:"NPY",slots:mapSlots([slot("array",dtype,shape,pos+n,file.size)],file,pos+n)};
+  }
+  requireOK(prefix.length>=9 && prefix[8]===123,"Choose SafeTensors, little-endian NPY or supply a raw file map");
+  const size=uint(Number(v.getBigUint64(0,true)),"header length",64*1024*1024);
+  const info=parse(decoder.decode(await read(file,8,size)));
+  requireOK(object(info),"Invalid SafeTensors header");
+  const slots=[];
+  for(const [k,s] of Object.entries(info)){
+    if(k==="__metadata__"){
+      requireOK(s===null||object(s)&&Object.values(s).every(x=>typeof x==="string"),"Invalid SafeTensors metadata");
+      continue;
+    }
+    checkedKeys(s,["data_offsets","shape","dtype"]);
+    const p=s.data_offsets;
+    requireOK(Array.isArray(p)&&p.length===2,"Expected two offsets");
+    const item=slot(k,s.dtype,s.shape,8+size+uint(p[0]),8+size+uint(p[1]));
+    const head=k.slice(0,k.lastIndexOf(".")+1);
+    const table=/(^|\.)(weight_scale_inv|weight\.(nested_)?(quant_map|absmax))$/.test(k);
+    const group=/(^|\.)(scales|biases)$/.test(k)&&(own(info,head+"qweight")||info[head+"weight"]?.dtype==="U32");
+    slots.push(table||group?Object.freeze({...item,editable:false}):item);
+  }
+  return {format:"SafeTensors",slots:mapSlots(slots,file,8+size)};
+}
+function pos(t,index){
+  requireOK(Array.isArray(index)&&t.shape.length===index.length,"Select one coordinate per dimension");
+  return t.start+t.width*index.reduce((at,v,i)=>at*t.shape[i]+uint(v,"index on axis "+i,t.shape[i]-1),0);
+}
+function decode(dtype,a,i=0){
+  const v=dataview(a);
+  if(dtype==="F32")return v.getFloat32(i,true);
+  if(dtype==="F64")return v.getFloat64(i,true);
+  requireOK(editable(dtype),"This tensor is read-only");
+  const bits=v.getUint16(i,true),mant=dtype==="F16"?10:7,bias=dtype==="F16"?15:127;
+  const sign=(bits&32768)?-1:1,e=(bits&32767)>>mant,m=bits&((1<<mant)-1);
+  if(e===bias*2+1)return m?NaN:sign*Infinity;
+  return sign*((e?1:0)+m/(1<<mant))*Math.pow(2,(e||1)-bias);
+}
+function encode(dtype,value){
+  requireOK(editable(dtype),"Only floating-point tensors can be edited");
+  const bytes=new Uint8Array(kindBytes[dtype]),v=dataview(bytes);
+  number(value);
+  if(dtype==="BF16")value=number(Math.fround(value));
+  if(dtype==="F64")v.setFloat64(0,value,true);
+  else if(dtype==="F32")v.setFloat32(0,value,true);
+  else{
+    const mant=dtype==="F16"?10:7,bias=dtype==="F16"?15:127;
+    const val=Math.abs(value),sign=(value<0||Object.is(value,-0))?0x8000:0;
+    let p=val?Math.floor(Math.log2(val)):1-bias;
+    if(val&&Math.pow(2,p)>val)p--;
+    p=Math.max(p,1-bias);
+    requireOK(p<=bias,"Value overflows "+dtype);
+    const x=val/Math.pow(2,p-mant),f=Math.floor(x);
+    const r=f+Number(x-f>0.5||(x-f===0.5&&(f&1)));
+    const bits=((p+bias-1)<<mant)+r;
+    requireOK(bits<((bias*2+1)<<mant),"Value overflows "+dtype);
+    v.setUint16(0,sign|bits,true);
+  }
+  requireOK(Number.isFinite(decode(dtype,bytes)),"Value overflows "+dtype);
+  return bytes;
+}
+function unhex(value) {
+  requireOK(typeof value==="string"&&/^(?:[0-9a-fA-F]{2})+$/.test(value),"Invalid byte sequence");
+  return Uint8Array.from(value.match(/../g),v=>parseInt(v,16));
+}
+const targetFor=(table,name)=>{
+  const t=table.get(name);
+  requireOK(t&&t.editable,"Choose an editable tensor");
+  return t;
+};
+function at64(v,i){return uint(Number(v.getBigUint64(i)),"delta offset");}
+const magic=[78,87,88,70,69,82,1,0];
+function combine(file,spans){
+  const parts=[];let start=0;
+  for(const span of spans){
+    const where=span.offset;
+    requireOK(where>=start&&where+span.data.length<=file.size,"Invalid edit extent");
+    if(where>start)parts.push(file.slice(start,where));
+    parts.push(span.data);start=where+span.data.length;
+  }
+  if(start<file.size)parts.push(file.slice(start));
+  return new Blob(parts,{type:"application/octet-stream"});
+}
+function makeDelta(size,oldHash,newHash,spans){
+  const hdr=new Uint8Array(128),v=dataview(hdr);hdr.set(magic);
+  v.setBigUint64(8,BigInt(size));v.setBigUint64(16,BigInt(size));
+  hdr.set(unhex(oldHash),24);hdr.set(unhex(newHash),56);
+  const parts=[hdr],sum=new SHA256().update(hdr);
+  for(const s of spans){
+    const head=new Uint8Array(12),view=dataview(head);
+    view.setBigUint64(0,BigInt(s.offset));view.setUint32(8,s.data.length);
+    const mask=Uint8Array.from(s.data,(b,i)=>b^s.before[i]);
+    parts.push(head,mask);sum.update(head).update(mask);
+  }
+  parts.push(sum.finish());
+  return new Blob(parts,{type:"application/octet-stream"});
+}
+async function transfer(file,patch,pin,{reverse=false,progress}={}){
+  pin=digestOK(pin);
+  requireOK(typeof reverse==="boolean","Choose a direction");
+  requireOK(patch.size>=160&&patch.size<=64*1024*1024,"Use Workshop CLI for patches over 64 MiB");
+  const data=await read(patch,0,patch.size),v=dataview(data),end=data.length-32;
+  requireOK(pin===hex(hashBytes(data)),"Patch pin does not match");
+  requireOK(hex(hashBytes(data.subarray(0,end)))===hex(data.subarray(end)),"Damaged patch");
+  requireOK(magic.every((c,i)=>data[i]===c)&&v.getBigUint64(120)===0n,"Invalid delta header");
+  const from=at64(v,reverse?16:8),to=at64(v,reverse?8:16),max=Math.max(from,to);
+  const a=reverse?56:24,b=reverse?24:56;
+  const sourceHash=hex(data.subarray(a,a+32)),targetHash=hex(data.subarray(b,b+32));
+  requireOK(file.size===from,"Wrong original size or direction");
+  requireOK(sourceHash===await hash(file,progress,"Checking original"),"Wrong original model or direction");
+  let pos=0,i=128,count=0;
+  const parts=[];
+  while(i<end){
+    requireOK(i+12<=end,"Incomplete patch range");
+    const start=at64(v,i),size=v.getUint32(i+8);i+=12;
+    requireOK(++count<=100000&&size>0&&size<=1048576&&start>=pos&&start+size<=max&&i+size<=end,
+              "Bad patch extent or too many ranges for the browser");
+    if(start>pos){
+      requireOK(start<=Math.min(from,to),"Missing length-changing bytes");
+      parts.push(file.slice(pos,start));
+    }
+    const block=data.slice(i,i+size);i+=size;
+    const n=Math.max(0,Math.min(from-start,size)),keep=Math.max(0,Math.min(to-start,size));
+    if(n){
+      const old=await read(file,start,n);
+      for(let j=0;j<n;j++)block[j]^=old[j];
+    }
+    requireOK(!block.subarray(keep).some(Boolean),"Invalid length-changing padding");
+    if(keep)parts.push(block.subarray(0,keep));
+    pos=start+size;
+  }
+  requireOK(pos===max||from===to,"Missing patch tail");
+  if(pos<to)parts.push(file.slice(pos,to));
+  const output=new Blob(parts);
+  requireOK(output.size===to&&targetHash===await hash(output,progress,"Checking result"),"Result hash mismatch");
+  return {file:output,sha256:targetHash,source:sourceHash,revision:hex(data.slice(88,120)),count};
+}
+function adjusted(value,op,n){
+  number(value);number(n);
+  requireOK(["set","add","scale"].includes(op),"Use set, add or scale");
+  return number(op==="set"?n:op==="add"?value+n:value*n);
+}
+const MAX_EDITS=8192;
+class Notebook {
+  static async open(source,{map=null,progress}={}){
+    const schema=map?parse(canon(map)):null;
+    const model=await inspect(source,schema);
+    const pin=await hash(source,progress,"Identifying original");
+    return new Notebook(source,model,pin,schema);
+  }
+  constructor(file,model,pin,map){
+    this.file=file;this.format=model.format;this.tensors=model.slots;this.map=map;this.sha256=pin;
+    this.nodes=[];this.head=0;this.edits=new Map();
+  }
+  lineage(id=this.head){
+    uint(id,"checkpoint",this.nodes.length);
+    const nodes=[];
+    while(id){
+      const row=this.nodes[id-1];
+      requireOK(row&&row.parent<id,"Invalid parent");
+      nodes.push(row);id=row.parent;
+    }
+    return nodes.reverse();
+  }
+  checkout(id){
+    const state=new Map();
+    for(const row of this.lineage(id)){
+      for(const edit of row.edits){
+        if(edit.original===edit.after)state.delete(edit.offset);
+        else state.set(edit.offset,edit);
+      }
+    }
+    this.head=id;this.edits=state;
+  }
+  async inspect(target,index) {
+    const t=targetFor(this.tensors,target),offset=pos(t,index);
+    const original=await read(this.file,offset,t.width);
+    const stored=this.edits.get(offset)?.after ?? hex(original);
+    return {dtype:t.dtype,offset,original:hex(original),before:stored,
+            base:decode(t.dtype,original),current:decode(t.dtype,unhex(stored))};
+  }
+  async preview(target,index,op,value){
+    const t=targetFor(this.tensors,target);
+    const sample=await this.inspect(target,index);
+    const requested=adjusted(sample.current,op,value),bytes=encode(t.dtype,requested);
+    return {...sample,requested,after:hex(bytes),stored:decode(t.dtype,bytes),changed:hex(bytes)!==sample.before};
+  }
+  async stage(label,ops,policy=null) {
+    checkName(label);
+    requireOK(Array.isArray(ops)&&ops.length>0&&ops.length+this.nodes.reduce((s,n)=>s+n.edits.length,0)<=MAX_EDITS,
+              "Choose at least one edit and keep this notebook within "+MAX_EDITS+" coordinates");
+    const seen=new Set(),edits=[],parent=this.head;
+    for(const op of ops){
+      checkedKeys(op,["target","index","op","value"]);
+      const {target,index,op:kind,value}=op;
+      const a=await this.preview(target,index,kind,value);
+      requireOK(a.changed,"This edit rounds to the stored value");
+      requireOK(!seen.has(a.offset),"Repeated coordinate in the same step");
+      requireOK(!Object.is(value,-0)&&!Object.is(a.stored,-0),"Signed zero is ambiguous in portable JSON");
+      seen.add(a.offset);
+      edits.push(Object.freeze({target,index:Object.freeze([...index]),op:kind,value,offset:a.offset,
+               original:a.original,before:a.before,after:a.after}));
+    }
+    requireOK(parent===this.head,"The active checkpoint changed during staging");
+    const row={label,parent,edits:Object.freeze(edits),id:this.nodes.length+1};
+    if(policy!==null){
+      checkedKeys(policy,["origin","exclude","validation","limits"]);
+      digestOK(policy.origin);
+      for(const key of ["exclude","validation"]){
+        const a=policy[key];
+        requireOK(Array.isArray(a)&&a.length<=500000&&a.every(k=>digestOK(k)===k)&&new Set(a).size===a.length,"Invalid input reservations");
+      }
+      const reserved=new Set(policy.exclude);
+      requireOK(!policy.validation.some(x=>reserved.has(x)),"A case cannot be both training and validation in the same step");
+      checkedKeys(policy.limits,[],["collateral","erased","max_abs","max_rounding","rms","relative_norm","changed"]);
+      requireOK(Object.values(policy.limits).every(x=>number(x)>=0),"Invalid policy limits");
+      row.policy=parse(canon(policy));
+    }
+    this.nodes.push(Object.freeze(row));
+    this.checkout(row.id);
+    return row.id;
+  }
+  save(){
+    const payload={type:"workshop.pocket.v1",source:this.sha256,bytes:this.file.size,
+                   map:this.map,nodes:[...this.nodes],head:this.head};
+    return {...payload,digest:hashJSON(payload)};
+  }
+  static async resume(file,notebook,progress){
+    checkedKeys(notebook,["type","source","bytes","map","nodes","head","digest"]);
+    const {digest,...payload}=notebook;
+    requireOK(payload.type==="workshop.pocket.v1"&&file.size===payload.bytes&&hashJSON(payload)===digestOK(digest),
+              "Wrong file size or notebook checksum");
+    const book=await Notebook.open(file,{map:payload.map,progress});
+    requireOK(book.sha256===payload.source,"Select the original model used for this notebook");
+    requireOK(Array.isArray(payload.nodes)&&payload.nodes.length<=MAX_EDITS,"Invalid history length");
+    for(const row of payload.nodes){
+      requireOK(object(row)&&Array.isArray(row.edits)&&row.edits.length<=MAX_EDITS,"Invalid checkpoint");
+      book.checkout(row.parent);
+      const id=await book.stage(row.label,row.edits.map(({target,index,op,value})=>({target,index,op,value})),row.policy??null);
+      requireOK(canon(row)===canon(book.nodes[id-1]),"The saved checkpoint does not reproduce its original bytes");
+      if(progress&&id%100===0)await progress("Replaying checkpoints",id,payload.nodes.length);
+    }
+    book.checkout(payload.head);return book;
+  }
+  changed(){
+    return [...this.edits.values()].sort((a,b)=>a.offset-b.offset);
+  }
+  recipe(){
+    const items=this.changed();
+    requireOK(items.length,"Choose a checkpoint that changes stored weights");
+    const reserved={exclude:new Set(),validation:new Set()};
+    for(const row of this.lineage())if(row.policy){
+      for(const k of Object.keys(reserved))for(const pin of row.policy[k])reserved[k].add(pin);
+    }
+    for(const pin of reserved.exclude)reserved.validation.delete(pin);
+    const data={};
+    for(const k of Object.keys(reserved))if(reserved[k].size)data[k]=[...reserved[k]].sort();
+    return {...data,label:"Pocket checkpoint "+this.head,binding:{type:"workshop.pocket.base.v1",source:this.sha256,bytes:this.file.size,map:this.map},edits:items.map(e=>{
+      const dtype=this.tensors.get(e.target).dtype;
+      return {op:"set",target:e.target,slice:[...e.index],value:decode(dtype,unhex(e.after))};
+    })};
+  }
+  async bake(progress){
+    const revision=this.head,changed=this.changed();
+    requireOK(changed.length,"Choose a checkpoint that changes stored weights");
+    const spans=changed.map(c=>({offset:c.offset,data:unhex(c.after),before:unhex(c.original)}));
+    requireOK(this.sha256===await hash(this.file,progress,"Rechecking original"),"Source changed, reopen the original file");
+    const output=combine(this.file,spans);
+    const h=await hash(output,progress,"Checking baked model");
+    requireOK(h!==this.sha256,"No stored change");
+    const delta=makeDelta(this.file.size,this.sha256,h,spans);
+    const pin=await hash(delta);
+    const verified=await transfer(output,delta,pin,{reverse:true,progress});
+    requireOK(verified.sha256===this.sha256&&this.head===revision,"Rollback or checkpoint changed");
+    return {file:output,sha256:h,delta,pin,source:this.sha256,revision};
+  }
+}
+function fingerprint(t,w){
+  const span=dataview(w);
+  const values=new Float64Array(t.count);
+  for(let i=0;i<t.count;i++){
+    const b=i*t.width;
+    values[i]=number(t.dtype==="F32"?span.getFloat32(b,true):t.dtype==="F64"?span.getFloat64(b,true):decode(t.dtype,w,b));
+  }
+  return values;
+}
+function scoreNetwork(layers,input,patched){
+  let active=input;
+  for(const l of layers){
+    const next=new Float64Array(l.outputs);
+    const w=patched?l.weight.edited:l.weight.base;
+    const b=l.bias?(patched?l.bias.edited:l.bias.base):null;
+    for(let j=0;j<l.outputs;j++){
+      let v=0;
+      for(let i=0;i<active.length;i++)v+=active[i]*w[l.transpose?i*l.outputs+j:j*active.length+i];
+      if(b)v+=b[j];
+      number(v);
+      if(l.activation==="relu")v=Math.max(0,v);
+      else if(l.activation==="tanh")v=Math.tanh(v);
+      else if(l.activation==="silu")v/=1+Math.exp(Math.max(-700,Math.min(700,-v)));
+      next[j]=number(v);
+    }
+    active=next;
+  }
+  let best=0;
+  for(let j=1;j<active.length;j++)if(active[j]>active[best])best=j;
+  return best;
+}
+async function trial(book,runner,panel,progress){
+  checkedKeys(runner,["type","layers"],["task","trace"]);
+  requireOK(runner.type==="dense"&&(runner.task??"class")==="class"&&Array.isArray(runner.layers)&&runner.layers.length&&runner.layers.length<=64,
+            "Use a dense classification runner with one to 64 layers");
+  checkedKeys(panel,["cases"],["version","split","name","repeats","batches"]);
+  requireOK((panel.version??1)===1&&Array.isArray(panel.cases)&&panel.cases.length&&panel.cases.length<=10000,
+            "Supply 1 to 10,000 classification cases");
+  const layers=[],weights=new Map(),revision=book.head,changes=book.changed();
+  let values=0,previous=null,total=0;
+  async function get(name) {
+    if(weights.has(name))return weights.get(name);
+    const t=targetFor(book.tensors,name);
+    values+=t.count;
+    requireOK(values<=4000000,"Local preview limit is four million parameters");
+    const raw=await read(book.file,t.start,t.end-t.start);
+    const base=fingerprint(t,raw);
+    for(const edit of changes)if(edit.target===name){
+      const old=raw.subarray(edit.offset-t.start,edit.offset-t.start+t.width);
+      requireOK(hex(old)===edit.original,"Weight bytes changed since staging");
+      raw.set(unhex(edit.after),edit.offset-t.start);
+    }
+    const value={shape:t.shape,base,edited:fingerprint(t,raw)};
+    weights.set(name,value);
+    return value;
+  }
+  for(const layer of runner.layers){
+    checkedKeys(layer,["weight"],["activation","bias","transpose"]);
+    const weight=await get(layer.weight),bias=own(layer,"bias")?await get(layer.bias):null;
+    const transpose=layer.transpose??false,activation=layer.activation??"linear";
+    requireOK(typeof transpose==="boolean" && weight.shape.length===2 &&
+              ["linear","relu","tanh","silu"].includes(activation),"Choose linear, relu, tanh or silu and a matrix");
+    const [inputs,outputs]=transpose?weight.shape:[weight.shape[1],weight.shape[0]];
+    requireOK((!bias||(bias.shape.length===1&&bias.shape[0]===outputs)) &&
+              (!previous||inputs===previous),"Incompatible dense layers");
+    previous=outputs;total+=inputs*outputs;
+    layers.push({weight,bias,inputs,outputs,activation,transpose});
+  }
+  requireOK(total*panel.cases.length<=80000000,"Use the full Workshop for a panel this large");
+  const seen=new Set();
+  const result={type:"workshop.pocket.preview.v1",revision,model:book.sha256,notebook:book.save().digest,
+    cases:[],baseline:0,candidate:0,gains:0,losses:0,rewrites:0,count:panel.cases.length,
+    split:panel.split||"unspecified",runs:1,
+    note:"One JavaScript forward pass per branch. Repeats and batch scheduling are for the full Workshop. This preview cannot authorize an evidence-backed bake."};
+  for(const row of panel.cases){
+    checkedKeys(row,["id","input","accept"],["group"]);
+    checkName(row.id);
+    requireOK(!seen.has(row.id),"Duplicate case ID");seen.add(row.id);
+    requireOK(Array.isArray(row.input)&&row.input.length===layers[0].inputs&&row.input.every(Number.isFinite),
+              "Case "+row.id+" needs a vector of length "+layers[0].inputs);
+    requireOK(Array.isArray(row.accept)&&row.accept.length&&row.accept.every(x=>Number.isInteger(x)&&x>=0&&x<previous),
+              "Expected acceptable class indices for "+row.id);
+    const old=scoreNetwork(layers,row.input,false),fresh=scoreNetwork(layers,row.input,true);
+    const a=row.accept.includes(old),b=row.accept.includes(fresh);
+    const status=!a&&b?"gain":a&&!b?"loss":a&&b&&old!==fresh?"rewrite":b?"retained":"miss";
+    result.baseline+=a?1:0;result.candidate+=b?1:0;result.gains+=status==="gain"?1:0;
+    result.losses+=status==="loss"?1:0;result.rewrites+=status==="rewrite"?1:0;
+    result.cases.push({id:row.id,old,fresh,status});
+    if(progress&&result.cases.length%80===0)await progress("Previewing answers",result.cases.length,panel.cases.length);
+  }
+  requireOK(book.head===revision,"Active checkpoint changed during the preview");return result;
+}
+const api={inspect,Notebook,trial,transfer,hash,hex,parse,encode,decode,read,hashBytes,hashJSON};
+if(typeof module!=="undefined"&&module.exports)module.exports=api;
+else Object.defineProperty(root,"NeuronPocket",{value:Object.freeze(api)});
+})(globalThis);
+</script>
+<script type="application/json" id="sample">{"origin":"CPU first-run. Linear readout fit to 24 synthetic examples. Separate direction fit to 4096. Diagnostic panel of 96.","name":"workshop-example.safetensors","data":"SAAAAAAAAAB7ImNsYXNzaWZpZXIiOnsiZHR5cGUiOiJGMzIiLCJzaGFwZSI6WzIsNV0sImRhdGFfb2Zmc2V0cyI6WzAsNDBdfX0gICAgICAnGGi+s1cUPqxzD77uhuS9R6GiuycYaD6zVxS+rHMPPu6G5D1HoaI7","runner":{"layers":[{"weight":"classifier"}],"trace":true,"type":"dense"},"panel":{"batches":[1,8,32],"cases":[{"accept":[0],"group":"class-0","id":"case-000","input":[-0.801729256631403,-0.08146366637909362,-1.6346927841773387,-0.3179849612352444,1.0230462349605383]},{"accept":[1],"group":"class-1","id":"case-001","input":[-0.35481593798949235,-2.106039467521743,1.6599523771238913,0.0981704435485467,1.400459265213863]},{"accept":[0],"group":"class-0","id":"case-002","input":[-1.4527149117884173,0.2792230302311541,-0.8831524476758823,-0.19193995195930635,-0.3724830256940252]},{"accept":[0],"group":"class-0","id":"case-003","input":[-0.8955915094438129,0.700350298671202,-0.3201620648325164,-0.3750307437377661,2.0582923720979474]},{"accept":[0],"group":"class-0","id":"case-004","input":[0.503898333297872,0.7786796704087614,-0.8822543275633723,-1.151807533162195,-1.5589276950314332]},{"accept":[0],"group":"class-0","id":"case-005","input":[-0.8249458778004544,0.5296216742767295,1.165330311393633,-0.11074840720425716,-0.3099615219186989]},{"accept":[0],"group":"class-0","id":"case-006","input":[-0.4017488295557851,1.3309008212188658,0.21495266901054297,0.3258829666738229,0.06886707793863918]},{"accept":[1],"group":"class-1","id":"case-007","input":[0.45509358397394667,-1.3051602879866733,1.1423538960458097,-0.9466588622701714,-0.4340255941184159]},{"accept":[1],"group":"class-1","id":"case-008","input":[-0.10163977155424561,-0.19336607389445132,0.7690187620297628,0.06629559236070606,-0.26102586210860784]},{"accept":[0],"group":"class-0","id":"case-009","input":[-0.8197763269614918,-0.10085039612973933,0.6621562593715787,-1.404171005511987,-0.3301929401443611]},{"accept":[0],"group":"class-0","id":"case-010","input":[0.4953858809489134,1.3058933843354548,-1.030501328349746,1.123616364125943,0.3753743755313678]},{"accept":[0],"group":"class-0","id":"case-011","input":[-1.248851232922762,-0.5872965209770107,-2.86248345535379,0.5938453902682835,-0.24377031893743123]},{"accept":[0],"group":"class-0","id":"case-012","input":[-0.21485284041777003,-0.29762310446614626,-1.3816211064518444,-0.9910515491459958,-0.26125021255792846]},{"accept":[0],"group":"class-0","id":"case-013","input":[-1.783247476056871,-0.31886790223433686,-0.2364594217644628,-0.32295521925801135,0.5018258770017208]},{"accept":[1],"group":"class-1","id":"case-014","input":[-1.0306267063112076,-1.0593378201958301,-0.016185609768927696,0.29844303533991845,-0.8436745651047631]},{"accept":[0],"group":"class-0","id":"case-015","input":[-0.7934954313277434,-1.2232895624453057,-0.5332275948622734,-0.9329026858722624,-0.6359863188457536]},{"accept":[1],"group":"class-1","id":"case-016","input":[-0.7608638213093675,-1.1326789636305645,1.206211052495544,-0.8327197584509164,0.9368380993638143]},{"accept":[1],"group":"class-1","id":"case-017","input":[1.0448964562911904,-1.2071565824686061,-0.5234143511364201,0.25398471631501385,1.4455412780454826]},{"accept":[0],"group":"class-0","id":"case-018","input":[-0.04486063170474096,0.5402100706568163,-0.7219407857421412,0.38599290368312583,-0.0643587439003766]},{"accept":[1],"group":"class-1","id":"case-019","input":[0.28989657032186344,-1.471023177601564,0.8608958554994095,0.4737843999484835,-1.470599166108582]},{"accept":[1],"group":"class-1","id":"case-020","input":[1.7061073616238962,-0.1272052712891562,-1.524523785751069,-0.27617416157861613,-1.089183137833759]},{"accept":[1],"group":"class-1","id":"case-021","input":[1.747972736986159,-0.005834890568540797,1.4185513064493054,0.27101616079839874,-1.3426604187858975]},{"accept":[1],"group":"class-1","id":"case-022","input":[-0.8490830206119123,-0.7854924050465896,0.017518846721124935,1.588581913667226,-1.219620156350225]},{"accept":[0],"group":"class-0","id":"case-023","input":[-2.377545569657482,-1.9909072050774306,-0.02260268623716379,0.24526891669713033,-0.2650275645217026]},{"accept":[0],"group":"class-0","id":"case-024","input":[-0.16297561685972156,0.7547277514049914,-0.16177126114539211,-0.7089391576064523,0.264493169945979]},{"accept":[1],"group":"class-1","id":"case-025","input":[0.8801973959152023,0.027630914562251415,1.1557939713635754,0.9370485485065241,-0.08231098764817331]},{"accept":[1],"group":"class-1","id":"case-026","input":[1.2170387459739338,-0.9773125856730217,-0.10366077000867291,2.436093834418513,-1.2243889629059583]},{"accept":[1],"group":"class-1","id":"case-027","input":[0.24468311241049376,1.0829571351355929,1.7461141061330707,0.8696793637892118,1.3872495435492673]},{"accept":[1],"group":"class-1","id":"case-028","input":[0.995961745786919,1.0767072014397818,0.5390577966537144,-0.7738719297185761,0.6207424453563383]},{"accept":[0],"group":"class-0","id":"case-029","input":[-0.4906725036316536,0.6551489364087183,1.0491511155327968,-0.5256784343963617,0.27410606325199177]},{"accept":[0],"group":"class-0","id":"case-030","input":[-1.0315084302625424,-0.45783920793216026,-0.5527837224681874,-1.074605235748933,-1.105251127302543]},{"accept":[1],"group":"class-1","id":"case-031","input":[0.4438590075232082,-0.9190526174027153,-0.8476102218425647,-0.4719876538631574,-1.6219528766577584]},{"accept":[0],"group":"class-0","id":"case-032","input":[-0.30507950088528824,-0.5845070065242908,-1.2550672153749758,0.040952748409333245,-1.3763315201898005]},{"accept":[1],"group":"class-1","id":"case-033","input":[1.2813444315410685,0.3929480079744304,-0.9459018085132564,0.4439467977264299,0.537106706723058]},{"accept":[0],"group":"class-0","id":"case-034","input":[0.8062701282543802,1.302931135658665,-1.6251398192361777,1.3365952206541372,0.3951895088731366]},{"accept":[0],"group":"class-0","id":"case-035","input":[-1.1626148163828307,0.7614255236486845,0.5142065992970862,-1.1577115877172073,-1.144133952926008]},{"accept":[1],"group":"class-1","id":"case-036","input":[1.2500494275833298,0.21232450480239157,1.3356206163442146,-0.4115748679107414,0.5963146549021853]},{"accept":[0],"group":"class-0","id":"case-037","input":[0.26813842725362635,-0.7108693045302045,-1.2409585993143313,-0.062482158796181415,0.5683004149288814]},{"accept":[0],"group":"class-0","id":"case-038","input":[-1.0780650519756054,-0.32952243989288205,-0.012583798914476741,-0.6380073416324665,1.2368311098752907]},{"accept":[0],"group":"class-0","id":"case-039","input":[-2.378111167224409,-0.15153065679572392,-0.8835328748970284,-0.8280940976896483,-0.43677160342731336]},{"accept":[1],"group":"class-1","id":"case-040","input":[0.6740606641249839,-0.7945250981970134,-0.10555891349322534,1.5183593347611017,-2.272697902024642]},{"accept":[0],"group":"class-0","id":"case-041","input":[-2.0204362451443365,0.1141160996000445,0.8264293737264164,-1.5753816542221766,0.38284146982435824]},{"accept":[0],"group":"class-0","id":"case-042","input":[-0.7311208000835425,-0.9499537176216808,0.009135957601757642,-1.0817612015333689,0.6594136735465813]},{"accept":[0],"group":"class-0","id":"case-043","input":[-0.6604411499174399,-0.1729424722957573,-0.6144884577588681,-0.6305154439414034,-0.0898216012411988]},{"accept":[1],"group":"class-1","id":"case-044","input":[1.1189831365891365,0.12779283955707826,0.3435236163567753,-0.2776626601858615,-0.11792816942137409]},{"accept":[1],"group":"class-1","id":"case-045","input":[0.5880150466262686,-0.619873076946679,-0.6204445545942526,0.6073838497023557,-1.0588382003387329]},{"accept":[1],"group":"class-1","id":"case-046","input":[1.0059766475192906,-1.5449947224427631,-0.29169671119168006,0.3336282456413616,-1.4267272235750637]},{"accept":[0],"group":"class-0","id":"case-047","input":[0.5085124763744482,0.9210796997968838,-1.4953821764312822,-0.10459063623951198,-0.32519182472862534]},{"accept":[1],"group":"class-1","id":"case-048","input":[0.41989410521645865,0.050912519691350626,-0.11472136426700294,2.774847806986386,-1.415888910354206]},{"accept":[0],"group":"class-0","id":"case-049","input":[-0.0049007013949243835,0.24977077664544994,-1.413855019714618,0.3593866143706551,0.9188600514688038]},{"accept":[1],"group":"class-1","id":"case-050","input":[0.6737997112307728,-0.42361068838461213,-0.17968361303519764,-0.39662757508013574,0.08012262677794021]},{"accept":[0],"group":"class-0","id":"case-051","input":[0.3891089299773833,0.6717874109055784,-1.8207558736624674,0.7791382238146058,0.26958568786490844]},{"accept":[0],"group":"class-0","id":"case-052","input":[-0.40242463471422524,-0.3052107051610687,-1.2388507901509267,-1.7803983047236385,0.7373858605378527]},{"accept":[0],"group":"class-0","id":"case-053","input":[0.5329265408859152,0.9184138528319882,-0.7250950150152223,1.1673005706416435,0.9619902337705782]},{"accept":[1],"group":"class-1","id":"case-054","input":[-0.8182459287030532,-2.1038342945920374,0.05155463660532236,0.613357981197614,0.6062641759080851]},{"accept":[1],"group":"class-1","id":"case-055","input":[0.8846936866558525,-0.24391550055608124,-0.5925215104846547,2.3827213649974053,0.08748952287790464]},{"accept":[0],"group":"class-0","id":"case-056","input":[0.12011036222229957,0.47647903788339474,0.11327124928592039,-0.3506506571637469,0.211187965588521]},{"accept":[1],"group":"class-1","id":"case-057","input":[-0.16284008137142852,-0.356527264140905,0.6530030803334042,-0.3577037828934106,-0.9872472904080786]},{"accept":[1],"group":"class-1","id":"case-058","input":[0.46110501218258226,0.758026930479377,1.0461404741448743,-0.0484627615520598,-0.20753086018575098]},{"accept":[0],"group":"class-0","id":"case-059","input":[0.21751733194182188,0.4675799707228976,-1.5327249766562092,-1.9610009336372833,-0.31638896359528473]},{"accept":[0],"group":"class-0","id":"case-060","input":[-1.9401884489063352,-1.0199926376495054,-0.46122330712304654,1.2179506755292004,-1.3535235366439133]},{"accept":[0],"group":"class-0","id":"case-061","input":[-0.3806118268641604,0.23539551613817894,-0.7588513364116427,1.8023662511849319,-0.17588832049457834]},{"accept":[1],"group":"class-1","id":"case-062","input":[0.44176655270829085,-1.119973056533713,1.211082070156948,0.044631189527473275,-0.11968804861497027]},{"accept":[0],"group":"class-0","id":"case-063","input":[-1.815749138893831,-1.0180775931795976,1.0749201644030029,0.14556894121593228,0.05782767188765444]},{"accept":[0],"group":"class-0","id":"case-064","input":[-0.5112392842004102,1.2134224103220448,0.49379561968922425,1.8561873278469365,-0.25912204325381666]},{"accept":[1],"group":"class-1","id":"case-065","input":[1.4208127442767902,0.24002993296431707,0.15731531609119567,-0.2031005480742211,0.9490786713000526]},{"accept":[0],"group":"class-0","id":"case-066","input":[-1.4410294352805872,1.0341770162546735,1.1858058610940256,1.2558751647754105,-0.6890413213371102]},{"accept":[0],"group":"class-0","id":"case-067","input":[-0.201444379724323,0.0241905346120549,-0.7818420286778804,-0.48716327455468816,0.4354137956549786]},{"accept":[1],"group":"class-1","id":"case-068","input":[0.16644378255778935,-0.6187715644530822,-0.27570054038843894,2.843825123408124,-0.5115409119311514]},{"accept":[1],"group":"class-1","id":"case-069","input":[-1.5481702635345154,-1.1530208948254408,0.8899471638385809,0.7624238596948282,0.15356094279210455]},{"accept":[0],"group":"class-0","id":"case-070","input":[-1.7922049773266162,0.06833220679758863,-1.3574499092135652,-0.04566269806914416,-2.502638170151201]},{"accept":[0],"group":"class-0","id":"case-071","input":[-0.1528155774042211,1.2718776134247596,0.6363810522953619,0.8411093388475113,-0.16696737234060832]},{"accept":[1],"group":"class-1","id":"case-072","input":[1.0437992288874027,0.3526775384266573,-0.45762577121669695,-1.0535743394390191,-1.3691570564845603]},{"accept":[0],"group":"class-0","id":"case-073","input":[-0.4343705570093217,-0.2046750675262174,0.9736097840021705,-1.2469098516795603,0.6686732168803264]},{"accept":[1],"group":"class-1","id":"case-074","input":[0.7588560145028925,-0.08163895576252539,1.7209871988292618,0.9175951900989184,1.499245200246092]},{"accept":[0],"group":"class-0","id":"case-075","input":[-0.2900474992080057,0.7605592884377524,-1.0110183914399051,-1.758396258781976,-0.8007008070973464]},{"accept":[0],"group":"class-0","id":"case-076","input":[-0.05442253438654221,0.32099196093183047,-0.3195461149371489,0.6092517772787106,1.8923079039585595]},{"accept":[0],"group":"class-0","id":"case-077","input":[-0.431678455368439,-0.028944272285051753,-0.4762162054329419,0.8569689473352714,-1.108000092259356]},{"accept":[0],"group":"class-0","id":"case-078","input":[-1.2608187683597432,0.1784814460703393,-0.8355852934848962,1.0181699922577134,-0.5777919346301569]},{"accept":[0],"group":"class-0","id":"case-079","input":[-0.938233929881112,0.24952645468782594,0.16785335307893073,-0.030656066836198405,1.0054994118039875]},{"accept":[0],"group":"class-0","id":"case-080","input":[-1.023162111776167,1.4103985613457002,0.16971298080722255,0.6091488539377916,0.6393476873498559]},{"accept":[0],"group":"class-0","id":"case-081","input":[-0.8728773895784671,1.2285440372883216,-1.3723741522795048,0.629655713237327,0.7674150370062774]},{"accept":[1],"group":"class-1","id":"case-082","input":[0.5615867083108051,-1.6032954837547333,0.8386748914312036,0.7193517316011591,2.5004966102734274]},{"accept":[0],"group":"class-0","id":"case-083","input":[-0.34597352350303123,-0.022998764709799495,0.03697006846691232,-0.5258814474480034,-0.3189524673977004]},{"accept":[1],"group":"class-1","id":"case-084","input":[1.0824379303536529,0.13312018489066532,0.13424570542519224,0.6906501236185055,0.16976003796476508]},{"accept":[0],"group":"class-0","id":"case-085","input":[-0.33223114407885984,0.01681067315516358,0.6059861248055834,-0.3142865765071572,1.0709947687615757]},{"accept":[0],"group":"class-0","id":"case-086","input":[-0.686170064181444,0.026586199600600602,-1.7225810610895378,0.14193714102628535,0.24741105470338778]},{"accept":[1],"group":"class-1","id":"case-087","input":[1.3263590239382503,-0.48360785097126285,-0.4070161076859045,1.0197985985261366,1.5727063354260893]},{"accept":[0],"group":"class-0","id":"case-088","input":[-0.258520291189703,0.05594376050358347,-1.0617151558860545,-0.30889276439613667,-0.8620410099948513]},{"accept":[0],"group":"class-0","id":"case-089","input":[-1.346510576224542,0.2646119895137627,2.2351624727266755,-0.7833654945278796,1.0806883526183897]},{"accept":[0],"group":"class-0","id":"case-090","input":[-0.27625929967297286,0.5554015728888247,-1.5398800437555817,-0.7956780058030546,1.2558553262155865]},{"accept":[1],"group":"class-1","id":"case-091","input":[0.12123343466212042,-0.9028252032745776,-0.39878491176892883,0.496564456297024,0.41006850272790757]},{"accept":[1],"group":"class-1","id":"case-092","input":[-0.8645627200461525,-0.44086019430158774,2.3813674566327405,-2.0402099772991367,0.7823750481266472]},{"accept":[1],"group":"class-1","id":"case-093","input":[-0.12853947116666115,-0.3706461705324246,0.4729079119303205,-1.0483862311090113,-0.701044178336475]},{"accept":[0],"group":"class-0","id":"case-094","input":[-0.41635212118037285,-1.211483986837581,-0.7245441570154751,-2.463872687239637,0.07153565309578279]},{"accept":[1],"group":"class-1","id":"case-095","input":[0.9929001249291931,1.1621440068012798,0.0069597187218337865,1.0647551849377268,-0.9528464466489274]}],"repeats":2,"split":"test","version":1},"target":[-0.26725640892982483,0.21057960391044617,-0.17166201770305634,-0.10553058236837387,0.04732341691851616,0.26725640892982483,-0.21057960391044617,0.17166201770305634,0.10553058236837387,-0.04732341691851616]}</script>
+<script>/* Local controls for Pocket Workshop. All user-supplied text is escaped. */
+(()=>{
+"use strict";
+const K=globalThis.NeuronPocket,$=id=>document.getElementById(id);
+const sample=JSON.parse($("sample").textContent), main=$("main"), dialog=$("dialog");
+const html=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const svg={
+ open:"M3 18V5h7l3 3h8v3M3 18l3-7h16l-3 8H3z",file:"M14 3H5v18h14V8zM14 3v6h5M9 15h6M9 12h2",
+ save:"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",swap:"M3 7h17l-4-4m4 14H3l4 4",
+ edit:"M17 3l4 4-13 13-5 1 1-5zM14 6l4 4",test:"M4 5h16v14H4zM8 12l3 3 6-6",
+ history:"M3 11a9 9 0 1 1 3 8M3 5v6h6m3-4v5l3 2",close:"M6 6l12 12M18 6 6 18",
+ play:"M7 4v16l13-8z",plus:"M12 5v14M5 12h14",grid:"M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z",
+};
+const icon=n=>n?`<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${svg[n]}"/></svg>`:"";
+const btn=(id,label,ic="",style="",arg="",dis=false)=>`<button type="button" class="${style}" data-do="${id}" data-val="${html(arg)}" ${dis?"disabled":""}>${icon(ic)}${html(label)}</button>`;
+const chip=(text,style="")=>`<span class="chip ${style}">${html(text)}</span>`;
+const card=(name,body,aside="",pad=true)=>`<section class="card"><div class="head"><h2>${html(name)}</h2>${aside}</div>${pad?`<div class="pad stack">${body}</div>`:body}</section>`;
+const input=(id,name,ext=".json")=>`<label>${html(name)}<input type="file" id="${id}" ${ext?'accept="'+ext+'"':""}></label>`;
+const brief=x=>x.slice(0,10)+"…"+x.slice(-6);
+const number=(n,p=8)=>Number.isFinite(n)?String(Number(n.toPrecision(p))):"Nonfinite";
+const size=n=>n>=1024**3?(n/(1024**3)).toFixed(2)+" GiB":n>=1048576?(n/1048576).toFixed(1)+" MiB":n>=1024?(n/1024).toFixed(1)+" KiB":n+" bytes";
+const width=s=>s.shape.length?s.shape.join(" × "):"Scalar";
+const dim=t=>`<span class="muted">${html(t)}</span>`;
+const opt=(id,value,label,current)=>`<option value="${html(value)}" ${current===value?"selected":""}>${html(label)}</option>`;
+const tag=(title,value)=>`<div class="value"><small>${html(title)}</small><code>${html(value)}</code></div>`;
+let book=null, tensor=null,tensors=[],coordinate=[],tab="edit",picker=false,report=null,results=null,runner=null,panel=null;
+let operation="add",amount="0.01",label="",indexFilter="",baselineFile=null,packageData=null;
+let busy=false,dirty=false,noticeTimer,renderId=0,matrixId=0;
+const step=()=>book.head?"Checkpoint "+book.head:"Original";
+const selected=()=>book.head?book.nodes[book.head-1].label:"Unedited weights";
+const named=(suffix)=>book.file.name.replace(/\.[^.]+$/,"")+"-step"+book.head+suffix;
+const newName=()=>book.file.name.replace(/(\.[^.]+)?$/,(_,ext)=>"-step"+book.head+(ext||""));
+function tell(message,error=false){
+  if(error&&dialog.open&&$("issue")){$("issue").textContent=message;return;}
+  const box=$("message");box.hidden=false;box.textContent=message;box.className=error?"error":"";
+  clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>box.hidden=true,error?9000:3600);
+}
+dialog.addEventListener("cancel",e=>{if(busy)e.preventDefault();});
+function dismiss(){if(dialog.open)dialog.close();dialog.innerHTML="";}
+function modal(title,body,actions=""){
+  dismiss();
+  dialog.innerHTML=`<div class="head"><h2 id="dialog-title">${html(title)}</h2><button data-do="close" class="ghost" aria-label="Close dialog">${icon("close")}</button></div><div class="pad stack">${body}<div id="issue" role="alert"></div>${actions?`<div class="actions">${actions}</div>`:""}</div>`;
+  dialog.showModal();
+}
+function check(ok,why){if(!ok)throw Error(why);}
+async function task(title,fn,keep=false){
+  if(busy)return;
+  busy=true;$("message").hidden=true;
+  const b=$("busy");b.hidden=false;
+  main.inert=$("toolbar").inert=true;
+  if(dialog.open&&!keep)dismiss();
+  const progress=async (label,now,total)=>{
+    b.querySelector("strong").textContent=label;
+    const p=b.querySelector("progress");
+    if(total){p.max=total;p.value=now;}else p.removeAttribute("value");
+    if(total>4*1024*1024||total<100000)await new Promise(resolve=>setTimeout(resolve,0));
+  };
+  try{await progress(title,0,0);await fn(progress);}
+  catch(e){tell(e.message||String(e),true);}
+  finally{main.inert=$("toolbar").inert=false;b.hidden=true;busy=false;}
+}
+function download(file,name){
+  const link=document.createElement("a"),url=URL.createObjectURL(file);
+  link.href=url;link.download=name.replace(/[\\/:*?"<>|\u0000-\u001f]/g,"_");
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),90000);
+}
+const jsonSave=(obj,name)=>download(new Blob([JSON.stringify(obj,null,2)+"\n"],{type:"application/json"}),name);
+const pickFile=(id,why)=>{const f=$(id)?.files?.[0];check(f,why||"Select a file first");return f;};
+async function jsonFile(file){
+  check(file.size<=64*1024*1024,"Use a JSON file under 64 MiB");return K.parse(new TextDecoder("utf-8",{fatal:true}).decode(await file.arrayBuffer()));
+}
+function picture(){
+  const lines=[],circles=[];
+  const columns=[3,5,4,2].map((n,i)=>Array.from({length:n},(_,j)=>[28+i*102,j*41+106-20.5*(n-1)]));
+  columns.forEach((c,i)=>c.forEach(([x,y],j)=>{
+    if(i>0)for(const [a,b] of columns[i-1]){
+      const highlight=(i===2&&j===2&&b===65)||(i===1&&j===1&&b===106)||(i===3&&j===0&&b===126.5);
+      lines.push(`<path d="M${a} ${b} L${x} ${y}" stroke="${highlight?"#b8ffdd":"#467a76"}" stroke-width="${highlight?"3":"1.1"}"/>`);
+    }
+    const pick=i===2&&j===2;
+    circles.push(`${pick?`<circle cx="${x}" cy="${y}" r="16" fill="none" stroke="#a1eacc"/>`:""}<circle cx="${x}" cy="${y}" r="8" fill="${pick?"#ffce8a":i===1&&j===1||i===3&&j===0||i===0&&j===1?"#abf2d9":"#1f4e4e"}" stroke="#99d5c8" stroke-width="1.7"/>`);
+  }));
+  return `<div class="illustration" aria-label="Illustration of a changed connection in a neural network"><div class="pair"><span>One connection</span><span class="chip">Illustration</span></div><svg viewBox="0 0 362 212" role="img">${lines.join("")}${circles.join("")}</svg><div class="pair"><code>Original</code><span>→</span><code>Checkpoint</code><span>→</span><code>Export</code></div></div>`;
+}
+function start(){
+  $("toolbar").innerHTML=`<span class="offline">Runs in this tab</span>${btn("about","Guide","file")}`;
+  main.innerHTML=`<div class="stack"><section class="lead"><div><div class="eyebrow">Local weight editor</div>
+    <h1>Edit a model in your browser.</h1>
+    <p>Inspect a weight, save a branch and bake a new copy when you’re ready. Your files stay on this device.</p>
+    <div class="actions">${btn("open","Open model","open","primary") }${btn("example","Try the example","play")}</div>
+    <div class="hint">SafeTensors, NPY and mapped binary files</div></div>${picture()}</section>
+    <section class="cards">${[
+     ["history","Resume a branch","Open your original file and a saved notebook. Trace a result back to its first changed coordinate.","resume","Resume edits"],
+     ["swap","Apply or undo a patch","Use a verified .nwd file from Workshop to change or restore a single file in any format.","transfer","Use a patch"],
+     ["grid","Check actual answers","Test a small dense classifier and see which answers improved, regressed or stayed correct.","example-test","Compare an example"]
+    ].map(([ic,title,text,action,name])=>`<section class="card"><div>${icon(ic)}<h2>${title}</h2><p>${text}</p></div>${btn(action,name)}</section>`).join("")}</section>
+    <div class="pair links"><span>Keep the original model and save your notebook before closing this tab.</span><span>One HTML file · No server required</span></div></div>`;
+}
+function askOpen(resume){
+  modal(resume?"Resume a notebook":"Open a model",`${dirty?'<div class="notice caution">Opening another model will close your current notebook. Download it first to keep your work.</div>':""}
+  ${input("file","Original model file","")}${input("companion",resume?"Saved notebook (.pocket.json)":"Optional single-file binary map (.wsp.json)")}
+  <p class="muted">${resume?"Select the exact original file, even if you already exported a different branch.":"Use a single SafeTensors file, little-endian C-order NumPy array, or raw binary file with a matching v1 map. Only floating-point tensors are editable."}</p>`,
+  btn("load",resume?"Resume":"Open model","open","primary",resume?"resume":"open"));
+}
+async function loadExample(test){
+ const file=new File([Uint8Array.from(atob(sample.data),c=>c.charCodeAt(0))],sample.name);
+ const next=await K.Notebook.open(file);
+ const specs=sample.target.map((value,i)=>({target:"classifier",index:[Math.floor(i/5),i%5],op:"set",value}));
+ await next.stage("Reverse the decision",specs.map(o=>({...o,op:"scale",value:-1})));
+ next.checkout(0);await next.stage("Fit on more examples",specs);
+ await setBook(next,test);
+}
+async function setBook(next,test){
+  book=next;tensors=[...book.tensors.values()];tensor=tensors.find(t=>t.editable)||tensors[0];
+  coordinate=tensor.shape.map(()=>0);report=results=null;
+  picker=false;indexFilter="";label="";operation="add";amount="0.01";
+  const source=Uint8Array.from(atob(sample.data),c=>c.charCodeAt(0));
+  const demo=book.sha256===K.hex(K.hashBytes(source));
+  runner=demo?sample.runner:null;panel=demo?sample.panel:null;dirty=false;
+  tab=test?"test":"edit";
+  if(demo)report=await K.trial(book,runner,panel);
+  await render(true);
+}
+function choose(k){
+  tensor=tensors[k];coordinate=tensor.shape.map(()=>0);picker=false;tab="edit";render();
+}
+function showTensors(){
+  const search=indexFilter.trim().toLowerCase();
+  const rows=[];
+  for(let i=0;i<tensors.length&&rows.length<150;i++){
+    const t=tensors[i];
+    if(search&&!t.name.toLowerCase().includes(search))continue;
+    rows.push(`<button class="item ${t===tensor?"active":""}" data-do="tensor" data-val="${i}"><span>${html(t.name)}<small>${html(width(t))} · ${html(t.dtype)}${t.editable?"":" · Read only"}</small></span>${t===tensor?"●":""}</button>`);
+  }
+  $("tensors").innerHTML=rows.join("")+(rows.length===150?'<div class="hint">Showing the first 150. Refine the filter.</div>':rows.length?"":'<div class="empty">No matching name</div>');
+}
+function sidebar(){
+  function row(id,title,sub){return `<button class="item ${id===book.head?"active":""}" data-do="switch" data-val="${id}"><strong>${id}</strong><span>${html(title)}<small>${html(sub)}</small></span></button>`;}
+  return `<div class="stack" id="sidebar">${card("Tensors",`<div class="search"><input type="search" id="filter" aria-label="Filter tensors" value="${html(indexFilter)}" placeholder="Filter by name"></div><div class="list" id="tensors"></div>`,chip(tensors.length),false)}
+     ${card("Checkpoints",`<div class="list trace">${row(0,"Original","Base file") }${book.nodes.map(r=>row(r.id,r.label,(r.parent?"From "+r.parent:"From original")+" · "+r.edits.length+" edits")).join("")}</div>
+        <div class="pad hairline"><p class="muted">Select any checkpoint. Staging from there creates a new branch.</p></div>`,chip(book.nodes.length),false)}
+     <div class="stack tight">${btn("save","Save notebook","save","wide") }${btn("transfer","Use a patch","swap","ghost wide")}</div></div>`;
+}
+function strip(){
+  if(!report||report.revision!==book.head)return "";
+  return `<div class="row">${chip(report.baseline+" → "+report.candidate+" of "+report.count)}${chip(report.gains+" gained","positive") }${chip(report.losses+" lost",report.losses?"negative":"")}${report.rewrites?chip(report.rewrites+" correct rewrites","tag"):""}</div>`;
+}
+function matrix(){
+ const t=tensor;
+ if(!t.editable)return card(t.name,`<p>This tensor is read-only in Pocket. Select an F16, BF16, F32 or F64 tensor to edit.</p>`,chip(t.dtype));
+ return card(t.name,`<div class="pair"><span class="muted">${html(width(t))} · ${size(t.count*t.width)}</span>
+  <span class="legend">Negative <i></i> Positive</span></div>
+  <div id="matrix" class="matrix" role="group" aria-label="Weight values"></div>
+  <div class="pair"><div class="muted" id="range"></div><span class="muted">● Changed since original</span></div>`,chip(t.dtype,"tag"))+
+ card("Stage a weight edit",`<div class="inline"><label>Coordinate<input id="coords" class="mono" value="${coordinate.join(", ")}" placeholder="Scalar" ${coordinate.length?"":"readonly"}></label>
+    <label>Checkpoint name<input id="label" placeholder="Edit ${book.nodes.length+1}" maxlength="86" value="${html(label)}"></label></div>
+    <div class="inline"><label>Operation<select id="operation">${[["add","Add"],["set","Set to"],["scale","Multiply by"]].map(([k,n])=>opt("",k,n,operation)).join("")}</select></label>
+    <label>Amount<input id="amount" type="text" inputmode="decimal" value="${html(amount)}"></label></div>
+    <div id="preview" aria-live="polite"></div>
+    <div class="pair"><span class="hint">Each checkpoint keeps the exact stored bytes.</span>
+    <div class="actions">${btn("group","Stage a group")}${btn("stage","Stage edit","plus","primary","",true)}</div></div>`,chip("From "+step().toLowerCase()));
+}
+function displayIndex(){
+  const raw=$("coords").value.trim();
+  const index=raw?raw.split(",").map(x=>{check(/^\s*[0-9]+\s*$/.test(x),"Use whole numbers separated by commas");return Number(x);}):[];
+  check(index.length===tensor.shape.length&&index.every((v,i)=>v<tensor.shape[i]),"Coordinate must fit shape "+width(tensor));
+  return index;
+}
+function editData(){
+  const amount=$("amount").value.trim();
+  check(/^[-+]?(?:\d+\.?\d*|\.\d+)(?:[Ee][-+]?\d+)?$/.test(amount)&&Number.isFinite(Number(amount)),"Use a finite amount");
+  return {target:tensor.name,index:displayIndex(),op:$("operation").value,value:Number(amount)};
+}
+let reqId=0;
+async function changed(){
+  const version=++reqId,sink=$("preview");
+  if(!sink)return;
+  const button=document.querySelector('[data-do="stage"]');button.disabled=true;
+  try{
+    const o=editData(),sample=await book.preview(o.target,o.index,o.op,o.value);
+    if(reqId!==version||!sink.isConnected)return;
+    sink.innerHTML=`<div class="diff">${tag("Original",number(sample.base))}${tag("Current",number(sample.current))}${tag("After storage",number(sample.stored))}</div>
+     <p class="hint">${sample.changed?"Byte "+sample.offset+" · "+sample.before+" → "+sample.after+" · Requested "+html(number(sample.requested,11)):"No change survives storage precision. Increase the amount."}</p>`;
+    button.disabled=!sample.changed;
+  }catch(e){if(reqId===version)sink.innerHTML=`<div class="notice caution">${html(e.message)}</div>`;}
+}
+async function drawMap(){
+  const view=$("matrix");if(!view)return;
+  const version=++matrixId;
+  const t=tensor,idx=coordinate.slice(),n=t.shape.length,nr=n>1?t.shape[n-2]:1,nc=n?t.shape[n-1]:1;
+  const height=Math.min(7,nr),cols=Math.min(innerWidth<580?5:10,nc);
+  const first=Math.max(0,Math.min(nr-height,(idx[n-2]||0)-Math.floor(height/2)));
+  const left=Math.max(0,Math.min(nc-cols,(idx[n-1]||0)-Math.floor(cols/2)));
+  let start=t.start;
+  for(let i=0;i<n-2;i++)start+=idx[i]*t.shape.slice(i+1).reduce((a,b)=>a*b,1)*t.width;
+  const changes=book.edits,rows=[];
+  let limit=0;
+  for(let r=first;r<first+height;r++){
+    const offset=start+(r*nc+left)*t.width;
+    const raw=await K.read(book.file,offset,cols*t.width),line=[];
+    for(let c=left;c<left+cols;c++){
+      const off=t.width*(c-left),patch=changes.get(offset+off);
+      if(patch)raw.set(Uint8Array.from(patch.after.match(/../g),x=>parseInt(x,16)),off);
+      const value=K.decode(t.dtype,raw,off);
+      if(Number.isFinite(value))limit=Math.max(limit,Math.abs(value));
+      const point=idx.slice(0,Math.max(0,n-2));if(n>=2)point.push(r);if(n>=1)point.push(c);
+      line.push({value,patch,point});
+    }
+    rows.push(line);
+  }
+  if(version!==matrixId||!view.isConnected)return;
+  view.style.gridTemplateColumns=`26px repeat(${cols},minmax(54px,1fr))`;
+  const single=({value,patch,point})=>{
+    const active=point.join(",")===idx.join(",");
+    const strength=limit&&Number.isFinite(value)?Math.sqrt(Math.abs(value)/limit):0;
+    const rgb=(value<0?[243,176,162]:[95,201,175]).map((v,i)=>Math.round(246+(v-246)*strength));
+    return `<button class="cell ${active?"focus":""} ${patch?"marked":""}" style="background:rgb(${rgb.join(",")})" aria-label="Coordinate ${point.join(", ")} value ${html(value)}" title="${html(value)}" data-do="cell" data-val="${point.join(",")}">${html(number(value,3))}</button>`;
+  };
+  view.innerHTML=`<span></span>${Array.from({length:cols},(_,i)=>`<span>${i+left}</span>`).join("")}${rows.map((line,i)=>`<span>${first+i}</span>${line.map(single).join("")}`).join("")}`;
+  $("range").textContent=(n>2?"Slice ["+idx.slice(0,-2).join(", ")+"] · ":"")+"Click a value or enter a coordinate below.";
+}
+function table(header,rows){
+  return `<div class="scroll"><table><thead><tr>${header.map(h=>`<th>${html(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(c=>`<tr>${c.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+function trace(){
+  const nodes=book.lineage();
+  return card("Changes along this branch",nodes.length?
+  table(["Step","Tensor","Index","Before","Stored"],nodes.flatMap(node=>node.edits.map(e=>{
+    const t=book.tensors.get(e.target),get=raw=>number(K.decode(t.dtype,Uint8Array.from(raw.match(/../g),h=>parseInt(h,16))),8);
+    return [btn("switch",String(node.id),"","ghost",node.id),html(e.target),html(e.index.join(", ")),get(e.before),get(e.after)];
+  }))):'<div class="empty">Choose a checkpoint to see its edits.</div>',chip(book.edits.size+" changed weights"),false);
+}
+function tests(){
+  const order={loss:0,gain:1,rewrite:2,miss:3,retained:4};
+  const rows=report?[...report.cases].sort((a,b)=>order[a.status]-order[b.status]):[];
+  const color={gain:"positive",loss:"negative",rewrite:"tag"};
+  const summary=report?card("Answer comparison",`<div class="pad stack tight">${strip()}
+     <p class="muted">One pass per branch in JavaScript. A rewrite that still gives an accepted class stays correct. Check repeats and batches in the full Workshop.</p></div>
+      ${table(["Case","Original",step(),"Result"],rows.map(x=>[html(x.id),x.old,x.fresh,chip(x.status,color[x.status])]))}`,
+      btn("report","Save comparison","save"),false):"";
+  return summary+card("Test a dense classifier",`<p>Choose a runtime and a panel with acceptable class numbers. Each case needs an ID and a numeric input vector. This preview uses the selected stored weights.</p>
+   <div class="grid split">${input("runner","Runtime JSON") }${input("panel","Panel JSON") }</div>
+   <div class="pair">${dim(runner&&panel?"Existing panel · "+panel.cases.length+" cases. Choose both files to replace it.":"Load one set of cases and a runtime.")}${btn("run","Compare answers","play","primary")}</div>
+   <details><summary>Formats and limits</summary><p class="hint">Use the desktop dense runner with a classification output. Supported layers include linear, ReLU, SiLU and tanh. Choose a panel with up to 10,000 cases. Total limits of four million parameters and 80 million multiply-adds per branch apply. The preview cannot grade text, serve other architectures or replace held-out runtime evidence.</p>
+   <div class="actions">${btn("runtime-sample","Example runtime") }${btn("panel-sample","Example panel")}</div></details>`)+trace();
+}
+function bake(){
+ const r=results;
+ return (r?card("Verified byte recovery",`<div class="notice positive">Reversing the patch reproduced the original SHA-256. This checks the file bytes. Evaluate the model on independent inputs before using it.</div>
+   <div class="actions">${btn("download","Download model","save","primary") }${btn("delta","Save .nwd patch","save") }${btn("receipt","Save receipt","file")}</div>
+   <div class="stack tight"><h3>Patch SHA-256</h3><code>${r.pin}</code><h3>Baked model SHA-256</h3><code>${r.sha256}</code></div>`,chip(size(r.file.size))):
+   card("Bake a new model",`<p>Write the changes at ${html(step().toLowerCase())} into a fresh file. The original stays untouched. The rollback patch and receipt are separate downloads.</p>
+   <div class="diff">${tag("Changed weights",book.edits.size)}${tag("Storage",book.format)}${tag("Output size",size(book.file.size))}</div>
+   ${strip()}
+   ${report?.losses?`<div class="notice negative">This branch lost ${report.losses} previously correct answers in the preview. Save the notebook and repair them before deployment.</div>`:""}
+   <label class="check"><input type="checkbox" id="ack">I understand this is a weights-only export. It has no quality approval from a repeated model evaluation.</label>
+   <div class="actions">${btn("bake","Bake and check rollback","save","primary","",true) }${btn("save","Save notebook")}</div>`,chip("Weights only","caution")))+
+ card("Use the full Workshop",`<p>Save the final stored values as a recipe to stage against the same original model. Use the desktop runtime for repeated tests, batch checks and final approval.</p><div class="actions">${btn("recipe","Save recipe","save","","",!book.edits.size)}${book.map?btn("raw-map","Save map","file"):""}${btn("original","Download original","file")}</div><h3>Original SHA-256</h3><code>${book.sha256}</code>`)+trace();
+}
+async function render(scroll=false){
+  const current=++renderId;
+  if(!book){start();return;}
+  $("toolbar").innerHTML=`<span class="offline">This device only</span>${btn("about","Guide","file") }${btn("open","Open","open") }${btn("save","Save notebook","save","primary")}`;
+  const controls=[["edit","Edit","edit"],["test","Test","test"],["bake","Bake","save"]];
+  const info=book.sha256===K.hex(K.hashBytes(Uint8Array.from(atob(sample.data),c=>c.charCodeAt(0))))?
+    `<div class="notice ${report?.losses?"caution":"positive"}"><b>Training example</b> · 24 synthetic training rows and a separate fit on 4,096 examples. Compare the two branches on 96 cases. ${report?.losses?"This branch reverses the decision.":""}</div>`:"";
+  main.innerHTML=`<div class="pair model"><div><h1>${html(book.file.name)}</h1><p>${book.format} · ${size(book.file.size)} · ${step()} · ${html(selected())}</p></div>
+    <div class="actions">${btn("picker","Browse","grid","mobile-picker") }${btn("undo","Parent","history","","",!book.head)}${btn("home","Close file")}</div></div>
+    <section class="grid work ${picker?"pick":""}" id="work">${sidebar()}
+    <div class="stack"><div class="tabs">${controls.map(([k,n,ic])=>btn("tab",n,ic,tab===k?"active":"",k)).join("")}</div>
+    ${info}${tab==="edit"?(report?`<div class="pair">${strip()}${btn("tab","Review answers","","ghost","test")}</div>`:"")+matrix():tab==="test"?tests():bake()}</div></section>
+    <div class="pair links"><span>${dirty?"Changes in memory. Download your notebook before leaving.":"Your model stays on this device."}</span><code title="${book.sha256}">SHA-256 ${brief(book.sha256)}</code></div>`;
+  showTensors();
+  if(scroll){main.focus({preventScroll:true});window.scrollTo(0,0);}
+  if(current===renderId&&tab==="edit"&&tensor.editable)await Promise.all([changed(),drawMap()]);
+}
+function patchDialog(){
+  modal("Apply or reverse a patch",`<p>Use a patch for a single file. The input, patch and output hashes must all match. Obtain the patch hash independently if someone sent it to you.</p>
+   ${input("before","Starting file","") }${input("patch","Workshop patch",".nwd")}
+   <label>Patch SHA-256<input type="text" id="pin" class="mono" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+   <label class="check"><input type="checkbox" id="reverse">Reverse this change from the baked file</label><p class="muted">Use a patch up to 64 MiB with at most 100,000 ranges. For larger changes use the desktop command line.</p>`,
+   btn("apply","Verify and prepare","swap","primary"));
+}
+function about(){
+  modal("Working on your own model",`<div class="stack">
+   <section><h3>1. Open a file</h3><p>Pocket works offline in this tab. It never sends a model to a server. Choose a single SafeTensors file, a little-endian C-order NPY array or raw bytes with a matching Workshop v1 map. The original remains read-only.</p></section>
+   <section><h3>2. Make a reversible change</h3><p>Select a tensor and coordinate. Check the value after storage rounding before staging. A notebook stores up to 8,192 changed coordinates across branches. Use the desktop edition for bulk changes, quantized models and sharded files.</p></section>
+   <section><h3>3. Find regressions</h3><p>Use the Test tab to compare a small dense classifier. Verify the results on a separate panel with your target runtime before making claims about quality.</p></section>
+   <section><h3>4. Keep your work</h3><p>Download your original and notebook. They are both required to resume. Bake creates a standalone copy and a separate reversible patch. The receipt records file hashes. It is not a signature. The notebook can contain sensitive weights.</p></section>
+   <p class="muted">The browser must be able to read the whole file in chunks and download a new file. Browser and device limits apply. Keep space for an additional full copy.</p></div>`,
+   btn("close","Done","","primary"));
+}
+async function updated(){
+  report=results=null;
+  label="";dirty=true;
+  await render();
+}
+async function handle(action,val){
+  if(busy)return;
+  switch(action){
+  case "open":return askOpen(false);
+  case "resume":return askOpen(true);
+  case "load":{
+    const source=pickFile("file","Select your original model"),extra=$("companion").files[0];
+    check(extra||val!=="resume","Select your saved notebook");
+    return task("Reading model",async progress=>{
+      const data=extra?await jsonFile(extra):null;
+      const fresh=val==="resume"?await K.Notebook.resume(source,data,progress):await K.Notebook.open(source,{map:data,progress});
+      await setBook(fresh,false);
+    });
+  }
+  case "example":case "example-test":return task("Reading example",()=>loadExample(action==="example-test"));
+  case "about":return about();
+  case "close":return dismiss();
+  case "home":
+    if(dirty)return modal("Close this model?","<p>Unsaved edits will leave memory. Keep the original file and your saved notebook together.</p>",btn("discard","Discard changes")+btn("save","Save notebook","save","primary"));
+    return handle("discard");
+  case "discard":
+    dismiss();book=tensor=report=results=runner=panel=packageData=null;tensors=[];dirty=false;
+    window.scrollTo(0,0);return render();
+  case "save":jsonSave(book.save(),named(".pocket.json"));dirty=false;dismiss();await render();return tell("Keep this notebook and the original model together.");
+  case "picker":picker=!picker;$("work").classList.toggle("pick",picker);return;
+  case "tab":tab=val;picker=false;return render();
+  case "tensor":return choose(Number(val));
+  case "switch":case "undo":{
+    const id=action==="undo"?book.nodes[book.head-1].parent:Number(val);
+    return task("Restoring checkpoint",async progress=>{
+      if(id!==book.head)dirty=true;
+      book.checkout(id);report=results=null;picker=false;label="";
+      try{
+        if(runner&&panel&&panel.cases.length<=1000)report=await K.trial(book,runner,panel,progress);
+      }finally{await render();}
+    });
+  }
+  case "cell":coordinate=val?val.split(",").map(Number):[];$("coords").value=coordinate.join(", ");
+    return Promise.all([drawMap(),changed()]);
+  case "stage":{
+    const data=editData();
+    return task("Staging exact bytes",async()=>{
+      await book.stage(label.trim()||"Edit "+(book.nodes.length+1),[data]);coordinate=data.index;
+      await updated();tell("Staged checkpoint "+book.head+". The original file is unchanged.");
+    });
+  }
+  case "group":{
+    const draft=JSON.stringify([editData()],null,2);
+    return modal("Stage multiple coordinates",`<p>Use one object per coordinate. Select set, add or scale. The entire group must succeed. Put repeated coordinates in separate steps.</p>
+    <label>Group name<input id="group-label" maxlength="86" value="${html(label||"Group "+(book.nodes.length+1))}"></label>
+    <label>Edits in JSON<textarea id="ops" spellcheck="false" rows="10">${html(draft)}</textarea></label>`,btn("commit","Check and stage","plus","primary"));
+  }
+  case "commit":{
+    const ops=K.parse($("ops").value),name=$("group-label").value.trim();check(name,"Enter a label");
+    const button=dialog.querySelector('[data-do="commit"]');
+    return task("Checking grouped edits",async()=>{
+      button.disabled=true;button.textContent="Checking…";
+      try{await book.stage(name,ops);}finally{button.disabled=false;button.textContent="Check and stage";}
+      dismiss();await updated();
+    },true);
+  }
+  case "run":{
+    const a=$("runner").files[0],b=$("panel").files[0];
+    check((a&&b)||(!a&&!b&&runner&&panel),"Choose both the runner and panel");
+    return task("Comparing answers",async progress=>{
+      const r=a?await jsonFile(a):runner,p=b?await jsonFile(b):panel;
+      const result=await K.trial(book,r,p,progress);
+      runner=r;panel=p;report=result;await render();
+    });
+  }
+  case "runtime-sample":return jsonSave(sample.runner,"runtime.json");
+  case "panel-sample":return jsonSave(sample.panel,"cases.json");
+  case "report":return jsonSave(report,named(".preview.json"));
+  case "recipe":return jsonSave(book.recipe(),named(".recipe.json"));
+  case "bake":{
+    check($("ack").checked&&book.edits.size,"Confirm a weights-only export from an edited checkpoint");
+    return task("Writing stored bytes",async progress=>{results=await book.bake(progress);await render();});
+  }
+  case "download":return download(results.file,newName());
+  case "original":return download(book.file,book.file.name);
+  case "raw-map":{
+    const map=K.parse(JSON.stringify(book.map));
+    for(const t of Object.values(map.tensors))t.file=newName();
+    return jsonSave(map,named(".wsp.json"));
+  }
+  case "delta":return download(results.delta,named(".nwd"));
+  case "receipt":return jsonSave({type:"workshop.pocket.receipt.v1",status:"weights-only",source:book.sha256,output:results.sha256,patch:results.pin,
+                  checkpoint:book.head,notebook:book.save().digest,rollback_sha256:book.sha256},named(".receipt.json"));
+  case "transfer":return patchDialog();
+  case "apply":{
+    const file=pickFile("before"),patch=pickFile("patch"),pin=$("pin").value.trim(),reverse=$("reverse").checked;
+    check(/^[0-9a-fA-F]{64}$/.test(pin),"Enter a complete patch SHA-256");
+    return task("Checking patch",async progress=>{
+      const outcome=await K.transfer(file,patch,pin,{reverse,progress});
+      packageData={blob:outcome.file,name:(reverse?"restored-":"patched-")+file.name};
+      modal("Verified file ready",`<p>${reverse?"Restored":"Patched"} ${html(file.name)} · ${size(outcome.file.size)}</p><div class="stack tight"><h3>Result SHA-256</h3><code>${outcome.sha256}</code></div>`,
+        btn("patch-download","Download verified copy","save","primary"));
+    });
+  }
+  case "patch-download":return download(packageData.blob,packageData.name);
+  }
+}
+document.addEventListener("click",e=>{
+  const node=e.target.closest("[data-do]");
+  if(node&&!node.disabled)handle(node.dataset.do,node.dataset.val).catch(err=>tell(err.message||String(err),true));
+});
+document.addEventListener("input",e=>{
+  const id=e.target.id,v=e.target.value;
+  if(id==="filter"){indexFilter=v;showTensors();}
+  if(id==="label")label=v;
+  if(id==="amount"||id==="operation"||id==="coords"){
+    if(id==="amount")amount=v;
+    if(id==="operation")operation=v;
+    if(id==="coords"){
+      try{coordinate=displayIndex();drawMap().catch(err=>tell(err.message,true));}catch{/* shown in preview */}
+    }
+    changed().catch(err=>tell(err.message,true));
+  }
+  if(id==="ack")document.querySelector('[data-do="bake"]').disabled=!e.target.checked||!book.edits.size;
+});
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue="";}});
+start();
+})();</script></body></html>

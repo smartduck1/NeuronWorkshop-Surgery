@@ -1,0 +1,12 @@
+[
+  {
+    "label": "Positive shift",
+    "edits": [{"op": "add", "target": "classifier", "slice": [1, 2], "value": 0.02}],
+    "limits": {"erased": 0, "collateral": 0}
+  },
+  {
+    "label": "Negative shift",
+    "edits": [{"op": "add", "target": "classifier", "slice": [1, 2], "value": -0.02}],
+    "limits": {"erased": 0, "collateral": 0}
+  }
+]

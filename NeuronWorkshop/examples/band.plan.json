@@ -1,0 +1,169 @@
+{
+  "type": "workshop.plan.v1",
+  "label": "Band adjustment",
+  "variables": {
+    "gain": 1.05
+  },
+  "steps": [
+    {
+      "id": "start",
+      "tool": "wsp_live_surgery.LiveChain.trace_transmission",
+      "args": [
+        {
+          "$project": true
+        },
+        {
+          "$parent": true
+        },
+        {
+          "maps": {
+            "head": {
+              "weight": "classifier"
+            }
+          },
+          "routes": [
+            [
+              "head"
+            ]
+          ]
+        }
+      ],
+      "save": "json"
+    },
+    {
+      "id": "band",
+      "tool": "core.spectrum.band",
+      "args": [
+        {
+          "$weight": "classifier"
+        },
+        1,
+        {
+          "$variable": "gain"
+        }
+      ]
+    },
+    {
+      "id": "reader",
+      "tool": "core.transmission.LinearMap.dense",
+      "args": [
+        {
+          "$weight": "classifier"
+        }
+      ],
+      "kwargs": {
+        "transpose": true
+      }
+    },
+    {
+      "id": "delta",
+      "tool": "core.transmission.LinearMap.factored",
+      "args": [
+        {
+          "$use": "band",
+          "path": [
+            0
+          ]
+        },
+        {
+          "$use": "band",
+          "path": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aligned",
+      "tool": "core.transmission.LinearMap.into",
+      "on": "delta",
+      "args": [
+        {
+          "$use": "reader"
+        }
+      ],
+      "save": "json"
+    },
+    {
+      "id": "change",
+      "tool": "core.transmission.route",
+      "args": [
+        {
+          "first": {
+            "$use": "delta"
+          },
+          "second": {
+            "$use": "reader"
+          }
+        },
+        [
+          "first",
+          "second"
+        ]
+      ],
+      "save": "json"
+    }
+  ],
+  "recipe": {
+    "edits": [
+      {
+        "op": "low_rank",
+        "target": "classifier",
+        "B": {
+          "$use": "band",
+          "path": [
+            0
+          ]
+        },
+        "A": {
+          "$use": "band",
+          "path": [
+            1
+          ]
+        }
+      }
+    ],
+    "limits": {
+      "collateral": 0
+    }
+  },
+  "checks": [
+    {
+      "label": "The starting path carries signal",
+      "value": {
+        "$use": "start",
+        "path": [
+          "routes",
+          0,
+          "final",
+          "prefix_frobenius"
+        ]
+      },
+      "op": "gt",
+      "expect": 0
+    },
+    {
+      "label": "Visible direction",
+      "value": {
+        "$use": "band",
+        "path": [
+          1
+        ]
+      },
+      "measure": "l2",
+      "op": "gt",
+      "expect": 0
+    },
+    {
+      "label": "Direction reaches the reader",
+      "value": {
+        "$use": "aligned",
+        "path": [
+          "energy_fraction"
+        ]
+      },
+      "op": "gt",
+      "expect": 0.01
+    }
+  ]
+}

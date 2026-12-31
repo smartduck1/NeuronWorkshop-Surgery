@@ -1,0 +1,428 @@
+{
+  "blind_comparisons": {
+    "initial": {
+      "answer_mismatch": 0,
+      "blind_digest": "86791cdc65862169f738a989f066dd6649b75c5a782a96deff0fafa87db274a7",
+      "changed_order": true,
+      "different_score_sequences": 108,
+      "inputs": 40,
+      "paired": 320,
+      "peak_abs_logit_drift": 7.62939453125e-06,
+      "prior_digest": "543ad801c63154eff12807f21c565386adacdd4edd3ffe5f5a76c8e2407b8783",
+      "prompt_ids_mismatch": 0,
+      "same_order": 0,
+      "stop_mismatch": 0,
+      "tokens_mismatch": 0
+    },
+    "permutations": {
+      "answer_mismatch": 0,
+      "blind_digest": "2c5d0de06381b6f192b3bb243348533b411770a7210e14c4caae4344a37a3303",
+      "changed_order": true,
+      "different_score_sequences": 346,
+      "inputs": 72,
+      "paired": 576,
+      "peak_abs_logit_drift": 1.049041748046875e-05,
+      "prior_digest": "8ce92a95ed5127d3fcde14ba99df00af05e24f5f9d5464ca486befe58dcd341d",
+      "prompt_ids_mismatch": 0,
+      "same_order": 0,
+      "stop_mismatch": 0,
+      "tokens_mismatch": 0
+    }
+  },
+  "exported_ticket_model": false,
+  "family_audit": {
+    "alternative": {
+      "baseline_all": 11,
+      "candidate_all": 10,
+      "clean_gain": 0,
+      "count": 12,
+      "lost": 1,
+      "review": 0,
+      "variants": 12
+    },
+    "recorded": {
+      "baseline_all": 11,
+      "candidate_all": 10,
+      "clean_gain": 0,
+      "count": 12,
+      "lost": 1,
+      "review": 0,
+      "variants": 12
+    }
+  },
+  "head_fit": {
+    "erased": 0,
+    "first_token_training": {
+      "before": 27,
+      "best": 36,
+      "blocked": [],
+      "guard_rank": 20,
+      "lost": 0,
+      "passes": [
+        {
+          "correct": 36,
+          "lost": 0,
+          "pass_number": 1,
+          "updates": 19
+        },
+        {
+          "correct": 36,
+          "lost": 0,
+          "pass_number": 2,
+          "updates": 13
+        },
+        {
+          "correct": 35,
+          "lost": 0,
+          "pass_number": 3,
+          "updates": 13
+        },
+        {
+          "correct": 36,
+          "lost": 0,
+          "pass_number": 4,
+          "updates": 12
+        },
+        {
+          "correct": 36,
+          "lost": 0,
+          "pass_number": 5,
+          "updates": 14
+        },
+        {
+          "correct": 36,
+          "lost": 0,
+          "pass_number": 6,
+          "updates": 10
+        },
+        {
+          "correct": 36,
+          "lost": 0,
+          "pass_number": 7,
+          "updates": 10
+        },
+        {
+          "correct": 36,
+          "lost": 0,
+          "pass_number": 8,
+          "updates": 10
+        },
+        {
+          "correct": 36,
+          "lost": 0,
+          "pass_number": 9,
+          "updates": 9
+        },
+        {
+          "correct": 36,
+          "lost": 0,
+          "pass_number": 10,
+          "updates": 10
+        },
+        {
+          "correct": 36,
+          "lost": 0,
+          "pass_number": 11,
+          "updates": 8
+        },
+        {
+          "correct": 36,
+          "lost": 0,
+          "pass_number": 12,
+          "updates": 8
+        }
+      ],
+      "samples": 36
+    },
+    "protected_max_abs": 3.435502748949659e-07,
+    "relative_norm": 0.0010868699755519629,
+    "rows": [
+      1,
+      3,
+      37,
+      71,
+      205,
+      272
+    ],
+    "stored_weights": 4608
+  },
+  "held_out": {
+    "eligible": false,
+    "gains": [
+      "case-27eaf3cc34",
+      "case-5f7164507c",
+      "case-740f980a6c",
+      "case-86507a1a92",
+      "case-be84335455"
+    ],
+    "groups": {
+      "familiar format": {
+        "baseline": 7,
+        "candidate": 11,
+        "changed": 4,
+        "gains": 4,
+        "losses": 0,
+        "n": 12
+      },
+      "unrelated": {
+        "baseline": 7,
+        "candidate": 7,
+        "changed": 1,
+        "gains": 0,
+        "losses": 0,
+        "n": 16
+      },
+      "unseen format": {
+        "baseline": 6,
+        "candidate": 8,
+        "changed": 5,
+        "gains": 1,
+        "losses": 0,
+        "n": 12
+      }
+    },
+    "losses": [],
+    "plan_sha256": "76a05907bb03cf79b33f6893dbab551eae8c5136d44675c54fccbb3837d5a569",
+    "report": "86791cdc65862169f738a989f066dd6649b75c5a782a96deff0fafa87db274a7",
+    "review": [
+      "case-40817f33ff",
+      "case-411250145b"
+    ],
+    "revision": "1c3e477cafc8679b0ded26f34a96ae57307c98fa9a92a4a384e34c1f90182bfe"
+  },
+  "permuted": {
+    "distinct_tickets": 12,
+    "eligible": false,
+    "gains": [],
+    "groups": {
+      "moved": {
+        "baseline": 46,
+        "candidate": 45,
+        "changed": 1,
+        "gains": 0,
+        "losses": 1,
+        "n": 48
+      },
+      "original": {
+        "baseline": 11,
+        "candidate": 11,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "n": 12
+      },
+      "other options moved": {
+        "baseline": 12,
+        "candidate": 12,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "n": 12
+      }
+    },
+    "losses": [
+      "case-9cf372f898"
+    ],
+    "panel_sha256": "956730ecf0205cb69baf41aa70a9b01ea43665cf61bba49a53b4e8bbd26b3ff1",
+    "report": "2c5d0de06381b6f192b3bb243348533b411770a7210e14c4caae4344a37a3303",
+    "review": [],
+    "revision": "1c3e477cafc8679b0ded26f34a96ae57307c98fa9a92a4a384e34c1f90182bfe",
+    "whole_family": {
+      "after": 10,
+      "before": 11
+    }
+  },
+  "representation": {
+    "batches": [
+      1,
+      4
+    ],
+    "files": 6,
+    "intermediate": {
+      "changed_answers": 4,
+      "changed_cases": 1,
+      "changed_scores": 48,
+      "changed_stops": 0,
+      "changed_tokens": 4,
+      "observations": 48
+    },
+    "lineage_id": "68fc112cfd40298e8deb0cf0353f0e382e60efb1925b495a98cdd881bab7d289",
+    "max_new_tokens": 10,
+    "min_gains": 0,
+    "model": "google/flan-t5-base",
+    "plan_sha256": "879343790fa03528d93a0f8ce9531d7566309c4bef9e382e588e18424dc2fb87",
+    "questions": 12,
+    "recovery_exact": true,
+    "repaired": {
+      "changed_answers": 0,
+      "changed_cases": 0,
+      "changed_scores": 0,
+      "changed_stops": 0,
+      "changed_tokens": 0,
+      "observations": 48
+    },
+    "repeats": 2,
+    "runtime_replay": true,
+    "status": "graded",
+    "storage": {
+      "changed": {
+        "encoder.block.0.layer.0.SelfAttention.k.weight": 589824,
+        "encoder.block.0.layer.0.SelfAttention.q.weight": 589824
+      },
+      "tensors": 282,
+      "unchanged": 280
+    },
+    "summary": {
+      "baseline": 6,
+      "candidate": 6,
+      "eligible": true,
+      "gains": [],
+      "losses": [],
+      "review": []
+    },
+    "version": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2"
+  },
+  "scope": "Local CPU observations. Counts include repeated prompts and related cases. No pretrained model is distributed.",
+  "separate_native_runs": [
+    {
+      "batches": [
+        1,
+        4
+      ],
+      "checked_tensors": 282,
+      "generation_sha256": "4077398479d2384f43f2bd28a09769afeb12e37fe15322692688d5693ac3a6e5",
+      "observations": 24,
+      "parameters": 247577856,
+      "prompts": 12,
+      "same_inputs_tokens_and_scores": true,
+      "tokenizer": "T5Tokenizer",
+      "torch": "2.15.0+cpu",
+      "transformers": "5.27.1",
+      "untied_head": true,
+      "workshop_imported": false
+    },
+    {
+      "batches": [
+        1,
+        4
+      ],
+      "checked_tensors": 282,
+      "generation_sha256": "4077398479d2384f43f2bd28a09769afeb12e37fe15322692688d5693ac3a6e5",
+      "observations": 24,
+      "parameters": 247577856,
+      "prompts": 12,
+      "same_inputs_tokens_and_scores": true,
+      "tokenizer": "T5Tokenizer",
+      "torch": "2.14.1+cu126",
+      "transformers": "5.19.0",
+      "untied_head": true,
+      "workshop_imported": false
+    }
+  ],
+  "wording": {
+    "alternative": {
+      "baseline": 24,
+      "candidate": 27,
+      "gains": [
+        "case-27eaf3cc34",
+        "case-5f7164507c",
+        "case-740f980a6c",
+        "case-86507a1a92",
+        "case-be84335455"
+      ],
+      "groups": {
+        "familiar format": {
+          "gains": 4,
+          "losses": 0,
+          "questions": 12
+        },
+        "unrelated": {
+          "gains": 0,
+          "losses": 0,
+          "questions": 16
+        },
+        "unseen format": {
+          "gains": 1,
+          "losses": 3,
+          "questions": 12
+        }
+      },
+      "losses": [
+        "case-6c23d99988",
+        "case-72108af41b",
+        "case-816bd20257"
+      ],
+      "questions": 40,
+      "review": [
+        "case-40817f33ff",
+        "case-411250145b"
+      ]
+    },
+    "evidence_id": "86791cdc65862169f738a989f066dd6649b75c5a782a96deff0fafa87db274a7",
+    "families": {
+      "alternative": {
+        "baseline_all": 24,
+        "candidate_all": 27,
+        "clean_gain": 5,
+        "count": 40,
+        "lost": 3,
+        "review": 2,
+        "variants": 0
+      },
+      "recorded": {
+        "baseline_all": 20,
+        "candidate_all": 26,
+        "clean_gain": 5,
+        "count": 40,
+        "lost": 0,
+        "review": 2,
+        "variants": 0
+      }
+    },
+    "incomplete_counts": {
+      "length": 12
+    },
+    "matched_cases": 4,
+    "new_losses": [
+      "case-6c23d99988",
+      "case-72108af41b",
+      "case-816bd20257"
+    ],
+    "policy_id": "b370e3b57d5bbcfd96d029495a2febb02980baecee35e4cf252ba21042a00949",
+    "recorded": {
+      "baseline": 20,
+      "candidate": 26,
+      "gains": [
+        "case-27eaf3cc34",
+        "case-5f7164507c",
+        "case-740f980a6c",
+        "case-86507a1a92",
+        "case-be84335455"
+      ],
+      "groups": {
+        "familiar format": {
+          "gains": 4,
+          "losses": 0,
+          "questions": 12
+        },
+        "unrelated": {
+          "gains": 0,
+          "losses": 0,
+          "questions": 16
+        },
+        "unseen format": {
+          "gains": 1,
+          "losses": 0,
+          "questions": 12
+        }
+      },
+      "losses": [],
+      "questions": 40,
+      "review": [
+        "case-40817f33ff",
+        "case-411250145b"
+      ]
+    },
+    "removed_gains": []
+  }
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Visual trials · Neuron Workshop</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#142a31;font:16px/1.5 system-ui,sans-serif}main,.mast{max-width:1160px;margin:auto;padding:0 32px}.bar{background:#102c33;color:white}.mast,.browse,.twins,header,.counts,aside,.controls{display:flex;align-items:center;justify-content:space-between;gap:15px}.mast{height:54px}h1,h2,p,figure{margin:0}.mono,.metric,label,b.caption,small,.ct{font:600 12px/1.5 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.07em}.tag{color:#a1e4ce}.bar .mono{color:#d4e7e7}.mark{color:#82ebc8;font-size:18px;padding-right:12px}header{padding:28px 0 22px;align-items:flex-end}h1{font-size:clamp(26px,3.1vw,40px);line-height:1.15;letter-spacing:-.045em}#subtitle{color:#51686e;margin-top:6px;font-size:14px}.counts{flex:none;gap:32px}.metric{min-width:90px;color:#52666b}.metric span{display:block;font:650 27px/1.2 system-ui,sans-serif;letter-spacing:-.04em;color:#124c4e}.controls{border-block:1px solid #c8d1cb;padding:14px 0;gap:16px}label{display:flex;flex-direction:column;gap:4px;color:#45595e;flex:1}label:nth-child(2){flex:1.1}.browse{gap:10px;align-self:end}select,button{font:600 15px/1.2 system-ui,sans-serif;height:42px;border:1px solid #bcc9c3;border-radius:7px;background:#fff;color:#153b42;padding:0 12px;min-width:0;cursor:pointer}button:hover{background:#e3f2ed}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #328bae;outline-offset:2px}button svg{width:16px;vertical-align:middle;height:16px}.ct{color:#48616a;letter-spacing:0;min-width:66px;text-align:center}#prompt{margin:20px 0 4px;font-size:19px;line-height:1.4;letter-spacing:-.02em}#explain{color:#52656b;min-height:22px;font-size:14px}.images{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 4px}figure{background:#fff;border:1px solid #d3d9d4;border-radius:12px;overflow:hidden;display:grid;grid-template-rows:auto auto auto}figure.pred{border-color:#147865;box-shadow:0 0 0 1px #147865}figcaption{padding:9px 14px;font-weight:650;display:flex;justify-content:space-between;align-items:center;gap:8px}.pred figcaption{background:#124f4f;color:white}figcaption small{font-size:10px}figure img{width:100%;height:clamp(164px,22vw,265px);object-fit:contain;display:block;background:#e5e8e2}figure p{padding:8px 14px;font-size:13px;color:#536267}.last{display:flex;align-items:center;gap:15px;margin-top:11px}.last input{flex:1;min-width:0;accent-color:#13645f}.last .mono{font-size:11px}.answer{background:white;margin-top:15px;border:1px solid #d4d8d5;border-radius:12px}.line{display:grid;grid-template-columns:minmax(170px,2fr) 1fr 1fr .8fr;align-items:center;gap:14px;padding:12px 18px}.line+.line{border-top:1px solid #e2e6df}.line>span{overflow-wrap:anywhere}.head{font-size:11px;background:#e9ede7;color:#4a6065;border-radius:12px 12px 0 0}.query{font-size:14px}.query small{display:block;color:#476168;letter-spacing:.05em;font-size:10px}.pass,.fail{padding:3px 8px;border-radius:6px;font-weight:650;width:max-content;max-width:100%;display:inline-block}.pass{background:#def2e6;color:#10624a}.fail{background:#f9e0d7;color:#963c2b}.score{font-variant-numeric:tabular-nums;font-size:14px}.help{font-size:13px;color:#536267;padding:12px 0}aside{margin:19px 0 40px;border-top:1px solid #c6d3cd;padding:18px 0;font-size:14px;align-items:start;gap:30px}aside p{max-width:720px}.note{color:#354e52}.sub{padding-top:4px}.key{background:#d9eee9;color:#125d54;border-radius:4px;padding:3px 5px}.major{font-size:17px;letter-spacing:-.02em}.section{display:flex;flex-direction:column;gap:8px}.table{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;border-bottom:1px solid #d4d8d5;align-items:center;font-size:14px;padding:9px 14px;gap:9px;font-variant-numeric:tabular-nums}.table button{background:transparent;border:0;height:auto;color:#145f57;padding:3px 0;text-align:left;text-decoration:underline;text-underline-offset:3px}.table .mono{font-size:11px;letter-spacing:.04em}.hot{background:#e0eee6}.tabnum{font-variant-numeric:tabular-nums}
+@media(max-width:830px){header{align-items:flex-start;flex-direction:column;gap:14px}.counts{gap:22px}.metric span{font-size:22px}.controls{flex-wrap:wrap}.images{gap:8px}main,.mast{padding-inline:16px}.browse{width:100%;justify-content:flex-start}select{width:100%}figure p{font-size:12px;padding:7px}figcaption{font-size:14px;padding:8px}figcaption small,.foot{display:none}.line{padding:12px;gap:8px}.query{font-size:13px}}
+@media(max-width:560px){.mast{height:46px}.mast .mono{font-size:11px}.controls{display:grid;grid-template-columns:1fr;gap:9px}.browse{justify-content:space-between}.images{grid-template-columns:1fr 1fr}.images figure:nth-child(2){grid-column:1/-1;grid-row:1}.images figure:nth-child(2) img{height:224px}.images figure img{height:132px}.images figcaption{font-size:13px}.images figure p{font-size:11px}.line{grid-template-columns:1fr 1fr 1fr;font-size:14px}.line .query{grid-column:1/-1}.head span:first-child{display:none}.last .mono{display:none}.table{padding:9px 0;grid-template-columns:1.25fr 1fr 1fr .95fr;font-size:12px;gap:4px}.table button{font-size:13px}.table .mono{font-size:9px}.counts{gap:14px;width:100%}.metric{font-size:10px;min-width:72px}.metric span{font-size:21px}aside{display:block}.major{font-size:16px}.tag{font-size:11px}.mono{font-size:11px}#prompt{font-size:17px}.last{gap:6px}.last button{font-size:13px;padding:0 8px}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="mast"><div class="mono"><span class="mark">◫</span>Neuron Workshop　/　207</div><span class="tag">Recorded trials · Offline</span></div></div>
+<main>
+<header><div><h1 id="title"></h1><p id="subtitle"></p></div><div class="counts">
+<div class="metric">Both correct<span id="both"></span></div><div class="metric">Image needed<span id="need"></span></div><div class="metric">All answers<span id="all"></span></div></div></header>
+<div class="controls">
+<label>Task<select id="group"></select></label>
+<label>Connection test<select id="variant"></select></label>
+<div class="browse"><button id="back" aria-label="Previous scene">←</button><span id="count" class="ct"></span><button id="next" aria-label="Next scene">→</button></div>
+</div>
+<div aria-live="polite"><h2 id="prompt"></h2><p id="explain"></p></div>
+<div class="images">
+<figure><figcaption>Original input <small>01</small></figcaption><img id="original" alt="Source scene before instructions"><p>What entered the model</p></figure>
+<figure class="pred"><figcaption>Internal prediction <small>02</small></figcaption><img id="view" alt="Prediction decoded before either question"><p id="stable"></p></figure>
+<figure><figcaption>Target view <small>03</small></figcaption><img id="truth" alt="Expected scene used for grading"><p id="distance"></p></figure>
+</div>
+<div class="last"><span class="mono">Scene</span><input type="range" min="1" max="2" value="1" id="slider" aria-label="Scene number"><button id="find">Next error</button><button id="reset">Intact</button></div>
+<div class="answer"><div class="line head mono"><span>Question ending</span><span>Expected</span><span>Predicted</span><span>Margin</span></div><div id="answers"></div></div>
+<div class="help">A positive margin puts the correct word ahead of its strongest rival. Each scene has two answers. One requires information from the image even when the instruction is known.</div>
+<div class="section"><h2 class="major">Compare connections on this task</h2><div id="table"></div></div>
+<aside><span class="mono">Reading the evidence</span><p id="note" class="note"></p></aside>
+</main>
+<script type="application/json" id="record">@@SCENES@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), bank=JSON.parse($('record').textContent), methods=new Map(bank.methods);
+const groups=new Map(); for(const r of bank.scenes){if(!groups.has(r.group))groups.set(r.group,[]);groups.get(r.group).push(r);}
+const add=(p,tag,text,css)=>{const el=document.createElement(tag);el.textContent=text;if(css)el.className=css;p.append(el);return el;};
+const fraction=(a,b)=>String(a)+' / '+b;
+let rows=[],n=0,k=0;
+$('title').textContent=bank.title; document.title=bank.title+' · Neuron Workshop';
+$('note').textContent=bank.note;
+$('subtitle').textContent=bank.scenes.length+' paired scenes · '+groups.size+' tasks · Results for the selected task below';
+for(const key of groups.keys())add($('group'),'option',key).value=key;
+function stats(idx){
+ let count=0,pair=0,needed=0;
+ for(const row of rows){const ans=row.trials[idx][2], ok=ans.map((w,i)=>w===row.expected[i]);
+ count+=Number(ok[0])+Number(ok[1]);pair+=Number(ok[0]&&ok[1]);needed+=Number(ok[row.independent]);}
+ return [fraction(pair,rows.length),fraction(needed,rows.length),fraction(count,2*rows.length)];
+}
+function summarize(){
+ const target=$('table'); target.replaceChildren(); const h=add(target,'div','','table');
+ for(const col of ['Condition','Both correct','Image needed','All answers'])add(h,'span',col,'mono');
+ rows[0].trials.forEach((item,j)=>{
+ const r=add(target,'div','','table'+(k===j?' hot':'')); const title=add(r,'button',item[0]);
+ title.onclick=()=>pick(j);for(const v of stats(j))add(r,'span',v);
+ });
+ const v=stats(k);['both','need','all'].forEach((key,i)=>$(key).textContent=v[i]);
+}
+function image(id,key){$(id).src='data:image/png;base64,'+bank.images[key];}
+function show(i){
+ n=(i+rows.length)%rows.length;
+ const r=rows[n], [key,pic,words,stable,error,margin]=r.trials[k];
+ $('slider').value=n+1;$('count').textContent=fraction(n+1,rows.length);
+ $('prompt').textContent=r.prompt;$('explain').textContent=methods.get(key);
+ $('stable').textContent=stable?'State held through both questions':'State changed during a question';
+ $('distance').textContent='Pixel RMS error '+error.toFixed(4);
+ image('original',r.original);image('view',pic);image('truth',r.target);
+ const target=$('answers');target.replaceChildren();
+ for(let axis=0;axis<2;axis++){
+ const l=add(target,'div','','line');const question=add(l,'span','','query');
+ add(question,'small',axis===r.independent?'Image needed':'Complementary axis');
+ add(question,'span',r.questions[axis].trim()+' …');add(l,'span',r.expected[axis]);
+ const right=words[axis]===r.expected[axis];add(l,'span',(right?'✓ ':'× ')+words[axis],right?'pass':'fail');
+ add(l,'span',margin===null?'—':(margin[axis]>=0?'+':'')+margin[axis].toFixed(3),'score');
+ }}
+function pick(v){k=v;$('variant').selectedIndex=v;summarize();show(n);const ok=rows.every(r=>r.trials[k][2].every((s,i)=>s===r.expected[i]));
+ $('find').disabled=ok;$('find').textContent=ok?'All correct':'Next error';}
+function load(){rows=groups.get($('group').value);n=0;$('slider').max=rows.length;
+ $('variant').replaceChildren(); for(const x of rows[0].trials)add($('variant'),'option',x[0]); pick(0);}
+$('group').onchange=load;$('variant').onchange=()=>pick($('variant').selectedIndex);
+$('slider').oninput=e=>show(Number(e.target.value)-1); $('back').onclick=()=>show(n-1);$('next').onclick=()=>show(n+1);
+$('reset').onclick=()=>pick(0);$('find').onclick=()=>{for(let t=1;t<=rows.length;t++){const i=(n+t)%rows.length,r=rows[i];
+ if(r.trials[k][2].some((w,j)=>w!==r.expected[j])){show(i);break;}}};
+document.addEventListener('keydown',e=>{if(e.target.matches('select,input,button')||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowRight')show(n+1);if(e.key==='ArrowLeft')show(n-1);});
+load();
+</script>
+</body>
+</html>
