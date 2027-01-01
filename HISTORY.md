@@ -2,7 +2,7 @@
 
 **Published by Hohasha**
 
-These 681 indexed Python files cover earlier versions of model editing, checkpoint comparisons, signal processing and evaluation. They include tests, shared modules and alternative revisions. Some revisions need their original external runtime, a compatible model or recorded results.
+These 713 indexed Python files cover earlier versions of model editing, checkpoint comparisons, signal processing and evaluation. They include tests, shared modules and alternative revisions. Some revisions need their original external runtime, a compatible model or recorded results.
 
 [Download source](https://huggingface.co/datacrunch/NeuronWorkshop-Surgery/resolve/main/Hohasha-Workshop-Research-and-History.zip?download=true) · [Offline search](https://huggingface.co/datacrunch/NeuronWorkshop-Surgery/resolve/main/Workshop-Explorer.html?download=true) · [Setup and testing](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/STUDIES.md) · [Core library](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md) · [Research](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/RESEARCH.md)
 
@@ -847,3 +847,42 @@ For a first comparison, see [merge effects](https://github.com/smartduck1/Neuron
 | [wsp_signal_tracer.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/Frontier/wsp_signal_tracer.py) | WSP Connection &amp; Signal Tracing Tool (wsp_signal_tracer.py) |
 | [wsp_surgery_doctor.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/Frontier/wsp_surgery_doctor.py) | Read-only structural, drift and stored-precision checks for local WSP adapters |
 | [wsp_surgery_toolkit.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/Frontier/wsp_surgery_toolkit.py) | Adapter interference, joint port recalibration and before/after verification |
+
+## Restored research tools
+
+Read the [setup and execution guide](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/ADVANCED.md) first. These scripts include optional runtimes and earlier launchers.
+
+| File | Purpose |
+| --- | --- |
+| [vision_inputs.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/Audit188/vision_inputs.py) | Read local OCR vocabularies and normalize text |
+| [voicegate198.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/Studies/lab198_flow/voicegate198.py) | Speech activity, segmentation and voice filtering |
+| [eval_goal_pools_and_mtp.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/eval_goal_pools_and_mtp.py) | Evaluate goal pools and mtp |
+| [eval_inkling_v4_and_wm.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/eval_inkling_v4_and_wm.py) | Evaluate inkling v4 and wm |
+| [eval_q4_c5_beat_c3_screen.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/eval_q4_c5_beat_c3_screen.py) | Evaluate q4 c5 beat c3 screen |
+| [eval_q4_c5_full_28probe.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/eval_q4_c5_full_28probe.py) | Evaluate q4 c5 full 28probe |
+| [eval_q4_c6_wm_dbg_ab.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/eval_q4_c6_wm_dbg_ab.py) | Evaluate q4 c6 wm dbg ab |
+| [eval_q4_c7_rec_dpo_ab.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/eval_q4_c7_rec_dpo_ab.py) | Evaluate q4 c7 rec dpo ab |
+| [eval_q4_debug_bench.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/eval_q4_debug_bench.py) | Evaluate q4 debug bench |
+| [eval_q4_drag_large_repo.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/eval_q4_drag_large_repo.py) | Evaluate q4 drag large repo |
+| [eval_q4_h200_surgery.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/eval_q4_h200_surgery.py) | Evaluate q4 h200 surgery |
+| [eval_q4_hard_stitch_and_tools.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/eval_q4_hard_stitch_and_tools.py) | Evaluate q4 hard stitch and tools |
+| [eval_q4_stitch_project.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/eval_q4_stitch_project.py) | Evaluate q4 stitch project |
+| [eval_whitematter_and_loop_surgery.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/eval_whitematter_and_loop_surgery.py) | Evaluate whitematter and loop surgery |
+| [harvest_q4_dpo_and_teacher.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/harvest_q4_dpo_and_teacher.py) | Harvest q4 dpo and teacher |
+| [freeze.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/lab191_franken/freeze.py) | Automatically collect local checkpoints and verify a snapshot |
+| [voicegate198.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/lab198_flow/voicegate198.py) | Speech activity, segmentation and voice filtering |
+| [wsp_anchor.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/wsp_anchor.py) | Launch anchor |
+| [wsp_connections.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/wsp_connections.py) | Launch connect |
+| [wsp_count_plan_bench.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/wsp_count_plan_bench.py) | Count plan bench |
+| [wsp_dpo_bestofn_distill.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/wsp_dpo_bestofn_distill.py) | Dpo bestofn distill |
+| [wsp_feedback.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/wsp_feedback.py) | Launch feedback |
+| [wsp_frontier.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/wsp_frontier.py) | Launch relay |
+| [wsp_frontier_eval.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/wsp_frontier_eval.py) | Frontier eval |
+| [wsp_gate_repair.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/wsp_gate_repair.py) | Launch repair |
+| [wsp_imagination.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/wsp_imagination.py) | Launch imagine |
+| [wsp_live_port.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/wsp_live_port.py) | Live port |
+| [wsp_qwen4_surgery_lab.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/wsp_qwen4_surgery_lab.py) | Qwen4 surgery lab |
+| [wsp_recursive_thought_rewriter.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/wsp_recursive_thought_rewriter.py) | Recursive thought rewriter |
+| [wsp_stability.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/wsp_stability.py) | Launch stability |
+| [wsp_stress_bench_v2.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/wsp_stress_bench_v2.py) | Stress bench v2 |
+| [wsp_thinking_lessons.py](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/History/wsp_tools/wsp_thinking_lessons.py) | Thinking lessons |

@@ -41,3 +41,18 @@ def session(path, threads=2, level=None,providers=None):
     return ort.InferenceSession(path if isinstance(path, bytes) else str(path), opts, providers=list(providers))
 
 __all__ = ['sha','digest','read','write','check','session']
+
+def vocab(name, folder=None):
+    """Read a local OCR vocabulary and retain both sentinel tokens."""
+    import os
+    if not isinstance(name,str) or not name or any(c in name for c in "/\\:") or name in (".",".."):
+        raise ValueError("Use a vocabulary name without a path")
+    location=Path(folder or os.environ.get("WSP_VOCAB_DIR") or Path(__file__).parent/"vocab").resolve(strict=True)
+    path=location/(name+".txt")
+    if path.resolve().parent!=location or path.is_symlink():
+        raise ValueError("Vocabularies must stay in the selected directory")
+    return [""]+path.read_text(encoding="utf8").splitlines()+[" "]
+
+def norm(s,code):
+    s=" ".join(s.split())
+    return s.replace(" ","") if code in ("zh","ja") else s

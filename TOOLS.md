@@ -1,12 +1,12 @@
-# Neuron Workshop 210.1 tool directory
+# Neuron Workshop 210.2 tool directory
 
 **Published by Hohasha**
 
-[110 research scripts](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/RESEARCH.md) · [681 historical files](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/HISTORY.md) · [Download both collections](https://huggingface.co/datacrunch/NeuronWorkshop-Surgery/resolve/main/Hohasha-Workshop-Research-and-History.zip?download=true)
+[110 research scripts](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/RESEARCH.md) · [713 historical files](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/HISTORY.md) · [Download both collections](https://huggingface.co/datacrunch/NeuronWorkshop-Surgery/resolve/main/Hohasha-Workshop-Research-and-History.zip?download=true)
 
 Choose a core category below or use Ctrl+F to find a module. Each link opens the corresponding source file. The library includes public APIs and supporting modules used by the application.
 
-[114 commands](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/COMMANDS.md) · [Download the searchable catalog](https://huggingface.co/datacrunch/NeuronWorkshop-Surgery/resolve/main/Workshop-Explorer.html?download=true)
+[117 commands](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/COMMANDS.md) · [Download the searchable catalog](https://huggingface.co/datacrunch/NeuronWorkshop-Surgery/resolve/main/Workshop-Explorer.html?download=true)
 
 Open the downloaded HTML file in your browser to search by task, tool or module. The catalog works offline. Source links open the public repositories.
 
@@ -259,7 +259,7 @@ Open the downloaded HTML file in your browser to search by task, tool or module.
 | [workshop_lab.recovery.splice](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/workshop_lab/recovery/splice.py) | The stored-weight editor accepts named targets and arbitrary layer layouts. |
 | [workshop_lab.recovery.verdict](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/workshop_lab/recovery/verdict.py) | Shared grading functions. |
 | [workshop_lab.recovery.witness](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/workshop_lab/recovery/witness.py) | Independent verification of tokenizer inputs, decoded outputs, masks and checkpoint bytes. |
-| [wsp_tools.tolkio_alphaedit_joiner](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/wsp_tools/tolkio_alphaedit_joiner.py) | Protect known output states while repairing a named linear head. |
+| [wsp_tools.wsp_alphaedit_joiner](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/wsp_tools/wsp_alphaedit_joiner.py) | Protect known output states while repairing a named linear head. |
 | [wsp_tools.wsp_readout](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/wsp_tools/wsp_readout.py) | Identify features in a local encoder or decoder and fit a portable low-rank class head. |
 
 ## Find the first change
@@ -755,7 +755,7 @@ Open the downloaded HTML file in your browser to search by task, tool or module.
 | [workshop_lab.speech.tdt](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/workshop_lab/speech/tdt.py) | Score a supplied token and duration transducer with explicit decoder, joiner and token table bindings. |
 | [wsp_tools.live_results](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/wsp_tools/live_results.py) | Offline result verification. |
 | [wsp_tools.live_rubric](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/wsp_tools/live_rubric.py) | Frozen whole-answer rules from lab187_repair and lab189_chain, isolated for offline replay. |
-| [wsp_tools.tolkio_pulse_audit](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/wsp_tools/tolkio_pulse_audit.py) | Audit recognition scores across sources, conditions and repeated inference passes. |
+| [wsp_tools.wsp_pulse_audit](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/wsp_tools/wsp_pulse_audit.py) | Audit recognition scores across sources, conditions and repeated inference passes. |
 | [wsp_tools.wsp_native_ab](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/wsp_tools/wsp_native_ab.py) | Paired independent model evaluation. |
 | [wsp_tools.wsp_panels](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/wsp_tools/wsp_panels.py) | Immutable correctness panels for screening many model variants. |
 | [wsp_tools.wsp_precision](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/wsp_tools/wsp_precision.py) | Quantify projection leakage and refine stored factors under rounding. |

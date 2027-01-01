@@ -8,7 +8,7 @@ from workshop_core.common import WorkshopError
 from workshop_core.runners import Sequential
 from workshop_core.partition import clusters
 from wsp_tools.wsp_live_surgery import LiveChain
-from wsp_tools.tolkio_pulse_audit import compute_roc_auc,eval_punct_split,volume_panel
+from wsp_tools.wsp_pulse_audit import compute_roc_auc,eval_punct_split,volume_panel
 
 
 class Repair(unittest.TestCase):

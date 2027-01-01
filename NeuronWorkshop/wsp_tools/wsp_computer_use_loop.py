@@ -114,7 +114,7 @@ class ExternalCommandPolicyGuard:
         self,
         screen_w: int = 1920,
         screen_h: int = 1080,
-        allowlisted_apps: Sequence[str] = ("browser", "editor", "calculator", "tolkio_demo"),
+        allowlisted_apps: Sequence[str] = ("browser", "editor", "calculator", "workshop_demo"),
         max_actions_per_task: int = 30,
     ):
         self.screen_w = int(screen_w)

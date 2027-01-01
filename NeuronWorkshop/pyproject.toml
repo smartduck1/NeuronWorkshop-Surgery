@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "neuron-workshop"
-version = "210.1.0"
+version = "210.2.0"
 description = "Local model editing, experiments, replay, reversible checkpoints and native model export"
 requires-python = ">=3.10"
 readme = "README.md"

@@ -98,7 +98,7 @@ def build_dsl_temporal_decoder(tau_sec: float = 30.0) -> CompiledCircuit:
     Inputs [3]:
       0: `dt_since_write` (seconds since last memory write -> drives exact spline decay `exp(-dt/tau)`)
       1: `budget_frac`    (fraction of reasoning/token budget consumed in [0, 1])
-      2: `silence_sec`    (continuous acoustic pause duration in seconds, e.g. Tolkio mic stream)
+      2: `silence_sec`    (continuous acoustic pause duration in seconds, e.g. microphone stream)
 
     Outputs [7]:
       0: `g_explore`   (1 if budget_frac < 0.65)

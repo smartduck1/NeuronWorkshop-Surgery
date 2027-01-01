@@ -402,7 +402,7 @@ class LiveChain:
     @staticmethod
     def repair_head(project,recording,labels,target,layer,**options):
         """Fit on one split, protect named responses and require gains on separate check events."""
-        from .tolkio_alphaedit_joiner import patch_joiner_onnx_weight
+        from .wsp_alphaedit_joiner import patch_joiner_onnx_weight
         return patch_joiner_onnx_weight(project,recording,labels,target,layer,**options)
 
     @staticmethod

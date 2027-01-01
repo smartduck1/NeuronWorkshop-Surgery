@@ -1,4 +1,12 @@
-# HOHASHA Studios · Neuron Workshop 210.1
+# HOHASHA Studios · Neuron Workshop 210.2
+
+## What’s new in 210.2
+
+Open **Checkpoints** in the desktop app to compress, verify and restore entire training runs. The app checks every byte and keeps your original files. Group related versions in one folder to store repeated blocks only once.
+
+[Storage guide](STORAGE.md) · [Application and research agreement](AGREEMENT.md) · [Advanced tools and dependencies](ADVANCED.md)
+
+This release also restores automatic checkpoint collection, vocabulary loading, three synthetic curriculum generators and seven launchers. Generated Python tests in the restored evaluators require a separate interactive unlock and a local Docker engine.
 
 ## First session
 

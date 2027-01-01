@@ -4,9 +4,9 @@
 
 ## Getting started
 
-The [research directory](RESEARCH.md) lists 110 scripts. The [historical directory](HISTORY.md) lists 681 files. Both include tests and supporting code. Twelve archive entries share a destination with an identical file. Additional helpers keep the collections usable without the original workspaces.
+The [research directory](RESEARCH.md) lists 110 scripts. The [historical directory](HISTORY.md) lists 713 files. Both include tests and supporting code. Twelve archive entries share a destination with an identical file. Additional helpers keep the collections usable without the original workspaces.
 
-Download the [combined ZIP](https://huggingface.co/datacrunch/NeuronWorkshop-Surgery/resolve/main/Hohasha-Workshop-Research-and-History.zip?download=true) and extract it in a new folder. It contains the complete Research folder, the History folder, the Chain Trace source needed for the research tests, this guide, both directories and the offline search page. The application ZIPs for 210.1 remain separate.
+Download the [combined ZIP](https://huggingface.co/datacrunch/NeuronWorkshop-Surgery/resolve/main/Hohasha-Workshop-Research-and-History.zip?download=true) and extract it in a new folder. It contains the complete Research folder, the History folder, the Chain Trace source needed for the research tests, this guide, both directories and the offline search page. The source ZIP now includes the application. Read the [agreement](AGREEMENT.md) and [advanced setup guide](ADVANCED.md) before running these scripts.
 
 Open Workshop-Explorer.html to search by name, topic or file path. It can search offline. Following a source link requires internet access.
 
@@ -44,6 +44,6 @@ Audit188 can also use ONNX, ONNX Runtime, gguf and zstandard. Some Dory revision
 - Run only the operation you need, in a fresh working directory. Some scripts write files, start local processes or use hardware such as microphones and cameras. Read their options first.
 - Use copies of trusted checkpoints. Keep the original results for comparison. Some archived commands expect their own working tree and can overwrite outputs.
 - WSP_AI_ROOT selects a working directory for native tools. WSP192_HOME through WSP200_HOME select individual Dory experiment directories. Older scripts may look under a NeuronWorkshop folder in the current user's home directory. Redirect those paths to disposable folders before running a study.
-- For the joint and Qwen LoRA trainers, set WSP_CURRICULUM to a JSON list of objects with a domain string and a spans list. Each span contains a text string and a boolean that selects training tokens. The spectral tool-use trainer accepts a list of prompt and solution pairs. Supply your own inputs.
+- To override the synthetic examples in the joint and Qwen LoRA trainers, set WSP_CURRICULUM to a JSON list of objects with a domain string and a spans list. Each span contains a text string and a boolean that selects training tokens. The spectral tool-use trainer accepts a list of prompt and solution pairs. Supply your own inputs.
 - For fresh192.py prepare, the first directory contains twenty non-silent mono WAV files, 8-0.wav through 8-9.wav and 9-0.wav through 9-9.wav.
 - The source archive contains no checkpoints, original training collections, experiment outputs, compiled runtimes or installed dependencies. Obtain compatible dependencies separately and respect their distribution terms.

@@ -1,6 +1,6 @@
 @echo off
 setlocal DisableDelayedExpansion
-title Neuron Workshop 210.1
+title Neuron Workshop 210.2
 echo HOHASHA Studios. Leave this window open while using Workshop.
 pushd "%~dp0" || exit /b 1
 call ".\workshop.cmd" studio

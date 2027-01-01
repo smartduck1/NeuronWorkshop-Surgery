@@ -20,5 +20,5 @@ set "TMP=%TEMP%"
 "%BASE%Runtime\python.exe" -I -B -X utf8 "%BASE%NeuronWorkshop\workshop.py" %*
 exit /b %errorlevel%
 :missing
-echo Extract the full NeuronWorkshop-210.1-Surgery-Windows-x64-CPU.zip before running this command. 1>&2
+echo Extract the full NeuronWorkshop-210.2-Surgery-Windows-x64-CPU.zip before running this command. 1>&2
 exit /b 2

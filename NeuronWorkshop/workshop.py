@@ -1,4 +1,4 @@
-"""Neuron Workshop 210.1 by HOHASHA Studios. Use lab, capture, find, self-test or the core commands. Run first-run for a complete independent edit, test, bake and recovery."""
+"""Neuron Workshop 210.2 by HOHASHA Studios. Use lab, capture, find, self-test or the core commands. Run first-run for a complete independent edit, test, bake and recovery."""
 
 from pathlib import Path
 import argparse, json, sys
@@ -17,8 +17,9 @@ def command_parser(*,prog=None):
     parser = argparse.ArgumentParser(prog=prog,description=__doc__)
     commands = parser.add_subparsers(dest="action")
     from workshop_core.cli import add_commands
-    parser.add_argument("--version", action="version", version="Neuron Workshop 210.1 (208 core)")
+    parser.add_argument("--version", action="version", version="Neuron Workshop 210.2 (208 core)")
     add_commands(commands)
+    commands.add_parser("checkpoint",help="Lossless storage for checkpoint files and folders. Use checkpoint --help")
     tools = commands.add_parser(
         "tools", help="search by purpose, API or Live Surgery method without importing PyTorch"
     )
@@ -545,6 +546,13 @@ def unpack(folder):
 
 def entrypoint():
     try:
+        args=sys.argv[1:]
+        if args and args[0] not in ("studio","--help","-h","--version","verify") and not (len(args)==2 and args[1] in ("--help","-h")):
+            from workshop_core.terms import require_agreement
+            require_agreement()
+        if args[:1]==["checkpoint"]:
+            from workshop_core.checkpoints import cli
+            return cli(args[1:])
         from portable_tools import dispatch
         if not dispatch(sys.argv[1:]):
             main()

@@ -521,6 +521,9 @@ class Studio:
 
     def _run(self,d):
         action=d["action"]
+        if action.startswith("checkpoint_"):
+            from .checkpoints import studio
+            return studio(self,d)
         if action=="inventory":return self._inventory()
         if action=="catalog210":
             from portable_tools import search

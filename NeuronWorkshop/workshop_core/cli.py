@@ -927,7 +927,7 @@ def execute(args):
         from workshop_lab.chain.vote_guard import from_plan
         return from_plan(j,args.plan,parent=_resolve(j,args.parent))
     if op=="repair-head":
-        from wsp_tools.tolkio_alphaedit_joiner import patch_joiner_onnx_weight
+        from wsp_tools.wsp_alphaedit_joiner import patch_joiner_onnx_weight
         settings=load(args.settings)
         require(type(settings)is dict and not set(settings).intersection(["project","recording","parent"]),
                 "Choose model and parent on the command line")

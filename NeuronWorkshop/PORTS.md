@@ -180,12 +180,12 @@ For precise name-level details, open the migration tab in the library. The follo
 | `lab186/voice_assets_186.py` | Research workflow | `workshop_core.media` |
 | `lab186/wsp_cases.py` | Research workflow | `workshop_core.media` |
 | `lab186/wsp_confirm.py` | Research workflow | `workshop_core.evaluation` |
-| `lab186/wsp_design.py` | Research workflow | `wsp_tools.tolkio_alphaedit_joiner` |
+| `lab186/wsp_design.py` | Research workflow | `wsp_tools.wsp_alphaedit_joiner` |
 | `lab186/wsp_device.py` | Device harness | `wsp_tools.wsp_native_ab` |
 | `lab186/wsp_difficulty.py` | Selected APIs | `workshop_lab.speech.difficulty` |
 | `lab186/wsp_distribution.py` | Provider integration | `workshop_core.delivery` |
 | `lab186/wsp_front.py` | Selected APIs | `workshop_lab.device.front` |
-| `lab186/wsp_gain.py` | Research workflow | `wsp_tools.tolkio_alphaedit_joiner` |
+| `lab186/wsp_gain.py` | Research workflow | `wsp_tools.wsp_alphaedit_joiner` |
 | `lab186/wsp_guard.py` | Research workflow | `workshop_core.evaluation` |
 | `lab186/wsp_history.py` | Selected APIs | `workshop_lab.device.history` |
 | `lab186/wsp_identity.py` | Research workflow | `workshop_core.partition` |
@@ -224,7 +224,7 @@ For precise name-level details, open the migration tab in the library. The follo
 | `lab187_sweep/wsp_pages.py` | Selected APIs | `workshop_lab.sweep.pages` |
 | `lab187_sweep/wsp_store.py` | Named APIs retained | `workshop_lab.vision.store` |
 | `lab187_sweep/wsp_stress.py` | Research workflow | `workshop_core.campaign` |
-| `lab187_sweep/wsp_verify_heads.py` | Research workflow | `wsp_tools.tolkio_alphaedit_joiner` |
+| `lab187_sweep/wsp_verify_heads.py` | Research workflow | `wsp_tools.wsp_alphaedit_joiner` |
 
 ### Evidence
 
@@ -504,8 +504,8 @@ For precise name-level details, open the migration tab in the library. The follo
 | `test_avds.py` | Earlier test | `wsp_tools.wsp_live_surgery` |
 | `test_local_project_suite.py` | Earlier test | `wsp_tools.wsp_live_surgery` |
 | `test_wsp_lab.py` | Earlier test | `wsp_tools.wsp_live_surgery` |
-| `tolkio_alphaedit_joiner.py` | Named APIs retained | `wsp_tools.tolkio_alphaedit_joiner` |
-| `tolkio_pulse_audit.py` | Selected APIs | `wsp_tools.tolkio_pulse_audit` |
+| `wsp_alphaedit_joiner.py` | Named APIs retained | `wsp_tools.wsp_alphaedit_joiner` |
+| `wsp_pulse_audit.py` | Selected APIs | `wsp_tools.wsp_pulse_audit` |
 | `train_lid_v2.py` | Research workflow | `workshop_core.media` |
 | `tts_xray_opt.py` | Named APIs retained | `wsp_tools.tts_xray_opt` |
 | `verify_3d_calc_and_2pass_live.py` | Research workflow | `workshop_core.evaluation` |
@@ -616,7 +616,7 @@ For precise name-level details, open the migration tab in the library. The follo
 | `lab197_world/fit_echo197.py` | Study-specific | `workshop_lab.world.plan197` |
 | `lab197_world/fit_fall197.py` | Study-specific | `workshop_lab.world.plan197` |
 | `lab197_world/fit_future197.py` | Study-specific | `workshop_lab.world.plan197` |
-| `lab197_world/fit_revision197.py` | Research workflow | `wsp_tools.tolkio_alphaedit_joiner` |
+| `lab197_world/fit_revision197.py` | Research workflow | `wsp_tools.wsp_alphaedit_joiner` |
 | `lab197_world/fit_transfer197.py` | Study-specific | `workshop_lab.world.plan197` |
 | `lab197_world/future197.py` | Selected APIs | `workshop_lab.world.future197` |
 | `lab197_world/games197.py` | Selected APIs | `workshop_lab.world.games197` |
@@ -694,12 +694,12 @@ For precise name-level details, open the migration tab in the library. The follo
 | `lab187/wsp_device.py` | Device harness | `wsp_tools.wsp_native_ab` |
 | `lab187/wsp_distribution.py` | Selected APIs | `workshop_lab.storage.distribution` |
 | `lab187/wsp_fingerprint.py` | Selected APIs | `workshop_lab.storage.fingerprint` |
-| `lab187/wsp_gain.py` | Research workflow | `wsp_tools.tolkio_alphaedit_joiner` |
+| `lab187/wsp_gain.py` | Research workflow | `wsp_tools.wsp_alphaedit_joiner` |
 | `lab187/wsp_gate.py` | Selected APIs | `workshop_lab.storage.gate` |
 | `lab187/wsp_history.py` | Selected APIs | `workshop_lab.storage.history` |
 | `lab187/wsp_impact.py` | Named APIs retained | `workshop_lab.device.impact` |
 | `lab187/wsp_plan.py` | Named APIs retained | `workshop_lab.storage.plan` |
-| `lab187/wsp_pool.py` | Research workflow | `wsp_tools.tolkio_alphaedit_joiner` |
+| `lab187/wsp_pool.py` | Research workflow | `wsp_tools.wsp_alphaedit_joiner` |
 | `lab187/wsp_probe.py` | Research workflow | `workshop_core.evaluation` |
 | `lab187/wsp_reuse.py` | Selected APIs | `workshop_lab.storage.reuse` |
 | `lab187/wsp_store.py` | Named APIs retained | `workshop_lab.vision.store` |
@@ -787,7 +787,7 @@ For precise name-level details, open the migration tab in the library. The follo
 | `lab_next/wsp_distribution.py` | Selected APIs | `workshop_lab.storage.distribution` |
 | `lab_next/wsp_factorial.py` | Research workflow | `workshop_core.partition` |
 | `lab_next/wsp_followup.py` | Research workflow | `workshop_core.partition` |
-| `lab_next/wsp_gain.py` | Research workflow | `wsp_tools.tolkio_alphaedit_joiner` |
+| `lab_next/wsp_gain.py` | Research workflow | `wsp_tools.wsp_alphaedit_joiner` |
 | `lab_next/wsp_gate.py` | Selected APIs | `workshop_lab.storage.gate` |
 | `lab_next/wsp_guard.py` | Selected APIs | `workshop_lab.speech.guard` |
 | `lab_next/wsp_history.py` | Selected APIs | `workshop_lab.storage.history` |
@@ -820,7 +820,7 @@ For precise name-level details, open the migration tab in the library. The follo
 | `lab185/wsp_reprobe.py` | Research workflow | `workshop_core.media` |
 | `lab185/wsp_reserve.py` | Selected APIs | `workshop_lab.speech.reserve` |
 | `lab185/wsp_review.py` | Research workflow | `workshop_core.campaign` |
-| `lab185/wsp_specialists.py` | Research workflow | `wsp_tools.tolkio_alphaedit_joiner` |
+| `lab185/wsp_specialists.py` | Research workflow | `wsp_tools.wsp_alphaedit_joiner` |
 | `lab185/wsp_speechset.py` | Research workflow | `workshop_core.media` |
 | `lab185/wsp_stabilize.py` | Selected APIs | `workshop_lab.speech.stabilize` |
 | `lab185/wsp_tdt.py` | Selected APIs | `workshop_lab.speech.tdt` |

@@ -50,7 +50,62 @@ const glyphs={
 };
 const icon=k=>k?`<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${glyphs[k]}"/></svg>`:"";
 glyphs.research=glyphs.campaigns;
-const sections={projects:"Projects",overview:"Overview",tensors:"Weights",surgery:"Live Surgery",research:"Research lab",campaigns:"Campaigns",evidence:"Evidence",finalize:"Finalize",library:"Tool library",guide:"Quick guide"};
+glyphs.checkpoints="M3 8h18v13H3zM2 3h20v5H2zM9 12h6";
+let checkpointData, checkpointResult, checkpointName="";
+function checkpointPage(){
+ const {sources,archives,inputPath,archivePath}=checkpointData;
+ const pick=a=>a.length?a.map(k=>[k,k]):[["","None available"]];
+ const result=checkpointResult;
+ const saving=result?.saved;
+ const pct=result?.original?(100*Math.abs(saving)/result.original).toFixed(1)+"%":"";
+ const card=result?panel(result.status,pad(`<div class="row">${tag("Verified","good")}<strong>${E(result.name)}</strong></div>
+ <div>${E(singular(result.files,"file"))} · ${bytes(result.original)} original → ${bytes(result.stored)} archived</div>
+ <div><strong>${saving>=0?bytes(saving)+" smaller":bytes(-saving)+" larger"} ${pct?"("+pct+")":""}</strong></div>
+ <small>${bytes(result.reused)} of repeated blocks stored once · ${num(result.deltas)} difference blocks</small>`)):"";
+ return head("Checkpoints","Archive full models and training runs without changing a single byte.",btn("cp-refresh","Refresh"),"Lossless storage")+card+
+ panel("Create an archive",pad(`<p>Place a checkpoint or a folder of related versions in Inputs. Every file in the selected folder is included. Keep private files separate.</p>
+ <code>${E(inputPath)}</code>${field("cp-source",pick(sources),"","Checkpoint file or folder")}${input("cp-name","New archive name","","Training run 01")}
+ <div class="row">${btn("cp-pack","Compress and verify","","alt","",!sources.length)}<small>Saved as .nwcp</small></div>
+ <small>Workshop compares the archive with the original files and keeps both. Already compressed files may grow slightly.</small>`))+
+ panel("Verify or restore",pad(`<code>${E(archivePath)}</code>${field("cp-archive",pick(archives),checkpointName,"Saved archive")}
+ ${input("cp-folder","New folder in Inputs","","Restored run")}
+ <div class="row">${btn("cp-verify","Verify archive","","","",!archives.length)}${btn("cp-restore","Restore files","","","",!archives.length)}</div>
+ <small>Existing files and folders are never overwritten. Keep independent backups.</small>`));
+}
+async function checkpointAction(k){
+ if(k==="cp-refresh"){checkpointResult=null;return go("checkpoints",false);}
+ const pack=k==="cp-pack",restore=k==="cp-restore";
+ const source=$("cp-source").value,destination=val("cp-folder"),name=val("cp-name");
+ if(pack&&!name)throw Error("Enter a new archive name.");
+ if(restore&&!destination)throw Error("Enter a new folder name.");
+ const archive=pack?name.replace(/\.nwcp$/i,"")+".nwcp":$("cp-archive").value;
+ const stat=await api(pack?"checkpoint_pack":restore?"checkpoint_restore":"checkpoint_verify",{source,destination,archive});
+ checkpointName=archive;
+ checkpointResult={...stat,name:restore?destination:archive,status:pack?"Archive created":restore?"Files restored":"Archive verified"};
+ await go("checkpoints");
+}
+async function applicationAgreement(){
+ const info=await api("terms");
+ if(info.accepted)return true;
+ modal.innerHTML=pad(`<div class="eyebrow">Hohasha · Neuron Workshop</div><h2 id="title">Application and research agreement</h2>
+ ${info.text.split("\n\n").map(t=>"<p>"+E(t)+"</p>").join("")}
+ <small>Only the agreement version is saved locally. No acceptance data is sent.</small>
+ <label class="row"><input type="checkbox" id="terms-check">I have read and agree to these terms.</label>
+ <div class="row"><button class="btn" id="terms-exit">Decline</button><button class="btn accent" disabled id="terms-next">Accept and continue</button></div>`);
+ modal.showModal();
+ const yes=await new Promise(resolve=>{
+   modal.addEventListener("close",()=>resolve(false),{once:true});
+   $("terms-exit").onclick=()=>resolve(false);
+   $("terms-check").onchange=e=>$("terms-next").disabled=!e.target.checked;
+   $("terms-next").onclick=()=>resolve($("terms-check").checked);
+ });
+ close();
+ if(yes)return await api("terms_accept",{agree:true,key:info.key});
+ el.innerHTML=pad("<h1>Workshop closed</h1><p>No research operation started. Close this window or reload to review the agreement.</p>");
+ return false;
+}
+
+const sections={projects:"Projects",...(!file&&!drive?{checkpoints:"Checkpoints"}:{}),overview:"Overview",tensors:"Weights",surgery:"Live Surgery",research:"Research lab",campaigns:"Campaigns",evidence:"Evidence",finalize:"Finalize",library:"Tool library",guide:"Quick guide"};
 const workspace=["overview","tensors","surgery","research","campaigns","evidence","finalize"];
 const action=(k,v="")=>`data-action="${E(k)}" data-value="${E(v)}"`;
 const btn=(k,title,ico="",type="",v="",disabled=false)=>`<button type="button" class="btn ${type}" ${action(k,v)} ${disabled?"disabled":""}>${icon(ico)}${E(title)}</button>`;
@@ -209,7 +264,7 @@ function chrome() {
 function render(scroll=false){
  if(!current&&workspace.includes(page))page="projects";
  chrome();
- el.innerHTML=({projects,overview,tensors,surgery,research:researchPage,campaigns,evidence,finalize:()=>finalize(detached),library:libraryPage,guide})[page]();
+ el.innerHTML=({projects,checkpoints:checkpointPage,overview,tensors,surgery,research:researchPage,campaigns,evidence,finalize:()=>finalize(detached),library:libraryPage,guide})[page]();
  if(page==="library")updateLibrary(true);
  if(scroll){window.scrollTo(0,0);el.focus({preventScroll:true});$("nav").querySelector('[aria-current="page"]')?.scrollIntoView({block:"nearest",inline:"nearest"});}
 }
@@ -255,6 +310,7 @@ function readLocation(){
  return coord;
 }
 async function go(k,scroll=true) {
+ if(k==="checkpoints")checkpointData=await api("checkpoint_list");
  if(!Object.hasOwn(sections,k))return;
  if(k==="evidence"&&reportName&&!report&&mode==="reports")await loadReport(reportName);
  if(k==="tensors"&&!heat&&target&&!isArchive()&&data.model.items.find(x=>x.name===target)?.editable)await loadMap();
@@ -1359,6 +1415,7 @@ async function runCampaign(k) {
 }
 const labels={reviewRun:"Rechecking every saved answer",reviewDraft:"Checking the proposed wording",reviewUse:"Creating a validation draft",parity:"Rechecking both reports and comparing passes",repeatReady:"Checking the original test",forecastRun:"Encoding proposed strengths",forecastStage:"Verifying each stored coordinate",trialSetup:"Checking available storage families",trialRun:"Testing export, reload and exact recovery on temporary copies",rescue:"Reconstructing and verifying the original files",rescue_check:"Verifying private recovery data",layerRun:"Mapping stored connections and checking files",layerTensor:"Inspecting stored weights",batchStage:"Staging independent checkpoints",exercise:"Verifying the example and running it on local sample data",sweep:"Evaluating strengths and replaying eligible changes",measurePath:"Measuring linear path gains",diagnose:"Checking matched trials",matrix:"Reading stored connections",crossfit:"Learning cross-stream weights",connect:"Connecting streams",influence:"Measuring output responses",seal:"Checking source and packaging changes",carry:"Verifying model transfer",record:"Measuring repeated activations",pair:"Matching recorded channels",challenge:"Preparing questions",create:"Indexing the model",example:"Training and scoring both branches",probe:"Comparing live outputs",apply:"Staging changes",tensor:"Inspecting stored weights",grade:"Scoring all checkpoints",report:"Checking the report",bake:"Writing and checking the model",undo:"Restoring a separate copy",campaign:"Measuring trials",harvest:"Collecting training examples",confirm:"Testing frozen weights",branch:"Verifying branch",verify:"Checking saved files",open:"Reading the project",diff:"Comparing checkpoints"};
 async function handle(k,v,node){
+ if(k.startsWith("cp-"))return checkpointAction(k);
  if(drive&&k.startsWith("drive"))return drive.handle(k,v);
  switch(k){
  case "go":return go(v);
@@ -1882,7 +1939,7 @@ async function searchLab(){
 }
 
 async function start(){
- try {inv=await api("inventory");if(file&&document.body.dataset.start==="library")page="library";render();}
+ try {if(!file&&!drive&&!(await applicationAgreement()))return;inv=await api("inventory");if(file&&document.body.dataset.start==="library")page="library";render();}
  catch(e){
    $("rail").style.display="none";$("page").style.marginLeft="0";$("top").style.display="none";
    if(drive){el.innerHTML=`<div class="panel noserver stack"><h2>Could not start offline Workshop</h2><p>${E(e.message)}</p><p>Use a current browser that supports WebAssembly and local workers, or open the desktop edition.</p></div>`;return;}
