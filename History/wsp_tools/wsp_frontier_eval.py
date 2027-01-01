@@ -192,8 +192,13 @@ def _run_sandboxed_py(
         "    import sympy as sp\n"
         "    from sympy import symbols, Symbol, var, Eq, solve, nsolve, simplify, expand, factor, Rational, I, Abs, primerange, isprime, factorint, divisors, totient, Poly, interpolate, Point, Line, Circle\n"
         "    primes = primerange\n"
-        "except Exception:\n"
-        "    pass\n"
+        "except ImportError:\n"
+        "    def primerange(a, b=None):\n"
+        "        if b is None: a, b = 2, a\n"
+        "        for n in range(max(2, a), b):\n"
+        "            if all(n % i for i in range(2, math.isqrt(n) + 1)):\n"
+        "                yield n\n"
+        "    primes = primerange\n"
     )
     # Replay prior successful blocks silently (suppressing their stdout so only current block prints!)
     replay_src = ""

@@ -15,6 +15,8 @@ For the Audit188 vocabulary loader set WSP_VOCAB_DIR to the folder containing on
 
 Review the source and use a disposable account with no private files or credentials. The historical Python evaluators require a local Linux Docker engine with [Docker Desktop for Windows](https://docs.docker.com/desktop/setup/install/windows-install/) or [Docker Engine for Linux](https://docs.docker.com/engine/install/). Before starting, obtain the pinned Python 3.13 Alpine image.
 
+For the Frontier evaluation example, use the [current research source ZIP](https://huggingface.co/datacrunch/NeuronWorkshop-Surgery/resolve/main/Hohasha-Workshop-Research-and-History.zip?download=true) in a new directory. It supplies a standard-library fallback for the example’s number sequence. The original 210.2 archive expects SymPy inside the container for this example. The host needs the research dependencies described in [Studies](STUDIES.md).
+
     docker pull python@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e
     python History/wsp_tools/wsp_frontier_eval.py --verify
 
