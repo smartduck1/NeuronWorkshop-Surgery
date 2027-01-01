@@ -2,7 +2,9 @@
 
 **Published by Hohasha**
 
-Choose a category below or use Ctrl+F to find a module. Each link opens the corresponding source file. The library includes public APIs and supporting modules used by the application.
+[110 research scripts](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/RESEARCH.md) · [681 historical files](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/HISTORY.md) · [Download both collections](https://huggingface.co/datacrunch/NeuronWorkshop-Surgery/resolve/main/Hohasha-Workshop-Research-and-History.zip?download=true)
+
+Choose a core category below or use Ctrl+F to find a module. Each link opens the corresponding source file. The library includes public APIs and supporting modules used by the application.
 
 [114 commands](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/COMMANDS.md) · [Download the searchable catalog](https://huggingface.co/datacrunch/NeuronWorkshop-Surgery/resolve/main/Workshop-Explorer.html?download=true)
 

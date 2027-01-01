@@ -6,9 +6,15 @@ Neuron Workshop is a local toolkit for inspecting neural network weights, tracin
 
 The tool library includes **636 Python modules across 24 categories**. The terminal guide covers **114 command forms**. Many modules work together inside the same workflow.
 
-[Browse all 636 modules](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md) · [114 commands](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/COMMANDS.md) · [Download the searchable catalog](https://huggingface.co/datacrunch/NeuronWorkshop-Surgery/resolve/main/Workshop-Explorer.html?download=true)
+[636 core modules](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md) · [114 commands](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/COMMANDS.md) · [Search all collections offline](https://huggingface.co/datacrunch/NeuronWorkshop-Surgery/resolve/main/Workshop-Explorer.html?download=true)
 
 Open the downloaded HTML file in your browser to search by task, tool or module. The catalog works offline. Source links open the public repositories.
+
+## Research and historical tools
+
+[110 research scripts](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/RESEARCH.md) · [681 historical files](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/HISTORY.md) · [Download both collections](https://huggingface.co/datacrunch/NeuronWorkshop-Surgery/resolve/main/Hohasha-Workshop-Research-and-History.zip?download=true)
+
+Start with regression tracing, transfer tests or earlier model repair workflows. The research and historical files are a separate source collection. The original Windows and source downloads still contain the 210.1 application.
 
 ## Find a tool
 
@@ -91,6 +97,6 @@ NumPy is sufficient for the first-run example. Some formats and experiments also
 
 Use a retained copy of your original checkpoint. Keep evaluation features and IDs separate from training data. An improvement on a fixed feature panel can disappear when the entire model runs. Check the exported model on representative independent data and inspect each regression. Only run model files and extensions you trust.
 
-This tools edition includes the 210.1 research lab, its required numerical modules and the Workshop 208 core. The historical research archive, private checkpoints, training inputs and user workspaces are excluded. Some older reference material describes other editions. Use the commands in this guide for this package.
+This tools edition includes the 210.1 research lab, its required numerical modules and the Workshop 208 core. The supplemental source collection is linked above. Supply your own experiment inputs and checkpoints. Some older reference material describes other editions. Use the commands in this guide for this package.
 
 Third-party components retain their own notices. The Windows package includes runtime licenses and additional notices in `Runtime` and `Notices`. The browser components include [browser notices](NeuronWorkshop/clients/Browser-notices.txt) and [ONNX notices](NeuronWorkshop/clients/Browser-ONNX-notices.txt).

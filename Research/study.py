@@ -147,6 +147,18 @@ def chain_module():
     import importlib
 
     source = ROOT / "NeuronWorkshop-208.zip"
+    if not source.exists():
+        # The public checkout ships the exact Chain Trace source from the original archive.
+        import types
+        provider = ROOT.parent / "NeuronWorkshop" / "wsp_tools" / "wsp_chaintrace.py"
+        target = provider.read_bytes().replace(b"\r\n", b"\n")
+        checksum = hashlib.sha256(target).hexdigest()
+        if checksum != "6f47a5f6710935ce4cb975705b010d8a44c340d604a278e2ef47f1fea684dd24":
+            raise ValueError("Unexpected Chain Trace source")
+        module = types.ModuleType("wsp_chaintrace")
+        module.__file__ = str(provider)
+        exec(compile(target, str(provider), "exec"), module.__dict__)
+        return module, checksum
     if (
         file_hash(source)
         != "40a9b9d3b53b76c19be97fa14f016aec1ce9533f19100cb0c6f7eeee7919c847"
