@@ -35,7 +35,7 @@ Browse the source folders for [model editing and inspection](https://github.com/
 
 ## Download Neuron Workshop
 
-[Windows x64 · CPU](https://github.com/smartduck1/NeuronWorkshop-Surgery/releases/download/v210.2/NeuronWorkshop-210.2-Surgery-Windows-x64-CPU.zip)  ·  [Source ZIP](https://github.com/smartduck1/NeuronWorkshop-Surgery/releases/download/v210.2/NeuronWorkshop-210.2-Surgery-Source.zip)  ·  [SHA-256 checksums](https://github.com/smartduck1/NeuronWorkshop-Surgery/releases/download/v210.2/SHA256SUMS.txt)  ·  [Hugging Face mirror](https://huggingface.co/datacrunch/NeuronWorkshop-Surgery)
+[Windows x64 · CPU](https://huggingface.co/datacrunch/NeuronWorkshop-Surgery/resolve/v210.2/NeuronWorkshop-210.2-Surgery-Windows-x64-CPU.zip?download=true)  ·  [Source ZIP](https://github.com/smartduck1/NeuronWorkshop-Surgery/releases/download/v210.2/NeuronWorkshop-210.2-Surgery-Source.zip)  ·  [SHA-256 checksums](https://github.com/smartduck1/NeuronWorkshop-Surgery/releases/download/v210.2/SHA256SUMS.txt)  ·  [Hugging Face mirror](https://huggingface.co/datacrunch/NeuronWorkshop-Surgery)
 
 The Windows ZIP includes the runtime. Both ZIPs include the same application source. In the extracted folder, open `NeuronWorkshop/TOOLBOX.html` to browse the built-in tool library.
 
