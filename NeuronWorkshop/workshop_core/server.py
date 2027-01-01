@@ -141,7 +141,7 @@ def serve(folder,*,inputs=None,trusted=False,port=0,launch=True,engines=None):
     """Start a foreground session. Ctrl+C closes the listener without deleting any workspace files."""
     studio=Studio(folder,inputs=inputs,trusted=trusted,engines=engines)
     with LocalServer(studio,port=port)as server:
-        print("Neuron Workshop 210.2 · local session",flush=True)
+        print("Neuron Workshop 210.3 · local session",flush=True)
         print("Inputs   ",studio.inputs,flush=True)
         print("Workspace",studio.root,flush=True)
         for name,p in (engines or {}).items():

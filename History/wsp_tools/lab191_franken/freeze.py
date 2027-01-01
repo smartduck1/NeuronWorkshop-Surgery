@@ -21,7 +21,7 @@ def sha(path):
             h.update(part)
     return h.hexdigest()
 
-def freeze(where, source=None):
+def freeze(where, source=None, *, loose=False):
     root=Path(source or os.environ.get("WSP_MODEL_DIR") or Path.home()/"NeuronWorkshop"/"models").expanduser().absolute()
     dest=Path(where).absolute()
     from workshop_core.checkpoints import _scan
@@ -50,6 +50,10 @@ def freeze(where, source=None):
             if group:
                 chosen[key]=group+"/"+"/".join(parts[i+1:])
                 break
+    if not loose:
+        from workshop_core.checkpoints import collect
+        roles={k:chosen.get(k,"models/"+k)for k in paths}
+        return collect(root,dest,roles=roles)
     record={}
     with publish_dir(dest) as tmp:
         for key,(f,size,*_) in paths.items():
@@ -72,7 +76,12 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("where")
     parser.add_argument("--source",help="Local folder containing models and sidecars")
+    parser.add_argument("--loose",action="store_true",help="Write a working directory for legacy experiments")
     args=parser.parse_args()
     from workshop_core.terms import require_agreement
     require_agreement()
-    print("Verified",len(freeze(args.where,args.source)),"files")
+    result=freeze(args.where,args.source,loose=args.loose)
+    if args.loose:
+        print("Verified",len(result),"files")
+    else:
+        print(json.dumps(result,indent=2))

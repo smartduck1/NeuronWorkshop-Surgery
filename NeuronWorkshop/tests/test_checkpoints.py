@@ -56,5 +56,29 @@ class Collections(unittest.TestCase):
             self.assertFalse(self.dest.exists())
             self.assertFalse((self.root/"escape").exists())
 
+
+    def test_automatic_collection(self):
+        f=self.source/"latest.bin"
+        f.write_bytes(b"checkpoint"*100)
+        stat=c.collect(self.source)
+        a=Path(stat.pop("archive"))
+        self.assertEqual(a.parent,self.root)
+        self.assertEqual(a.suffix,".nwcp")
+        self.assertEqual(stat,c.restore(a,self.dest))
+        self.assertEqual(f.read_bytes(),(self.dest/f.name).read_bytes())
+        with self.assertRaises((OSError,ValueError)):
+            c.collect(self.source,a)
+        with self.assertRaises((OSError,ValueError)):
+            c.collect(self.source,self.source/"bad")
+
+    def test_collector_manifest(self):
+        f=self.source/"v6.onnx"
+        f.write_bytes(b"checkpoint")
+        stat=c.collect(self.source,self.archive,roles={f.name:"ocr.onnx"})
+        self.assertTrue(stat["verified"])
+        c.restore(self.archive,self.dest)
+        self.assertEqual(f.read_bytes(),(self.dest/"ocr.onnx").read_bytes())
+        self.assertIn(hashlib.sha256(f.read_bytes()).hexdigest(),(self.dest/"sources.json").read_text("utf-8"))
+
 if __name__=="__main__":
     unittest.main()

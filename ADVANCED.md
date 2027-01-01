@@ -5,9 +5,10 @@ Read the [application and research agreement](AGREEMENT.md) before use. Start a 
 ## Checkpoint collection
 
     python History/wsp_tools/lab191_franken/freeze.py snapshots/run01 --source models
-    python NeuronWorkshop/workshop.py checkpoint pack snapshots/run01 backups/run01.nwcp
+    python NeuronWorkshop/workshop.py checkpoint verify snapshots/run01.nwcp
+    python NeuronWorkshop/workshop.py checkpoint restore snapshots/run01.nwcp working/run01
 
-Select a local models directory. The collector automatically gathers its files, including matching OCR, language identification, speech, image, TTS and Dory checkpoints. It creates a separate verified snapshot with a sources.json manifest. The source can also be selected with WSP_MODEL_DIR. Without a setting it looks in NeuronWorkshop/models under your home directory. To save temporary space, pack your existing folder directly instead.
+Select a local models directory. The collector automatically gathers its files, including matching OCR, language identification, speech, image, TTS and Dory checkpoints. It writes a verified .nwcp archive with a sources.json manifest and the expected model paths. Use --loose only if a legacy experiment needs an unpacked folder immediately. The source can also be selected with WSP_MODEL_DIR. Without a setting it looks in NeuronWorkshop/models under your home directory. To save temporary space, pack your existing folder directly instead.
 
 For the Audit188 vocabulary loader set WSP_VOCAB_DIR to the folder containing one UTF-8 text file per vocabulary. The historical joint, Qwen and tool-use trainers include programmatic examples. To supply your own examples, set WSP_CURRICULUM to a JSON file as described in [Studies](STUDIES.md).
 
@@ -15,7 +16,7 @@ For the Audit188 vocabulary loader set WSP_VOCAB_DIR to the folder containing on
 
 Review the source and use a disposable account with no private files or credentials. The historical Python evaluators require a local Linux Docker engine with [Docker Desktop for Windows](https://docs.docker.com/desktop/setup/install/windows-install/) or [Docker Engine for Linux](https://docs.docker.com/engine/install/). Before starting, obtain the pinned Python 3.13 Alpine image.
 
-For the Frontier evaluation example, use the [current research source ZIP](https://huggingface.co/datacrunch/NeuronWorkshop-Surgery/resolve/main/Hohasha-Workshop-Research-and-History.zip?download=true) in a new directory. It supplies a standard-library fallback for the example’s number sequence. The original 210.2 archive expects SymPy inside the container for this example. The host needs the research dependencies described in [Studies](STUDIES.md).
+The Frontier replay example works with the pinned Python image. The host still needs the research dependencies described in [Studies](STUDIES.md).
 
     docker pull python@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e
     python History/wsp_tools/wsp_frontier_eval.py --verify

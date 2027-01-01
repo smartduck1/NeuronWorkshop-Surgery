@@ -1,4 +1,4 @@
-"""Neuron Workshop 210.2 by HOHASHA Studios. Use lab, capture, find, self-test or the core commands. Run first-run for a complete independent edit, test, bake and recovery."""
+"""Neuron Workshop 210.3 by HOHASHA Studios. Use lab, capture, find, self-test or the core commands. Run first-run for a complete independent edit, test, bake and recovery."""
 
 from pathlib import Path
 import argparse, json, sys
@@ -17,7 +17,7 @@ def command_parser(*,prog=None):
     parser = argparse.ArgumentParser(prog=prog,description=__doc__)
     commands = parser.add_subparsers(dest="action")
     from workshop_core.cli import add_commands
-    parser.add_argument("--version", action="version", version="Neuron Workshop 210.2 (208 core)")
+    parser.add_argument("--version", action="version", version="Neuron Workshop 210.3 (208 core)")
     add_commands(commands)
     commands.add_parser("checkpoint",help="Lossless storage for checkpoint files and folders. Use checkpoint --help")
     tools = commands.add_parser(

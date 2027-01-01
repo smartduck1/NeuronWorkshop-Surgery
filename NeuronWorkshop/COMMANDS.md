@@ -1,6 +1,6 @@
 # Terminal reference for Neuron Workshop 208
 
-These 117 command forms come directly from this edition’s argument parser. Open **Tool library → Commands** to fill in arguments and copy a command for your shell. Use a new output path for each result.
+These 118 command forms come directly from this edition’s argument parser. Open **Tool library → Commands** to fill in arguments and copy a command for your shell. Use a new output path for each result.
 
 Run source examples from the folder that contains `workshop.py`. On Windows a portable copy accepts `.\workshop.cmd`. On Linux use `./workshop.sh` from the extracted bundle. With the installed wheel use `neuron-workshop`. Append `--help` to any operation for current details.
 
@@ -2268,3 +2268,9 @@ Verify every file in a checkpoint archive.
 Restore the collection into a fresh directory.
 
     python workshop.py checkpoint restore archive destination
+
+### checkpoint collect
+
+Collect and verify a checkpoint archive in one operation. Omit the destination for a timestamped archive beside the input.
+
+    python workshop.py checkpoint collect source [destination]

@@ -1,4 +1,4 @@
-# Neuron Workshop 210.2 tool directory
+# Neuron Workshop tool directory
 
 **Published by Hohasha**
 
@@ -6,7 +6,7 @@
 
 Choose a core category below or use Ctrl+F to find a module. Each link opens the corresponding source file. The library includes public APIs and supporting modules used by the application.
 
-[117 commands](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/COMMANDS.md) · [Download the searchable catalog](https://huggingface.co/datacrunch/NeuronWorkshop-Surgery/resolve/main/Workshop-Explorer.html?download=true)
+[118 commands](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/COMMANDS.md) · [Download the searchable catalog](https://huggingface.co/datacrunch/NeuronWorkshop-Surgery/resolve/main/Workshop-Explorer.html?download=true)
 
 Open the downloaded HTML file in your browser to search by task, tool or module. The catalog works offline. Source links open the public repositories.
 

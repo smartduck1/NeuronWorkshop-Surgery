@@ -1,4 +1,4 @@
-"""HOHASHA Studios · Neuron Workshop 210.2. Local model surgery tools."""
+"""HOHASHA Studios · Neuron Workshop 210.3. Local model surgery tools."""
 from __future__ import annotations
 import argparse
 import json
@@ -58,7 +58,7 @@ def dispatch(args):
     elif k=="capture":
         from capture210 import main
         main(rest)
-    elif k=="--version":print("Neuron Workshop 210.2 | HOHASHA Studios | Live Surgery (208 core)")
+    elif k=="--version":print("Neuron Workshop 210.3 | HOHASHA Studios | Live Surgery (208 core)")
     else:return False
     return True
 

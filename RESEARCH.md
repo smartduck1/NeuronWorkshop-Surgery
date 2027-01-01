@@ -2,7 +2,7 @@
 
 **Published by Hohasha**
 
-These 110 additional scripts share 28 dependencies with Neuron Workshop 210.2. The collection covers model repair, transfer, prediction, plasticity and streaming. Use the source bundle below to get the dependencies and matching Chain Trace module together.
+These 110 additional scripts share 28 dependencies with Neuron Workshop 210.3. The collection covers model repair, transfer, prediction, plasticity and streaming. Use the source bundle below to get the dependencies and matching Chain Trace module together.
 
 [Download source](https://huggingface.co/datacrunch/NeuronWorkshop-Surgery/resolve/main/Hohasha-Workshop-Research-and-History.zip?download=true) · [Offline search](https://huggingface.co/datacrunch/NeuronWorkshop-Surgery/resolve/main/Workshop-Explorer.html?download=true) · [Setup and testing](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/STUDIES.md) · [Core library](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md) · [History](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/HISTORY.md)
 

@@ -63,9 +63,9 @@ function checkpointPage(){
  <div><strong>${saving>=0?bytes(saving)+" smaller":bytes(-saving)+" larger"} ${pct?"("+pct+")":""}</strong></div>
  <small>${bytes(result.reused)} of repeated blocks stored once · ${num(result.deltas)} difference blocks</small>`)):"";
  return head("Checkpoints","Archive full models and training runs without changing a single byte.",btn("cp-refresh","Refresh"),"Lossless storage")+card+
- panel("Create an archive",pad(`<p>Place a checkpoint or a folder of related versions in Inputs. Every file in the selected folder is included. Keep private files separate.</p>
- <code>${E(inputPath)}</code>${field("cp-source",pick(sources),"","Checkpoint file or folder")}${input("cp-name","New archive name","","Training run 01")}
- <div class="row">${btn("cp-pack","Compress and verify","","alt","",!sources.length)}<small>Saved as .nwcp</small></div>
+ panel("Collect checkpoints",pad(`<p>Place a checkpoint or a folder of related versions in Inputs. Every file in the selected folder is included. Keep private files separate.</p>
+ <code>${E(inputPath)}</code>${field("cp-source",pick(sources),"","Checkpoint file or folder")}${input("cp-name","Archive name (optional)","","Automatic name with date and time")}
+ <div class="row">${btn("cp-pack","Collect and compress","","alt","",!sources.length)}<small>Automatically compressed and verified as .nwcp</small></div>
  <small>Workshop compares the archive with the original files and keeps both. Already compressed files may grow slightly.</small>`))+
  panel("Verify or restore",pad(`<code>${E(archivePath)}</code>${field("cp-archive",pick(archives),checkpointName,"Saved archive")}
  ${input("cp-folder","New folder in Inputs","","Restored run")}
@@ -76,12 +76,12 @@ async function checkpointAction(k){
  if(k==="cp-refresh"){checkpointResult=null;return go("checkpoints",false);}
  const pack=k==="cp-pack",restore=k==="cp-restore";
  const source=$("cp-source").value,destination=val("cp-folder"),name=val("cp-name");
- if(pack&&!name)throw Error("Enter a new archive name.");
+
  if(restore&&!destination)throw Error("Enter a new folder name.");
- const archive=pack?name.replace(/\.nwcp$/i,"")+".nwcp":$("cp-archive").value;
- const stat=await api(pack?"checkpoint_pack":restore?"checkpoint_restore":"checkpoint_verify",{source,destination,archive});
- checkpointName=archive;
- checkpointResult={...stat,name:restore?destination:archive,status:pack?"Archive created":restore?"Files restored":"Archive verified"};
+ const archive=pack&&!name?"":pack?name.replace(/\.nwcp$/i,"")+".nwcp":$("cp-archive").value;
+ const stat=await api(pack?"checkpoint_collect":restore?"checkpoint_restore":"checkpoint_verify",{source,destination,archive});
+ checkpointName=stat.archive||archive;
+ checkpointResult={...stat,name:restore?destination:checkpointName,status:pack?"Archive created":restore?"Files restored":"Archive verified"};
  await go("checkpoints");
 }
 async function applicationAgreement(){

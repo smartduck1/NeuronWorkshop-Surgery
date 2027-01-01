@@ -1,12 +1,12 @@
-# HOHASHA Studios · Neuron Workshop 210.2
+# Neuron Workshop | Weight-Space Programming & Model Surgery
 
-## What’s new in 210.2
+## What’s new in 210.3
 
-Open **Checkpoints** in the desktop app to compress, verify and restore entire training runs. The app checks every byte and keeps your original files. Group related versions in one folder to store repeated blocks only once.
+Open **Checkpoints** and choose **Collect and compress**. Workshop automatically creates a lossless archive and compares every byte against your originals. Give it a folder of related revisions to store repeated blocks once. The original files stay in place.
 
 [Storage guide](STORAGE.md) · [Application and research agreement](AGREEMENT.md) · [Advanced tools and dependencies](ADVANCED.md)
 
-This release also restores automatic checkpoint collection, vocabulary loading, three synthetic curriculum generators and seven launchers. Generated Python tests in the restored evaluators require a separate interactive unlock and a local Docker engine.
+The historical collector now compresses snapshots by default. Use the storage guide for commands, restore instructions and compatibility with older experiments. Generated Python tests require a separate unlock and a local Docker engine.
 
 ## First session
 

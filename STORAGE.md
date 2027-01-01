@@ -1,6 +1,6 @@
 # Lossless checkpoints
 
-In the desktop application open **Checkpoints**. Select a file or folder under **Inputs**, give the archive a name and choose **Compress and verify**. A folder includes all its files, including sidecars, hidden files and subfolders. Group closely related revisions together for the best chance of saving space.
+In the desktop application open **Checkpoints**. Select a file or folder under **Inputs**, optionally enter an archive name and choose **Collect and compress**. A folder includes all its files, including sidecars, hidden files and subfolders. Group closely related revisions together for the best chance of saving space.
 
 The archive is self-contained. Checkpoints can also be compressed in their existing location with the command line. No staging copy of the originals is needed.
 
@@ -9,6 +9,14 @@ The archive is self-contained. Checkpoints can also be compressed in their exist
     python NeuronWorkshop/workshop.py checkpoint restore "F:\Saved\Run 01.nwcp" "D:\Restored\Run 01"
 
 In the Windows portable edition replace `python NeuronWorkshop/workshop.py` with `.\workshop.cmd`. Use a fresh archive path outside the source and a new restore directory. Close jobs writing to the files before packing.
+
+## Automatic collection
+
+    python NeuronWorkshop/workshop.py checkpoint collect "D:\Training\Run 01"
+
+This creates a timestamped .nwcp beside the file or folder. Pass a destination to choose a different drive. The desktop app uses the workspace Checkpoints folder. Each collection contains a complete snapshot of the selected files and never removes an original. A fresh collection is deliberately independent of older archives. Keep the archives outside the input tree.
+
+For the [historical collector](ADVANCED.md), compression is automatic as well. Restore the archive into a new folder before running legacy tools that need a sources.json manifest and standardized names. The explicit --loose option creates that folder directly.
 
 ## What gets verified
 

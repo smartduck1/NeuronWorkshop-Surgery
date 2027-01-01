@@ -143,16 +143,51 @@ def _check(src,out=None,compare=None):
                     require(h.hexdigest()==expected,"Restored file failed verification.")
     return _stats(src,obj)
 
-def pack(source,output):
+def collect(source,output=None,*,roles=None):
+    """Take one verified snapshot. Never create an intermediate copy of model weights."""
+    from datetime import datetime
+    source=Path(source).expanduser().absolute()
+    if output is None:
+        stamp=datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+        output=source.with_name(source.name[:110]+"-"+stamp+".nwcp")
+    output=Path(output).expanduser().absolute()
+    if output.suffix.lower()!=".nwcp":
+        output=output.with_name(output.name+".nwcp")
+    info=pack(source,output,_roles=roles)
+    return {**info,"archive":str(output)}
+
+def pack(source,output,*,_roles=None):
     """Build a standalone archive and compare the decoded stream with the originals."""
     src,target=Path(source).absolute(),Path(output).absolute()
     require(not target.exists()and not is_link(target),"Choose a new archive name.")
     require(not target.resolve().is_relative_to(src.resolve()),"Keep the archive outside its source.")
     paths,dirs=_scan(src)
+    inventory=paths,dirs
     files,blocks,bases={},{},{}
     total=sum(t[1] for t in paths.values())
     target.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=target.parent)as work:
+        if _roles is not None:
+            # Portable model snapshots retain the collector's canonical role paths.
+            require(set(_roles)==set(paths),"Model list changed before collection.")
+            record,mapped,parents={}, {}, set()
+            for original,(file,size,mtime,ino) in paths.items():
+                name=relative(_roles[original])
+                require(name.casefold() not in record,"Ambiguous checkpoint role "+name)
+                h=sha256()
+                with file.open("rb") as reader:
+                    while data:=reader.read(BLOCK):h.update(data)
+                record[name.casefold()]=(name,dict(name=file.name,sha256=h.hexdigest(),bytes=size))
+                mapped[name]=(file,size,mtime,ino)
+                parts=name.split("/")
+                parents.update("/".join(parts[:k])for k in range(1,len(parts)))
+            record=dict(record.values())
+            summary=Path(work)/"sources.json"
+            summary.write_text(json.dumps(record,indent=2),encoding="utf8")
+            st=summary.stat()
+            mapped["sources.json"]=(summary,st.st_size,st.st_mtime_ns,st.st_ino)
+            total+=st.st_size
+            paths,dirs=mapped,sorted(parents)
         temp=Path(work)/"archive"
         with temp.open("x+b")as f, measure("Compressing checkpoints",total)as tick:
             f.write(MAGIC)
@@ -182,6 +217,8 @@ def pack(source,output):
                         refs.append(key)
                         h.update(raw)
                         tick(len(raw))
+                if _roles is not None and name!="sources.json":
+                    require(record[name]["sha256"]==h.hexdigest(),"A model changed during collection.")
                 files[name]=[size,h.hexdigest(),refs]
             meta=canonical(dict(files=files,dirs=dirs,blocks=blocks))
             require(len(meta)<=LIMIT,"Split this collection into smaller archives.")
@@ -189,7 +226,7 @@ def pack(source,output):
             f.write(TAIL.pack(len(meta),sha256(meta).digest()))
             sync_file(f)
         result=_check(temp,compare=paths)
-        require(_scan(src)==(paths,dirs),"Source changed during verification.")
+        require(_scan(src)==inventory,"Source changed during verification.")
         publish_file(temp,target)
     return result
 
@@ -213,6 +250,16 @@ def studio(app,d):
         return dict(inputPath=str(app.inputs),archivePath=str(folder),
             sources=sorted(p.name for p in app.inputs.iterdir()if not is_link(p)and(p.is_dir()or p.is_file())),
             archives=sorted(p.name for p in folder.glob("*.nwcp")if p.is_file()and not is_link(p)))
+    if action=="checkpoint_collect":
+        from datetime import datetime
+        key=leaf(d["source"])
+        src=inside(app.inputs,key,file=False)
+        arch=d.get("archive") or key[:100]+"-"+datetime.now().strftime("%Y%m%d-%H%M%S-%f")+".nwcp"
+        output=inside(folder,leaf(arch),file=False)
+        require(output.suffix==".nwcp","Choose an archive ending in .nwcp")
+        result=collect(src,output)
+        result["archive"]=output.name
+        return result
     arch=leaf(d["archive"])
     require(arch.endswith(".nwcp"),"Use a .nwcp archive.")
     path=inside(folder,arch,file=False)
@@ -226,6 +273,9 @@ def studio(app,d):
 def cli(argv):
     parser=argparse.ArgumentParser(prog="workshop checkpoint",description=__doc__)
     modes=parser.add_subparsers(dest="action",required=True)
+    q=modes.add_parser("collect",help="Capture and compress a file or folder in one step")
+    q.add_argument("source")
+    q.add_argument("destination",nargs="?")
     for verb in ("pack","verify","restore"):
         q=modes.add_parser(verb)
         q.add_argument("source")
@@ -233,7 +283,7 @@ def cli(argv):
     opts=vars(parser.parse_args(argv))
     verb=opts.pop("action")
     try:
-        result={"pack":pack,"restore":restore,"verify":verify}[verb](*opts.values())
+        result={"collect":collect,"pack":pack,"restore":restore,"verify":verify}[verb](*opts.values())
     except (KeyError,TypeError,IndexError,EOFError,OverflowError,ValueError,OSError,RecursionError,wire.zlib.error) as e:
         raise SystemExit("Checkpoint operation failed. "+str(e))
     print(json.dumps(result,indent=2))
