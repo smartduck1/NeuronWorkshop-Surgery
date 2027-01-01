@@ -1,12 +1,60 @@
-# Neuron Workshop 210.1
+# Neuron Workshop 210.1 | AI model surgery and repair tools
 
-**Published by Hohasha** · Live Surgery and model repair
+**Published by Hohasha**
 
-Inspect a model, change a weight, and see exactly which answers improve or regress. Work on a separate revision, keep earlier checkpoints, and export a copy after replaying your tests.
+Neuron Workshop is a local toolkit for inspecting neural network weights, tracing changed predictions and testing repairs. Live Surgery lets you edit a separate revision. Chain Trace shows where two revisions first differ. Compare gains and losses before exporting a model.
+
+The tool library includes **636 Python modules across 24 categories**. The terminal guide covers **114 command forms**. Many modules work together inside the same workflow.
+
+[Browse all 636 modules](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md) · [114 commands](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/COMMANDS.md) · [Download the searchable catalog](https://huggingface.co/datacrunch/NeuronWorkshop-Surgery/resolve/main/Workshop-Explorer.html?download=true)
+
+Open the downloaded HTML file in your browser to search by task, tool or module. The catalog works offline. Source links open the public repositories.
+
+## Find a tool
+
+- [Preview a reversible weight edit](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/wsp_tools/wsp_live_surgery.py) with `wsp_tools.wsp_live_surgery`
+- [Trace changes across checkpoints](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/wsp_tools/wsp_chaintrace.py) with `wsp_tools.wsp_chaintrace`
+- [Inspect the gap between two predictions](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/neuronkit/margin.py) with `neuronkit.margin`
+- [Explore candidate repairs](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/NeuronWorkshop/neuronkit/repair.py) with `neuronkit.repair`
+
+Browse the source folders for [model editing and inspection](https://github.com/smartduck1/NeuronWorkshop-Surgery/tree/main/NeuronWorkshop/wsp_tools), [numerical tools](https://github.com/smartduck1/NeuronWorkshop-Surgery/tree/main/NeuronWorkshop/neuronkit), [experiments](https://github.com/smartduck1/NeuronWorkshop-Surgery/tree/main/NeuronWorkshop/workshop_lab) and [the Workshop core](https://github.com/smartduck1/NeuronWorkshop-Surgery/tree/main/NeuronWorkshop/workshop_core).
+
+## Download Neuron Workshop
 
 [Windows x64 · CPU](https://github.com/smartduck1/NeuronWorkshop-Surgery/releases/download/v210.1/NeuronWorkshop-210.1-Surgery-Windows-x64-CPU.zip)  ·  [Source ZIP](https://github.com/smartduck1/NeuronWorkshop-Surgery/releases/download/v210.1/NeuronWorkshop-210.1-Surgery-Source.zip)  ·  [SHA-256 checksums](https://github.com/smartduck1/NeuronWorkshop-Surgery/releases/download/v210.1/SHA256SUMS.txt)  ·  [Hugging Face mirror](https://huggingface.co/datacrunch/NeuronWorkshop-Surgery)
 
+The Windows ZIP includes the runtime. Both ZIPs include the same application source. In the extracted folder, open `NeuronWorkshop/TOOLBOX.html` to browse the built-in tool library.
+
 ![Research lab preview showing one gain, no losses and one retained decision in a two-case demonstration](Research-lab.png)
+
+## Browse by task
+
+| Category | Modules |
+|---|---:|
+| [Live Surgery](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md#live-surgery) | 17 |
+| [Reversible edits](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md#reversible-edits) | 22 |
+| [Checkpoint formats](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md#checkpoint-formats) | 28 |
+| [Combined networks](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md#combined-networks) | 22 |
+| [Teachers and experiments](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md#teachers-and-experiments) | 15 |
+| [Activation and donor wiring](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md#activation-and-donor-wiring) | 15 |
+| [Finalize and distribute](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md#finalize-and-distribute) | 16 |
+| [Repair margins and geometry](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md#repair-margins-and-geometry) | 49 |
+| [Find the first change](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md#find-the-first-change) | 45 |
+| [Combine edits](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md#combine-edits) | 21 |
+| [Connect across time](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md#connect-across-time) | 33 |
+| [Plan individual weight edits](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md#plan-individual-weight-edits) | 42 |
+| [Arithmetic and requests](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md#arithmetic-and-requests) | 23 |
+| [Grow and connect a model](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md#grow-and-connect-a-model) | 33 |
+| [Save, replay and roll back](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md#save-replay-and-roll-back) | 22 |
+| [Evaluate and stress test](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md#evaluate-and-stress-test) | 60 |
+| [Vision and motion](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md#vision-and-motion) | 68 |
+| [Run a first experiment](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md#run-a-first-experiment) | 10 |
+| [Learn when to activate](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md#learn-when-to-activate) | 26 |
+| [Linear algebra and storage](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md#linear-algebra-and-storage) | 1 |
+| [Adapters and merging](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md#adapters-and-merging) | 9 |
+| [Runtime and grading](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md#runtime-and-grading) | 36 |
+| [Live model access](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md#live-model-access) | 13 |
+| [Workspace and examples](https://github.com/smartduck1/NeuronWorkshop-Surgery/blob/main/TOOLS.md#workspace-and-examples) | 10 |
 
 ## Try it on Windows
 
